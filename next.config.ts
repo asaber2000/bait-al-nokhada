@@ -55,7 +55,8 @@ const legacyArArticles = [
   "event-tents-rental",
   "best-tent-prices-uae",
   "are-you-looking-for-arabic-majlis-tents",
-  "tent-suppliers-ksa"
+  "tent-suppliers-ksa",
+  "tent-installation"
 ];
 
 const arabicLegacyRedirects: Array<[string, string]> = [
@@ -441,8 +442,14 @@ const nextConfig: NextConfig = {
       { source: "/fr/أفضل-أسعار-الخيام-في-الإمارات/", destination: "/ar/news/tent-rental-guide-uae/", permanent: true },
       { source: "/fr/tents-faqs/", destination: "/", permanent: true },
       { source: "/fr/privacy-policy/", destination: "/privacy-policy/", permanent: true },
+      { source: "/fr/services/", destination: "/solutions/", permanent: true },
       { source: "/fr/خيام-للبيع-في-أبو-ظبي-تجربة-فريدة-لمناس/", destination: "/ar/news/tents-for-sale-abu-dhabi/", permanent: true },
-
+      { source: "/fr/هل-تبحث-عن-خيام-رمضانية-للإيجار؟/", destination: "/news/custom-ramadan-tent/", permanent: true },
+      { source: "/fr/تأجير-خيم-المناسبات/", destination: "/news/tent-rental-in-dubai/", permanent: true },
+      { source: "/fr/خيام-للبيع/", destination: "/news/tents-for-sale/", permanent: true },
+      { source: "/fr/تلبية-احتياجاتك-مع-أفضل-موردين-الخيام/", destination: "/news/tent-suppliers-ksa/", permanent: true },
+      { source: "/fr/tent-installation/", destination: "/news/tent-suppliers-ksa/", permanent: true },
+      
       {
         source: "/fr/news/:slug/",
         destination: "/news/:slug/",
@@ -607,6 +614,7 @@ const nextConfig: NextConfig = {
       { source: "/luxury-arabic-majlis-tent/", destination: "/products/arabic-majlis-tent/", permanent: true },
       { source: "/ar/ar-tent-rental-in-dubai/", destination: "/ar/news/tents-for-rent-dubai/", permanent: true },
       { source: "/ar-tent-rental-in-dubai/", destination: "/news/tents-for-rent-dubai/", permanent: true },
+      { source: "/ar/tent-rental-in-dubai/", destination: "/ar/news/tent-rental-in-dubai/", permanent: true },
       { source: "/looking-for-event-tent-rental-company/", destination: "/news/tent-rental/", permanent: true },
       { source: "/ar/looking-for-event-tent-rental-company/", destination: "/ar/news/tent-rental/", permanent: true },
       { source: "/ar/wedding-tent-for-rent/", destination: "/ar/news/wedding-tent-rentals/", permanent: true },
@@ -689,7 +697,10 @@ const nextConfig: NextConfig = {
       { source: "/products/tent-rental-services-2/", destination: "/news/tent-rental/", permanent: true },
       { source: "/products/arabic-tent-rental/", destination: "/ar/news/arabic-tent-rental/", permanent: true },
       { source: "/products/arabic-majlis-tents-in-uae/", destination: "/products/arabic-majlis-tent/", permanent: true },
+      { source: "/products/rent-a-tent-dubai/", destination: "/news/rent-a-tent-dubai/", permanent: true },
       { source: "/products/خيام-للبيع-بالرياض/", destination: "/ar/news/tents-for-sale-riyadh/", permanent: true },
+      { source: "/products/خيام-المجالس-العربية/", destination: "/ar/products/arabic-majlis-tent/", permanent: true },
+
       { source: "/wp-content/uploads/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/udesign_template/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
