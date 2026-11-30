@@ -325,7 +325,7 @@ const generateProductGraphSchema = (
         description: arData?.description || arData?.tagline || "",
         serviceType: `تصنيع وتوريد وتأجير ${arData?.name || "الخيام"}`,
         category: "خيام وهياكل مؤقتة",
-        image: [primaryImage, ...galleryImages].slice(0, 5),
+        image: Array.from(new Set([primaryImage, ...galleryImages].filter(Boolean))).slice(0, 5),
         provider: { "@id": `${BASE_URL}/#organization` },
         areaServed: [
           { "@type": "Country", name: "الإمارات العربية المتحدة" },

@@ -83,7 +83,7 @@ async function getSanityProductBySlug(slug: string) {
         standardSpans
       },
       productGallery[]{
-        "imageUrl": asset->url
+        "url": asset->url
       }
     }`;
     return await client.fetch(query, { slug }, { cache: "no-store" });
@@ -139,14 +139,14 @@ export async function generateMetadata({
     : Array.isArray((localMatch as any)?.seo?.focusKeywords)
       ? (localMatch as any).seo.focusKeywords
       : [
-          name,
-          `${name} UAE`,
-          `${name} Dubai`,
-          `${name} Saudi Arabia`,
-          `${name} manufacturer`,
-          `${name} rental`,
-          "Bait Al Nokhada Tents Factory",
-        ];
+        name,
+        `${name} UAE`,
+        `${name} Dubai`,
+        `${name} Saudi Arabia`,
+        `${name} manufacturer`,
+        `${name} rental`,
+        "Bait Al Nokhada Tents Factory",
+      ];
 
   return {
     title: metaTitle,
@@ -264,13 +264,13 @@ export default async function ProductDetailPage({
       models:
         sanityProduct.availableProfiles?.length > 0
           ? sanityProduct.availableProfiles.map((prof: any) => ({
-              name: prof.sizeName || "Standard Profile",
-              size: prof.dimensions || "Custom Span",
-              capacity: prof.capacity || "High Capacity",
-            }))
+            name: prof.sizeName || "Standard Profile",
+            size: prof.dimensions || "Custom Span",
+            capacity: prof.capacity || "High Capacity",
+          }))
           : activeProduct?.models || [
-              { name: "Standard Model", size: "Custom Span", capacity: "High Capacity" },
-            ],
+            { name: "Standard Model", size: "Custom Span", capacity: "High Capacity" },
+          ],
       specs: [
         {
           label: "Main Frame Structure",
@@ -335,26 +335,23 @@ export default async function ProductDetailPage({
     enData = activeProduct;
   }
 
-  if (!product || !enData) {
-    product = productsDatabase[0] || {};
-    enData = product;
-  }
-
   // 2. إدارة صور المعرض: جلب من سانتي، ثم من المصفوفة المحلية، دون تكرار صورة الهيرو
   const galleryImages: string[] =
     sanityProduct?.productGallery?.length > 0
-      ? sanityProduct.productGallery.map((img: any) => img.imageUrl).filter(Boolean)
+      ? sanityProduct.productGallery
+        .map((img: any) => img?.url || img?.imageUrl)
+        .filter(Boolean)
       : (activeProduct as any)?.gallery && (activeProduct as any).gallery.length > 0
-      ? (activeProduct as any).gallery
-      : [
+        ? (activeProduct as any).gallery
+        : [
           product?.catalogImage ||
-            "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80",
           "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
           "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80",
           "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
         ];
 
-        const pageUrl = `${BASE_URL}/products/${slug}/`;
+  const pageUrl = `${BASE_URL}/products/${slug}/`;
   const primaryImage =
     product?.heroImage ||
     product?.catalogImage ||
@@ -475,7 +472,7 @@ export default async function ProductDetailPage({
         description: enData.description || enData.tagline,
         serviceType: `${enData.name} Manufacturing, Supply & Rental`,
         category: "Tents & Temporary Structures",
-        image: [primaryImage, ...galleryImages].slice(0, 5),
+        image: Array.from(new Set([primaryImage, ...galleryImages].filter(Boolean))).slice(0, 5),
         provider: { "@id": `${BASE_URL}/#organization` },
         areaServed: [
           { "@type": "Country", name: "United Arab Emirates" },
