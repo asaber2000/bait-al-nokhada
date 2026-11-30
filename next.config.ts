@@ -448,6 +448,7 @@ const nextConfig: NextConfig = {
       { source: "/fr/خيام-للبيع/", destination: "/news/tents-for-sale/", permanent: true },
       { source: "/fr/تلبية-احتياجاتك-مع-أفضل-موردين-الخيام/", destination: "/news/tent-suppliers-ksa/", permanent: true },
       { source: "/fr/tent-installation/", destination: "/ar/news/tent-installation/", permanent: true },
+      { source: "/fr/tent-rental-in-dubai/", destination: "/news/tent-rental-in-dubai/", permanent: true },
       
       {
         source: "/fr/news/:slug/",
