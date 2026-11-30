@@ -262,12 +262,12 @@ const nextConfig: NextConfig = {
             permanent: true,
           },
           {
-          source: `/${slug}`,
+          source: `/${pluralSlug}`,
           destination: `/products/${singularSlug}/`,
           permanent: true,
         },
         {
-          source: `/ar/${slug}`,
+          source: `/ar/${pluralSlug}`,
           destination: `/ar/products/${singularSlug}/`,
           permanent: true,
         },
