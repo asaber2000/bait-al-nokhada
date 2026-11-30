@@ -527,6 +527,7 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       }, // توجيه أي رابط فرنسي قديم للصفحة الرئيسية بأمان
+      { source: "/ar/ar/:path*", destination: "/ar/:path*", permanent: true, },
       { source: "/tents/page/:page/", destination: "/products", permanent: true },
       { source: "/ar/tents/page/:page/", destination: "/ar/products", permanent: true },
       { source: "/fr/tents/page/:page/", destination: "/products", permanent: true },
