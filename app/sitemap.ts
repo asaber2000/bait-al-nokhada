@@ -82,23 +82,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           "slug": slug.current,
           _updatedAt,
           "catalogImage": catalogImage.asset->url,
-          "coverImage": coverImage.asset->url
+          "coverImage": coalesce(image.asset->url, mainImage.asset->url)
         },
         "solutionsAr": *[_type in ["solutionAr", "solution"] && defined(slug.current)]{
           "slug": slug.current,
           _updatedAt,
           "catalogImage": catalogImage.asset->url,
-          "coverImage": coverImage.asset->url
+          "coverImage": coalesce(image.asset->url, mainImage.asset->url)
         },
         "articlesEn": *[_type == "articleEnglish" && defined(slug.current) && seo.robots.noIndex != true]{
           "slug": slug.current,
           _updatedAt,
-          "coverImage": mainImage.asset->url
+          "coverImage": coalesce(image.asset->url, mainImage.asset->url)
         },
         "articlesAr": *[_type == "article" && defined(slug.current) && seo.robots.noIndex != true]{
           "slug": slug.current,
           _updatedAt,
-          "coverImage": mainImage.asset->url
+          "coverImage": coalesce(image.asset->url, mainImage.asset->url)
         }
       }`,
       {},
@@ -168,7 +168,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 5. دمج المقالات الإنجليزية (Sanity + المحلي) مع الصور بدون تكرار
   const enArticleMap = new Map<string, { updated: Date; images: string[] }>();
   articlesDatabase.forEach((a: any) => {
-    const imgs = [a.image || a.coverImage].filter((u): u is string => Boolean(u));
+    const imgs = [a.heroImage, a.image, a.coverImage].filter((u): u is string => Boolean(u));
     enArticleMap.set(a.slug.trim(), { updated: now, images: imgs });
   });
   sanityArticlesEn.forEach((a) => {
@@ -183,7 +183,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 6. دمج المقالات العربية (Sanity + المحلي) مع الصور بدون تكرار
   const arArticleMap = new Map<string, { updated: Date; images: string[] }>();
   articlesArDatabase.forEach((a: any) => {
-    const imgs = [a.image || a.coverImage].filter((u): u is string => Boolean(u));
+    const imgs = [a.heroImage, a.image, a.coverImage].filter((u): u is string => Boolean(u));
     arArticleMap.set(a.slug.trim(), { updated: now, images: imgs });
   });
   sanityArticlesAr.forEach((a) => {
