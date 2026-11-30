@@ -62,6 +62,7 @@ const arabicLegacyRedirects: Array<[string, string]> = [
   ["شركة-مظلات", "/ar/"],
   ["محل-تاجير-خيام", "/ar/"],
   ["الخيام-ذات-الطابقين", "/ar/products/double-decker-tent/"],
+  ["الخيمة-الرمضانية", "/ar/solutions/ramadan-tent/"],
   ["خيمة-القبة", "/ar/products/dome-tent/"],
   ["خيمة-هرميه", "/ar/products/pyramid-tent/"],
   ["خيمة-المجلس", "/ar/products/arabic-majlis-tent/"],
@@ -296,6 +297,7 @@ const nextConfig: NextConfig = {
         "dome-tent",
         "pyramid-tent",
         "arabic-majlis-tent",
+        "capsule-tent"
       ].flatMap((slug) => [
         // 1. تحويل المسارات العربية المباشرة القديمة إلى /ar/products/slug/
         { source: `/ar/${slug}/`, destination: `/ar/products/${slug}/`, permanent: true },
