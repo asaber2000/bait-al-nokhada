@@ -161,7 +161,7 @@ export default async function ArabicProjectsCatalogPage() {
             "name": project.title,
             "description": project.summary || project.category,
             "image": project.coverImage,
-            "url": `${BASE_URL}/ar/projects/${project.slug}`
+            "url": `${BASE_URL}/ar/projects/${project.slug}/`
           }
         }))
       }

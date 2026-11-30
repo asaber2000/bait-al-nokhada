@@ -49,7 +49,7 @@ async function getEnglishArticles() {
 
 const BASE_URL = "https://baitalnokhada.com";
 
-export async function Metadata(): Promise<Metadata> {
+export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "News, Guides & Industry Insights | Bait Al Nokhada",
     description: "Explore the latest engineering insights, tent rental guides, and industrial storage solutions shaping the modular infrastructure across the UAE and KSA.",
@@ -103,7 +103,7 @@ const blogSchema = {
         "url": BASE_URL,
         "name": "Bait Al Nokhada Tents Factory",
         "publisher": { "@id": `${BASE_URL}/#organization` },
-        "inLanguage": "en-US"
+        "inLanguage": "en-AE"
       },
       {
         "@type": "CollectionPage",
@@ -111,7 +111,7 @@ const blogSchema = {
         "url": `${BASE_URL}/news/`,
         "name": "News, Guides & Industry Insights | Bait Al Nokhada",
         "description": "Explore the latest engineering insights, tent rental guides, and industrial storage solutions.",
-        "inLanguage": "en-US",
+        "inLanguage": "en-AE",
         "isPartOf": {
           "@id": `${BASE_URL}/#website`
         }

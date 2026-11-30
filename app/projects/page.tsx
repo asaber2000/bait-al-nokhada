@@ -117,7 +117,7 @@ export default async function ProjectsCatalogPage() {
         "url": BASE_URL,
         "name": "Bait Al Nokhada Tents Factory",
         "publisher": { "@id": `${BASE_URL}/#organization` },
-        "inLanguage": "en-US"
+        "inLanguage": "en-AE"
       },
       {
         "@type": "CollectionPage",
@@ -125,7 +125,7 @@ export default async function ProjectsCatalogPage() {
         "url": `${BASE_URL}/projects/`,
         "name": "Engineering Landmark Venues & Industrial Projects | Bait Al Nokhada",
         "description": "Explore our proven execution of high-capacity exhibition halls and specialized industrial projects.",
-        "inLanguage": "en-US",
+        "inLanguage": "en-AE",
         "isPartOf": {
           "@id": `${BASE_URL}/#website`
         }
@@ -160,7 +160,7 @@ export default async function ProjectsCatalogPage() {
             "name": project.title,
             "description": project.summary || project.category,
             "image": project.coverImage,
-            "url": `${BASE_URL}/projects/${project.slug}`
+            "url": `${BASE_URL}/projects/${project.slug}/`
           }
         }))
       }

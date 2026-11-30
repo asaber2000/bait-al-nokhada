@@ -103,7 +103,7 @@ export default async function SolutionsCatalogPage() {
         "url": BASE_URL,
         "name": "Bait Al Nokhada Tents Factory",
         "publisher": { "@id": `${BASE_URL}/#organization` },
-        "inLanguage": "en-US"
+        "inLanguage": "en-AE"
       },
       {
         "@type": "CollectionPage",
@@ -111,7 +111,7 @@ export default async function SolutionsCatalogPage() {
         "url": `${BASE_URL}/solutions/`,
         "name": "Innovative Tent Solutions in UAE & Saudi Arabia | Bait Al Nokhada",
         "description": "Explore custom-engineered modular tent solutions across the UAE and KSA.",
-        "inLanguage": "en-US",
+        "inLanguage": "en-AE",
         "isPartOf": {
           "@id": `${BASE_URL}/#website`
         }
@@ -148,7 +148,7 @@ export default async function SolutionsCatalogPage() {
               "name": sData.name,
               "description": sData.tagline || sData.overview,
               "image": sData.catalogImage || sData.heroImage,
-              "url": `${BASE_URL}/solutions/${sol.slug}`
+              "url": `${BASE_URL}/solutions/${sol.slug}/`
             }
           };
         })

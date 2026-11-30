@@ -1,7 +1,7 @@
 import { Sparkles, CheckCircle2, Video, ArrowUpLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "../../../components-ar/components/Navbar.Ar";
+import Navbar from "@/components-ar/components/Navbar.Ar";
 import Footer from "@/components-ar/components/Footer.Ar";
 import { solutionsDatabase } from "@/app/data/solutions.Ar";
 import { client } from "@/app/lib/sanity";
@@ -144,7 +144,7 @@ export default async function ArabicSolutionsCatalogPage() {
             "name": sol.name,
             "description": sol.tagline || sol.overview,
             "image": sol.catalogImage || sol.heroImage,
-            "url": `${BASE_URL}/ar/solutions/${sol.slug}`
+            "url": `${BASE_URL}/ar/solutions/${sol.slug}/`
           }
         }))
       }

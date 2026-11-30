@@ -86,8 +86,8 @@ async function getSanityArabicProducts() {
 
       return {
         slug: item.slug,
-        name: item.titleAr || local?.ar?.name || "خيمة معمارية",
-        tagline: item.summaryAr || local?.ar?.tagline || "",
+        name: item.titleAr || arabicTranslations[item.slug]?.name || local?.ar?.name || "خيمة معمارية",
+        tagline: item.summaryAr || arabicTranslations[item.slug]?.tagline || local?.ar?.tagline || "",
         catalogImage: item.catalogImage || local?.catalogImage || item.image || local?.heroImage,
         heroImage: item.coverImage || local?.heroImage || item.image,
         windSpeed: local?.windSpeed || "120 كم/ساعة",
@@ -214,7 +214,7 @@ export default async function ArabicProductsCatalogPage() {
             "name": product.name,
             "description": product.tagline,
             "image": product.heroImage || product.catalogImage,
-            "url": `${BASE_URL}/ar/products/${product.slug}`
+            "url": `${BASE_URL}/ar/products/${product.slug}/`
           }
         }))
       }

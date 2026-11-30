@@ -122,7 +122,7 @@ export default async function ProductsCatalogPage() {
         "url": BASE_URL,
         "name": "Bait Al Nokhada Tents Factory",
         "publisher": { "@id": `${BASE_URL}/#organization` },
-        "inLanguage": "en-US"
+        "inLanguage": "en-AE"
       },
       {
         "@type": "CollectionPage",
@@ -130,7 +130,7 @@ export default async function ProductsCatalogPage() {
         "url": `${BASE_URL}/products/`,
         "name": "Architectural Luxury Tents & Tensile Structures Catalog | Bait Al Nokhada",
         "description": "Explore our comprehensive catalog of clear-span event tents, geodesic domes, and industrial structures manufactured in the UAE.",
-        "inLanguage": "en-US",
+        "inLanguage": "en-AE",
         "isPartOf": {
           "@id": `${BASE_URL}/#website`
         }
@@ -165,7 +165,7 @@ export default async function ProductsCatalogPage() {
             "name": product.name,
             "description": product.tagline,
             "image": product.heroImage || product.catalogImage,
-            "url": `${BASE_URL}/products/${product.slug}`
+            "url": `${BASE_URL}/products/${product.slug}/`
           }
         }))
       }
