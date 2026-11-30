@@ -3,6 +3,8 @@ import { client } from "@/app/lib/sanity";
 import { solutionsDatabase } from "@/app/data/solutions.En";
 import { articlesDatabase } from "@/app/data/articlesEn";
 import { articlesArDatabase } from "@/app/data/articlesAr";
+import { productsDatabase } from "@/app/data/products.En";
+import { projectsDatabase } from "@/app/data/projects.En";
 
 const BASE_URL = "https://baitalnokhada.com";
 
@@ -49,11 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "wave-tent",
   ];
 
-  const productRoutes: MetadataRoute.Sitemap = productSlugs.flatMap((slug) => [
-    { url: `${BASE_URL}/products/${slug}/`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE_URL}/ar/products/${slug}/`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
-  ]);
-
   // 3. مسارات المشاريع المعتمدة (إنجليزي وعربي)
   const projectSlugs = [
     "gitex-global-2025",
@@ -63,11 +60,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "netflix-stranger-things-experience",
     "dubai-airshow-2025",
   ];
-
-  const projectRoutes: MetadataRoute.Sitemap = projectSlugs.flatMap((slug) => [
-    { url: `${BASE_URL}/projects/${slug}/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/ar/projects/${slug}/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-  ]);
 
   // 4. سحب الحلول والمقالات ديناميكياً من Sanity مع دمج الداتا المحلية بدون تكرار
   let sanitySolutionsEn: { slug: string; _updatedAt?: string; catalogImage?: string; coverImage?: string }[] = [];
@@ -99,8 +91,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           "slug": slug.current,
           _updatedAt,
           "coverImage": coalesce(image.asset->url, mainImage.asset->url)
+        },
+        "productsEn": *[_type in ["productsEn", "productEn"] && defined(slug.current)]{
+          "slug": slug.current,
+          _updatedAt,
+          "catalogImage": catalogImage.asset->url,
+          "coverImage": coverImage.asset->url
+        },
+        "productsAr": *[_type in ["product", "productAr", "productsAr"] && defined(slug.current)]{
+          "slug": slug.current,
+          _updatedAt,
+          "catalogImage": catalogImage.asset->url,
+          "coverImage": coverImage.asset->url
+        },
+        "projectsEn": *[_type in ["projectEn", "projectsEn"] && defined(slug.current)]{
+          "slug": slug.current,
+          _updatedAt,
+          "coverImage": coalesce(heroImageUrl, image.asset->url)
+        },
+        "projectsAr": *[_type in ["project", "projectAr", "projectsAr"] && defined(slug.current)]{
+          "slug": slug.current,
+          _updatedAt,
+          "coverImage": image.asset->url
         }
       }`,
+
       {},
       { next: { revalidate: 3600 } }
     );
@@ -211,6 +226,58 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(info.images.length > 0 ? { images: info.images } : {}),
     })),
   ];
+
+  const productRoutes: MetadataRoute.Sitemap = productSlugs.flatMap((slug) => {
+    const localMatch = productsDatabase.find((p) => p.slug === slug);
+    const imgs = Array.from(
+      new Set(
+        [(localMatch as any)?.catalogImage, localMatch?.heroImage].filter(
+          (u): u is string => Boolean(u)
+        )
+      )
+    );
+    return [
+      {
+        url: `${BASE_URL}/products/${slug}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.85,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      },
+      {
+        url: `${BASE_URL}/ar/products/${slug}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.85,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      },
+    ];
+  });
+
+  const projectRoutes: MetadataRoute.Sitemap = projectSlugs.flatMap((slug) => {
+    const localMatch = projectsDatabase.find(
+      (p) => p.slug.toLowerCase() === slug.toLowerCase()
+    );
+    const imgs = Array.from(
+      new Set([localMatch?.coverImage].filter((u): u is string => Boolean(u)))
+    );
+    return [
+      {
+        url: `${BASE_URL}/projects/${slug}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      },
+      {
+        url: `${BASE_URL}/ar/projects/${slug}/`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.8,
+        ...(imgs.length > 0 ? { images: imgs } : {}),
+      },
+    ];
+  });
 
   return [
     ...staticRoutes,
