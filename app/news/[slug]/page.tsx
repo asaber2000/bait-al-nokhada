@@ -11,6 +11,7 @@ import {
   Tag
 } from "lucide-react";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -317,7 +318,10 @@ export async function generateMetadata({
         },
       };
     }
-    return { title: "Article Not Found | Bait Al Nokhada" };
+    return {
+      title: "Article Not Found | Bait Al Nokhada",
+      robots: { index: false, follow: false },
+    };
   }
 
   const metaTitle =
@@ -448,16 +452,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
       );
     }
 
-    return (
-      <main className="min-h-screen bg-[#FDFCF7] text-[#090D16] flex flex-col justify-between">
-        <Navbar />
-        <div className="text-center space-y-4 py-44">
-          <h1 className="text-2xl font-black text-[#0B1220] font-heading">Article Not Found</h1>
-          <Link href="/news" className="text-[#df9d17] hover:underline font-bold">Back to All Articles</Link>
-        </div>
-        <Footer />
-      </main>
-    );
+    notFound();
   }
 
   const currentUrl = `${BASE_URL}/news/${slug}/`;
@@ -609,7 +604,17 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           (article as any)?.rawCreatedAt || "2025-10-01T10:00:00+04:00",
         ...(extractedVideoUrl.includes("youtube.com") ||
         extractedVideoUrl.includes("youtu.be")
-          ? { embedUrl: extractedVideoUrl }
+          ? {
+              embedUrl: (() => {
+                const match = extractedVideoUrl.match(
+                  /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/
+                );
+                const id = match && match[2].length === 11 ? match[2] : null;
+                return id
+                  ? `https://www.youtube-nocookie.com/embed/${id}`
+                  : extractedVideoUrl;
+              })(),
+            }
           : { contentUrl: extractedVideoUrl }),
         mainEntityOfPage: { "@id": `${currentUrl}#webpage` },
       });
