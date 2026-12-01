@@ -5,12 +5,18 @@ import Image from "next/image";
 import HeroContentAr from "@/components-ar/components/HeroContentAr";
 
 export default function Hero({ sanityData }: { sanityData?: any }) {
-  const videoUrl =
+  const desktopVideoUrl =
     sanityData?.videoUrl ||
     "https://d3g07f5oxrfvni.cloudfront.net/media-videos/Hero-Video-tents.webm";
-  const posterUrl =
+  const mobileVideoUrl =
+    sanityData?.mobileVideoUrl ||
+    "https://d3g07f5oxrfvni.cloudfront.net/media-videos/hero-video-reel-mobile.webm";
+  const desktopPosterUrl =
     sanityData?.posterUrl ||
     "https://d3g07f5oxrfvni.cloudfront.net/media-videos/Poster-hero-video-tents.webp";
+  const mobilePosterUrl =
+    sanityData?.mobilePosterUrl ||
+    "https://d3g07f5oxrfvni.cloudfront.net/media-videos/mobile-poster.webp";
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoPlaying, setVideoPlaying] = useState(false);
 
@@ -18,15 +24,17 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
     const video = videoRef.current;
     if (!video) return;
 
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    const targetUrl = isDesktop ? desktopVideoUrl : mobileVideoUrl;
+
     const startVideo = () => {
-      if (!video.src) {
-        video.src = videoUrl;
+      if (video.src !== targetUrl) {
+        video.src = targetUrl;
         video.load();
         video.play().catch(() => { });
       }
     };
 
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
     if (isDesktop) {
       startVideo();
       return;
@@ -42,7 +50,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
       window.removeEventListener("touchstart", startVideo);
       window.removeEventListener("scroll", startVideo);
     };
-  }, [videoUrl]);
+  }, [desktopVideoUrl, mobileVideoUrl]);
 
   return (
     <section
@@ -67,13 +75,23 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
             {/* صورة البوستر المحسّنة بـ Next.js Image كعنصر LCP فوري */}
             <Image
-              src={posterUrl}
-              alt="Bait Al Nokhada Luxury Event & Exhibition Tents"
+              src={mobilePosterUrl}
+              alt="خيام بيت النوخذة للفعاليات والمعارض"
               fill
               priority
               quality={75}
-              sizes="(max-width: 768px) 100vw, 1280px"
-              className={`object-cover brightness-105 transition-opacity duration-300 z-0 ${videoPlaying ? "opacity-0" : "opacity-100"
+              sizes="(max-width: 767px) 780px, 100vw"
+              className={`block md:hidden object-cover brightness-105 transition-opacity duration-300 z-0 ${videoPlaying ? "opacity-0" : "opacity-100"
+                }`}
+            />
+
+            <Image
+              src={desktopPosterUrl}
+              alt="خيام بيت النوخذة للفعاليات والمعارض"
+              fill
+              quality={75}
+              sizes="(min-width: 768px) 1440px, 100vw"
+              className={`hidden md:block object-cover brightness-105 transition-opacity duration-300 z-0 ${videoPlaying ? "opacity-0" : "opacity-100"
                 }`}
             />
             <video
@@ -87,7 +105,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               onPlaying={() => setVideoPlaying(true)}
               className="relative z-10 w-full h-full object-cover brightness-105 pointer-events-none"
             />
-            </div>
+          </div>
 
           {/* تظليل سينمائي ناعم لوضوح النصوص العربية */}
           <div className="absolute inset-0 bg-black/40 z-20" />
