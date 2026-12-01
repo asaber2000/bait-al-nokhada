@@ -26,6 +26,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
     if (!video) return;
 
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+
     const targetUrl = isDesktop ? desktopVideoUrl : mobileVideoUrl;
 
     const startVideo = () => {
@@ -35,7 +36,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
         video.play().catch(() => { });
       }
     };
-    
+
     if (isDesktop) {
       startVideo();
       return;
@@ -55,7 +56,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
 
 
   return (
-    <section className="relative w-full pt-28 sm:pt-32 pb-8 sm:pb-12 bg-[#FDFCF7] flex flex-col items-center justify-center overflow-hidden">
+    <section className="relative w-full pt-20 sm:pt-32 pb-8 sm:pb-12 bg-[#FDFCF7] flex flex-col items-center justify-center overflow-hidden">
       {/* النقاط الهندسية الخلفية */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -68,7 +69,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
       {/* حاوية الموقع الأساسية */}
       <div className="site-container max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
         {/* الحاوية المعمارية العائمة */}
-        <div className="relative w-full h-[620px] sm:h-[680px] lg:h-[720px] max-h-[82dvh] rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#070B14] border border-slate-900/[0.08] shadow-[0_15px_45px_-15px_rgba(0,0,0,0.12)] flex items-center justify-center">
+        <div className="relative w-full h-[540px] sm:h-[680px] lg:h-[720px] rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#070B14] border border-slate-900/[0.08] shadow-[0_15px_45px_-15px_rgba(0,0,0,0.12)] flex items-center justify-center">
           {/* 1. طبقة البوستر والفيديو */}
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
             {/* صورة البوستر المحسّنة بـ Next.js Image كعنصر LCP فوري */}
@@ -79,8 +80,9 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               fill
               quality={85}
               sizes="(max-width: 767px) 780px, 100vw"
-              className={`block md:hidden object-cover brightness-105 transition-opacity duration-300 z-0 ${videoPlaying ? "opacity-0" : "opacity-100"
-                }`}
+              className={`hidden md:block object-cover brightness-105 z-0 ${
+                videoPlaying ? "opacity-0" : "opacity-100"
+              }`}
             />
 
             {/* بوستر الديسكتوب: ظاهر فقط من 768px فما فوق */}
@@ -90,8 +92,9 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               fill
               quality={85}
               sizes="(min-width: 768px) 1440px, 100vw"
-              className={`hidden md:block object-cover brightness-105 transition-opacity duration-300 z-0 ${videoPlaying ? "opacity-0" : "opacity-100"
-                }`}
+              className={`hidden md:block object-cover brightness-105 z-0 ${
+                videoPlaying ? "opacity-0" : "opacity-100"
+              }`}
             />
 
             {/* الفيديو: يشتغل فوق الصورة ويخفيها فور التشغيل */}
