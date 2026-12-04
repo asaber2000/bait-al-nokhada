@@ -29,30 +29,12 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
 
     const targetUrl = isDesktop ? desktopVideoUrl : mobileVideoUrl;
 
-    const startVideo = () => {
-      if (video.src !== targetUrl) {
-        video.src = targetUrl;
-        video.load();
-        video.play().catch(() => { });
-      }
-    };
-
-    if (isDesktop) {
-      startVideo();
-      return;
+    if (video.src !== targetUrl) {
+      video.src = targetUrl;
+      video.load();
+      video.play().catch(() => {});
     }
-
-    // على الموبايل: يرسم البوستر المحسّن أولاً ثم يبدأ الفيديو بعد 1.5 ثانية أو عند أول لمسة/سكرول
-    const timer = setTimeout(startVideo, 1500);
-    window.addEventListener("touchstart", startVideo, { once: true, passive: true });
-    window.addEventListener("scroll", startVideo, { once: true, passive: true });
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("touchstart", startVideo);
-      window.removeEventListener("scroll", startVideo);
-    };
-  }, [desktopVideoUrl, mobileVideoUrl]);
+  }, [desktopVideoUrl, mobileVideoUrl]); 
 
 
   return (
@@ -79,6 +61,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               alt="Bait Al Nokhada Event and Exhibition Tents"
               fill
               priority
+              fetchPriority="high"
               quality={85}
               sizes="(max-width: 767px) 780px, 100vw"
               className={`block md:hidden object-cover brightness-105 z-0 ${
@@ -105,7 +88,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               loop
               muted
               playsInline
-              preload="none"
+              preload="metadata"
               disablePictureInPicture
               onPlaying={() => setVideoPlaying(true)}
               className="relative z-10 w-full h-full object-cover brightness-105 pointer-events-none"
