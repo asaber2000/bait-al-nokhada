@@ -78,9 +78,10 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               src={mobilePosterUrl}
               alt="Bait Al Nokhada Event and Exhibition Tents"
               fill
+              priority
               quality={85}
               sizes="(max-width: 767px) 780px, 100vw"
-              className={`hidden md:block object-cover brightness-105 z-0 ${
+              className={`block md:hidden object-cover brightness-105 z-0 ${
                 videoPlaying ? "opacity-0" : "opacity-100"
               }`}
             />
