@@ -73,29 +73,29 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
       : pillars;
 
   useEffect(() => {
-  const ctx = gsap.context(() => {
-    gsap.utils.toArray<HTMLElement>(".scroll-item").forEach((el) => {
-      gsap.fromTo(
-        el,
-        { y: 16, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.45,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
-    });
-  }, sectionRef);
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".scroll-item").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
 
-  return () => ctx.revert();
-}, []);
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
@@ -104,18 +104,20 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
       className="relative z-20 bg-[#FDFCF7] py-16 lg:py-24 overflow-hidden text-right font-sans"
     >
       {/* تايبوجرافي معماري عملاق في الخلفية يتحرك بالعرض مع السكرول */}
+      {/* تايبوجرافي معماري عملاق في الخلفية - الموبايل يظهر "بيت النوخذة" فقط */}
       <div
         ref={watermarkRef}
         aria-hidden="true"
-        className="pointer-events-none select-none whitespace-nowrap font-heading font-black text-[85px] sm:text-[140px] lg:text-[190px] leading-none text-[#0B1220]/[0.025] tracking-normal absolute top-6 right-0 z-0"
+        className="pointer-events-none select-none whitespace-nowrap font-heading font-black text-[25vw] sm:text-[7.6vw] lg:text-[7.8vw] leading-none text-[#0B1220]/[0.03] sm:text-[#0B1220]/[0.025] tracking-normal absolute top-5 sm:top-6 left-1/2 -translate-x-1/2 z-0"
       >
-        بيت النوخذة • مصنع الخيام منذ 1997
+        <span className="sm:hidden">بيت النوخذة</span>
+        <span className="hidden sm:inline">بيت النوخذة • مصنع الخيام منذ 1997</span>
       </div>
 
       <div className="site-container relative z-10 space-y-14 lg:space-y-16">
         {/* 1. البيان الافتتاحي بنمط المجلات المعمارية الفاخرة */}
         <div className="max-w-5xl space-y-6">
-          <div className="scroll-item inline-flex items-center gap-2.5 text-xs sm:text-[13px] font-extrabold tracking-normal text-[#b87d0e]">
+          <div className="scroll-item inline-flex items-center gap-2.5 text-[14px] sm:text-[13px] lg:text-[16px] font-extrabold tracking-normal text-[#b87d0e]">
             <span className="w-8 h-[1.5px] bg-[#df9d17]" />
             <span>{badgeText}</span>
           </div>
@@ -141,8 +143,7 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
                 onClick={() => {
                   track("WhatsApp Click", { location: "Arabic Homepage Hero" });
                 }}
-                className="group inline-flex items-center justify-between px-5 py-3.5 rounded-2xl bg-[#0B1220] hover:bg-[#16a34a] text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-md"
-              >
+                className="group inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#0B1220] hover:bg-[#16a34a] text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-md"              >
                 <span className="inline-flex items-center gap-2.5">
                   <svg
                     className="w-4 h-4 sm:w-5 sm:h-5 fill-[#25D366] group-hover:fill-white transition-colors shrink-0"
@@ -208,8 +209,8 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
                       </span>
                       <h2
                         className={`text-base sm:text-lg font-black font-heading tracking-normal transition-colors ${isSelected
-                            ? "text-[#0B1220]"
-                            : "text-slate-400 group-hover:text-slate-700"
+                          ? "text-[#0B1220]"
+                          : "text-slate-400 group-hover:text-slate-700"
                           }`}
                       >
                         {pillar.title}
@@ -219,8 +220,8 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
                     <span
                       dir="ltr"
                       className={`text-xl sm:text-2xl font-black font-mono tracking-tight transition-all duration-300 shrink-0 ${isSelected
-                          ? "text-[#df9d17] scale-105"
-                          : "text-slate-300 group-hover:text-slate-500"
+                        ? "text-[#df9d17] scale-105"
+                        : "text-slate-300 group-hover:text-slate-500"
                         }`}
                     >
                       {pillar.statValue}
@@ -230,8 +231,8 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
                   {/* الوصف يفتح بنعومة للركيزة النشطة فقط */}
                   <div
                     className={`grid transition-all duration-300 ease-out ${isSelected
-                        ? "grid-rows-[1fr] opacity-100 mt-3"
-                        : "grid-rows-[0fr] opacity-0 mt-0"
+                      ? "grid-rows-[1fr] opacity-100 mt-3"
+                      : "grid-rows-[0fr] opacity-0 mt-0"
                       }`}
                   >
                     <div className="overflow-hidden pr-7">
@@ -257,10 +258,10 @@ export default function FeatureShowcaseAr({ sanityData }: { sanityData?: any }) 
               quality={80}
               sizes="(max-width: 1024px) 100vw, 60vw"
               className={`object-cover transition-all duration-700 ease-out ${activeIdx === 0
-                  ? "scale-100 object-center"
-                  : activeIdx === 1
-                    ? "scale-105 object-right"
-                    : "scale-105 object-left"
+                ? "scale-100 object-center"
+                : activeIdx === 1
+                  ? "scale-105 object-right"
+                  : "scale-105 object-left"
                 }`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />

@@ -66,12 +66,12 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
   const activePillars =
     sanityData?.pillarsList && sanityData.pillarsList.length > 0
       ? sanityData.pillarsList.map((item: any, i: number) => ({
-          ...item,
-          statValue: item.statValue
-            ? `${Number(item.statValue).toLocaleString()}${item.statSuffix || ""}`
-            : pillars[i]?.statValue,
-          icon: defaultIcons[i % defaultIcons.length],
-        }))
+        ...item,
+        statValue: item.statValue
+          ? `${Number(item.statValue).toLocaleString()}${item.statSuffix || ""}`
+          : pillars[i]?.statValue,
+        icon: defaultIcons[i % defaultIcons.length],
+      }))
       : pillars;
 
   useEffect(() => {
@@ -104,7 +104,7 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
       ctx?.revert();
     };
   }, []);
-  
+
   return (
     <section
       ref={sectionRef}
@@ -114,12 +114,11 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
       <div
         ref={watermarkRef}
         aria-hidden="true"
-        className="pointer-events-none select-none whitespace-nowrap font-heading font-black text-[90px] sm:text-[150px] lg:text-[210px] leading-none text-[#0B1220]/[0.025] tracking-tighter absolute top-6 left-0 z-0"
-      >
+        className="pointer-events-none select-none whitespace-nowrap font-heading font-black text-[11.1vw] sm:text-[110px] lg:text-[190px] leading-none text-[#0B1220]/[0.045] sm:text-[#0B1220]/[0.025] tracking-tighter absolute top-5 sm:top-6 left-1/2 -translate-x-1/2 z-0"      >
         BAIT AL NOKHADA
       </div>
 
-      <div className="site-container relative z-10 space-y-14 lg:space-y-16">
+      <div className="site-container relative z-10 -mt-7 sm:mt-0 space-y-14 lg:space-y-16">
         {/* 1. البيان الافتتاحي بنمط المجلات المعمارية الفاخرة (Editorial Statement) */}
         <div className="max-w-5xl space-y-6">
           <div className="scroll-item inline-flex items-center gap-2.5 text-xs font-mono font-bold tracking-[0.2em] uppercase text-[#b87d0e]">
@@ -148,7 +147,7 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
                 onClick={() => {
                   track("whatsAPP Click", { location: "Homepage Hero" });
                 }}
-                className="group inline-flex items-center justify-between px-5 py-3.5 rounded-2xl bg-[#0B1220] hover:bg-[#16a34a] text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-md"
+                className="group inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-[#0B1220] hover:bg-[#16a34a] text-white font-bold text-xs sm:text-sm transition-all duration-300 shadow-md"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <svg
@@ -205,29 +204,26 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
                   <div className="flex items-baseline justify-between gap-4">
                     <div className="flex items-baseline gap-3">
                       <span
-                        className={`font-mono text-xs font-bold transition-colors ${
-                          isSelected ? "text-[#df9d17]" : "text-slate-400"
-                        }`}
+                        className={`font-mono text-xs font-bold transition-colors ${isSelected ? "text-[#df9d17]" : "text-slate-400"
+                          }`}
                       >
                         {pillar.num}
                       </span>
                       <h2
-                        className={`text-base sm:text-lg font-black font-heading uppercase tracking-wide transition-colors ${
-                          isSelected
+                        className={`text-base sm:text-lg font-black font-heading uppercase tracking-wide transition-colors ${isSelected
                             ? "text-[#0B1220]"
                             : "text-slate-400 group-hover:text-slate-700"
-                        }`}
+                          }`}
                       >
                         {pillar.title}
                       </h2>
                     </div>
 
                     <span
-                      className={`text-xl sm:text-2xl font-black font-mono tracking-tight transition-all duration-300 ${
-                        isSelected
+                      className={`text-xl sm:text-2xl font-black font-mono tracking-tight transition-all duration-300 ${isSelected
                           ? "text-[#df9d17] scale-105"
                           : "text-slate-300 group-hover:text-slate-500"
-                      }`}
+                        }`}
                     >
                       {pillar.statValue}
                     </span>
@@ -235,11 +231,10 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
 
                   {/* الوصف يفتح بنعومة للركيزة النشطة فقط */}
                   <div
-                    className={`grid transition-all duration-300 ease-out ${
-                      isSelected
+                    className={`grid transition-all duration-300 ease-out ${isSelected
                         ? "grid-rows-[1fr] opacity-100 mt-3"
                         : "grid-rows-[0fr] opacity-0 mt-0"
-                    }`}
+                      }`}
                   >
                     <div className="overflow-hidden pl-7">
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -263,13 +258,12 @@ Contact Bait Al Nokhada for reliable tent solutions—manufactured in the UAE, d
               fill
               quality={80}
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className={`object-cover object-center transition-all duration-700 ease-out ${
-                activeIdx === 0
+              className={`object-cover object-center transition-all duration-700 ease-out ${activeIdx === 0
                   ? "scale-100 object-center"
                   : activeIdx === 1
-                  ? "scale-105 object-left"
-                  : "scale-105 object-right"
-              }`}
+                    ? "scale-105 object-left"
+                    : "scale-105 object-right"
+                }`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white text-xs font-mono">
