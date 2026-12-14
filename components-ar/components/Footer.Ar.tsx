@@ -330,7 +330,7 @@ const FooterAr = memo(function FooterAr() {
         <div className="space-y-1.5 sm:space-y-1 overflow-hidden">
           <motion.div
             style={{ x: wordmarkX }}
-            className="font-black tracking-[-0.02em] leading-[0.95] text-[#090D16] text-[15.5vw] sm:text-[clamp(2.2rem,9.8vw,8.8rem)] whitespace-nowrap origin-right scale-x-105 sm:scale-x-115"
+            className="font-black tracking-[-0.02em] leading-[0.95] text-[#090D16] text-[12.8vw] sm:text-[clamp(2.2rem,9.8vw,8.8rem)] whitespace-nowrap origin-right scale-x-100 sm:scale-x-115"
           >
             بيت النوخذة
           </motion.div>
