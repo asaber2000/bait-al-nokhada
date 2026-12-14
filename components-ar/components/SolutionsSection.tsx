@@ -166,7 +166,7 @@ export default function ArabicSolutionsSection() {
 
       <div className="site-container relative z-10 space-y-5">
         {/* 1. شريط اختيار الحلول بالكامل بدون سكرول داخلي */}
-        <div className="scroll-item flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div className="scroll-item flex md:flex-wrap items-center gap-2 sm:gap-2.5 overflow-x-auto md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-1 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
           {solutions.map((item, idx) => {
             const isSelected = selectedIdx === idx;
             return (
@@ -174,7 +174,7 @@ export default function ArabicSolutionsSection() {
                 key={item.id}
                 onMouseEnter={() => setSelectedIdx(idx)}
                 onClick={() => setSelectedIdx(idx)}
-                className={`relative px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-colors duration-300 cursor-pointer flex items-center gap-2 border ${isSelected
+                className={`relative shrink-0 px-3.5 md:px-4 py-2 md:py-2.5 rounded-full text-sm sm:text-xs md:text-sm font-bold tracking-normal antialiased transition-colors duration-300 cursor-pointer flex items-center gap-2 border ${isSelected
                   ? "bg-[#df9d17] md:bg-transparent text-white border-[#df9d17]"
                   : "bg-white text-slate-700 border-slate-200/90 hover:border-[#df9d17]/50 hover:text-[#0B1220]"
                   }`}
@@ -201,7 +201,7 @@ export default function ArabicSolutionsSection() {
         <div className="scroll-item rounded-3xl bg-white border border-slate-200/80 shadow-lg overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* الجانب الأيمن في RTL: الصورة العريضة (7 أعمدة) */}
-            <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] lg:min-h-[440px] bg-slate-900 overflow-hidden group">
+            <div className="lg:col-span-7 relative h-56 md:h-auto md:min-h-[380px] lg:min-h-[440px] bg-slate-900 overflow-hidden group">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeItem.id}
@@ -242,9 +242,9 @@ export default function ArabicSolutionsSection() {
             </div>
 
             {/* الجانب الأيسر في RTL: بطاقة التفاصيل الهندسية (5 أعمدة) */}
-            <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative bg-white">
+            <div className="lg:col-span-5 p-5 md:p-8 lg:p-10 flex flex-col justify-between relative bg-white">
               {/* رقم مائي هندسي كبير في الخلفية */}
-              <span className="absolute top-4 left-6 font-mono text-7xl sm:text-8xl font-black text-slate-100 select-none pointer-events-none">
+              <span className="absolute top-4 left-6 font-mono text-5xl md:text-8xl font-black text-slate-100 select-none pointer-events-none">
                 {activeItem.id}
               </span>
 
@@ -287,7 +287,7 @@ export default function ArabicSolutionsSection() {
               </AnimatePresence>
 
               {/* أزرار الإجراء في الأسفل */}
-              <div className="pt-8 mt-6 border-t border-slate-100 flex flex-wrap items-center gap-3 relative z-10">
+              <div className="pt-5 md:pt-8 mt-4 md:mt-6 border-t border-slate-100 flex flex-wrap items-center gap-3 relative z-10">
                 <Link
                   href={activeItem.href}
                   className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0B1220] hover:bg-[#df9d17] text-white font-bold text-xs tracking-normal transition-all duration-300 shadow-sm hover:shadow-md group"
