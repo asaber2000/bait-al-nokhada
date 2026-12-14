@@ -78,7 +78,7 @@ function TestimonialCardAr({ item }: { item: typeof allTestimonialsAr[0] }) {
 
       <div className="space-y-4 relative z-10">
         <Quote className="w-6 h-6 text-[#df9d17] group-hover:text-[#b87d0e] transition-colors shrink-0 rotate-180" />
-        <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed italic">
+        <p className="text-sm text-slate-600 font-normal leading-relaxed italic">
           «{item.quote}»
         </p>
       </div>

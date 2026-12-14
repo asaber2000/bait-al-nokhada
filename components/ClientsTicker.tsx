@@ -22,7 +22,7 @@ const clients = [
   { name: "Sharjah Gov", logo: "/images/Government-of-Sharjah-Agriculture-Livestock-Department.svg", filterType: "normal", scale: 1.20 },
   { name: "Etihad Rail", logo: "/images/Etihad-Rail-UAE (1).svg", filterType: "normal", scale: 1.20 },
   { name: "Dubai Media", logo: "/images/ADM-logo.svg", filterType: "normal", scale: 1.20 },
-  { name: "Tesla", logo: "/images/Tesla-Logo (1).svg", filterType: "normal", scale: 1.80 },
+  { name: "Tesla", logo: "/images/Tesla-Logooo.svg", filterType: "normal", scale: 1.80 },
 ];
 
 export default function ClientsTicker() {
@@ -62,7 +62,7 @@ useEffect(() => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[250px] bg-[#df9d17]/5 blur-[180px] rounded-full pointer-events-none" />
 
       <div className="scroll-item w-full px-6 mb-12 text-center">
-        <span className="text-xs uppercase tracking-[0.25em] font-bold text-[#df9d17] bg-[#df9d17]/10 border border-[#df9d17]/30 px-5 py-2 rounded-full shadow-xs">
+        <span className="inline-block max-w-full text-[12px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.25em] font-bold text-[#df9d17] bg-[#df9d17]/10 border border-[#df9d17]/30 px-4 sm:px-5 py-2 rounded-2xl sm:rounded-full shadow-xs leading-relaxed">
           Trusted by Global Enterprises & Government Entities
         </span>
       </div>

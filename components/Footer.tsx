@@ -107,8 +107,7 @@ const Footer = memo(function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative bg-[#FDFCF7] text-[#090D16] border-t border-slate-200/80 pt-16 pb-10 overflow-hidden"
-    >
+      className="relative bg-[#FDFCF7] text-[#090D16] border-t border-slate-200/80 pt-10 sm:pt-16 pb-8 sm:pb-10 overflow-hidden"    >
       {/* شريط متحرك مستمر خفيف وهادئ يعطي حركة دائمة */}
       <div className="border-y border-slate-200/80 bg-white/70 py-2.5 sm:py-3 mb-10 sm:mb-12 overflow-hidden select-none">
         <motion.div
@@ -127,8 +126,7 @@ const Footer = memo(function Footer() {
       </div>
 
       {/* الأعمدة الرئيسية: فهرس هندسي مفتوح وراقي بدون أرقام */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:divide-x lg:divide-slate-200/80 gap-y-12 lg:gap-y-0">
-        {/* Brand Column (4 Cols) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:divide-x lg:divide-slate-200/80 gap-y-8 sm:gap-y-12 lg:gap-y-0">        {/* Brand Column (4 Cols) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -190,7 +188,7 @@ const Footer = memo(function Footer() {
             </h4>
           </div>
 
-          <ul className="space-y-3 text-sm">
+          <ul className="space-y-1.5 sm:space-y-3 text-sm">
             {quickLinks.map((link, idx) => (
               <li key={idx}>
                 <Link
@@ -336,10 +334,9 @@ const Footer = memo(function Footer() {
             BAIT AL NOKHADA
           </motion.div>
           <motion.div
-            style={{ x: wordmarkAccentX }}
-            className="font-extrabold uppercase tracking-[0.12em] sm:tracking-[0.26em] text-[9px] sm:text-xs text-[#9C6600] leading-relaxed sm:leading-normal"
+            className="sm:[transform:var(--wordmark-x)] font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.26em] text-[10px] sm:text-xs text-[#9C6600] leading-relaxed sm:leading-normal"
           >
-            ARCHITECTURAL TENTS &amp; STRUCTURES • DUBAI • UAE • KSA • GCC • WORLDWIDE
+            ARCHITECTURAL TENTS & STRUCTURES • DUBAI • UAE • KSA • GCC • WORLDWIDE
           </motion.div>
         </div>
       </div>

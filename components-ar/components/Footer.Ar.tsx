@@ -107,7 +107,7 @@ const FooterAr = memo(function FooterAr() {
   return (
     <footer
       ref={footerRef}
-      className="relative bg-[#FDFCF7] text-[#090D16] border-t border-slate-200/80 pt-16 pb-10 text-right overflow-hidden"
+      className="relative bg-[#FDFCF7] text-[#090D16] border-t border-slate-200/80 pt-10 sm:pt-16 pb-8 sm:pb-10 text-right overflow-hidden"
       dir="rtl"
     >
       {/* شريط متحرك مستمر خفيف وهادئ يعطي حركة دائمة */}
@@ -127,7 +127,7 @@ const FooterAr = memo(function FooterAr() {
         </motion.div>
       </div>
       {/* الأعمدة الرئيسية: فهرس هندسي مفتوح وراقي بدون أرقام */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-12 lg:gap-x-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-8 sm:gap-y-12 lg:gap-x-8">
         {/* العمود الرابع: معلومات الشركة والنبذة (4 أعمدة) */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -189,7 +189,7 @@ const FooterAr = memo(function FooterAr() {
             </h4>
           </div>
 
-          <ul className="space-y-3 text-sm">
+          <ul className="space-y-1.5 sm:space-y-3 text-sm">
             {quickLinks.map((item, idx) => (
               <li key={idx}>
                 <Link
@@ -327,16 +327,15 @@ const FooterAr = memo(function FooterAr() {
 
       {/* حركة سحب تفاعلية مرتبطة بالسكرول لكلمة بيت النوخذة الكبيرة */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-200/80 select-none">
-        <div className="space-y-1.5 sm:space-y-1">
+        <div className="space-y-1.5 sm:space-y-1 overflow-hidden">
           <motion.div
             style={{ x: wordmarkX }}
-            className="font-black tracking-[-0.02em] leading-[0.95] text-[#090D16] text-[clamp(2.2rem,9.8vw,8.8rem)] whitespace-nowrap origin-right scale-x-105 sm:scale-x-115"
+            className="font-black tracking-[-0.02em] leading-[0.95] text-[#090D16] text-[15.5vw] sm:text-[clamp(2.2rem,9.8vw,8.8rem)] whitespace-nowrap origin-right scale-x-105 sm:scale-x-115"
           >
             بيت النوخذة
           </motion.div>
           <motion.div
-            style={{ x: wordmarkAccentX }}
-            className="font-extrabold tracking-[0.04em] text-[9px] sm:[12px] md:text-[13px] text-[#df9d17] leading-relaxed sm:leading-normal pt-1"
+            className="sm:[transform:var(--wordmark-x)] font-extrabold tracking-[0.02em] sm:tracking-[0.04em] text-[11px] sm:text-[12px] md:text-[13px] text-[#df9d17] leading-relaxed sm:leading-normal pt-1"
           >
             هياكل معمارية وخيام • دبي • الإمارات • السعودية • الخليج • العالم
           </motion.div>
