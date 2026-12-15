@@ -52,6 +52,7 @@ const itemVariants: Variants = {
     },
   },
 };
+
 const shutterVariants: Variants = {
   initial: { y: "-100%" },
   animate: (i: number) => ({
@@ -71,7 +72,6 @@ const shutterVariants: Variants = {
     },
   }),
 };
-
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -127,7 +127,6 @@ export default function Navbar() {
       window.history.scrollRestoration = "auto";
     }
 
-
     let prevScrolled = window.scrollY > 80;
     setIsScrolled(prevScrolled);
 
@@ -175,16 +174,18 @@ export default function Navbar() {
       {/* الترويسة الرئيسية للموقع */}
       <header
         dir="ltr"
-        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${isScrolled
-          ? "bg-[#FDFCF7]/95 backdrop-blur-md shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] py-3.5"
-          : "bg-transparent py-6 sm:py-8"
-          }`}
+        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${
+          isScrolled
+            ? "bg-[#FDFCF7]/95 backdrop-blur-md shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] py-3.5"
+            : "bg-transparent py-6 sm:py-8"
+        }`}
       >
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
           <Link href="/" className="flex items-center group transition-transform duration-300 hover:scale-[1.02]">
             <div
-              className={`relative transition-all duration-300 ${isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
-                }`}
+              className={`relative transition-all duration-300 ${
+                isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
+              }`}
             >
               <Image
                 src="/logo.png"
@@ -262,15 +263,6 @@ export default function Navbar() {
                 }}
               />
               <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#df9d17]/5 blur-[200px] rounded-full pointer-events-none" />
-              {/* الخلفية الهندسية الخافتة */}
-              <div
-                className="absolute inset-0 opacity-[0.035] pointer-events-none"
-                style={{
-                  backgroundImage: "radial-gradient(#df9d17 1px, transparent 1px)",
-                  backgroundSize: "32px 32px",
-                }}
-              />
-              <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#df9d17]/5 blur-[200px] rounded-full pointer-events-none" />
 
               {/* الهيدر العلوي في وضع المنيو */}
               <div className="w-full border-b border-slate-200/80 shrink-0 relative z-20">
@@ -303,7 +295,7 @@ export default function Navbar() {
               {/* مساحة العرض الرئيسية */}
               <div className="w-full flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 relative z-10 flex flex-col justify-center">
 
-                {/* تجربة الموبايل (Native Mobile Accordion) */}
+                {/* تجربة الموبايل */}
                 <div className="lg:hidden flex flex-col space-y-2 py-4">
                   <Link
                     href="/"
@@ -311,36 +303,44 @@ export default function Navbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>Home</span>
-                    <span className="text-xs font-mono text-slate-400">01</span>
                   </Link>
+
                   <Link
                     href="/about-us"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>About Us</span>
-                    <span className="text-xs font-mono text-slate-400">02</span>
                   </Link>
 
-                  {/* اكورديون المنتجات على الموبايل */}
+                  {/* خانة المنتجات على الموبايل: النص يذهب لـ /products والسهم يفتح القائمة */}
                   <div className="border-b border-slate-200/70 pb-2">
-                    <button
-                      onClick={() =>
-                        setMobileAccordion(mobileAccordion === "products" ? null : "products")
-                      }
-                      className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading uppercase text-slate-900"
-                    >
-                      <span className="flex items-center gap-2">
+                    <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading uppercase text-slate-900">
+                      <Link
+                        href="/products"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
+                      >
                         <span>Products</span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/20">
                           {productsList.length}
                         </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${mobileAccordion === "products" ? "rotate-180 text-[#df9d17]" : ""
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileAccordion(mobileAccordion === "products" ? null : "products")
+                        }
+                        aria-label="Toggle Products List"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${
+                            mobileAccordion === "products" ? "rotate-180 text-[#df9d17]" : ""
                           }`}
-                      />
-                    </button>
+                        />
+                      </button>
+                    </div>
 
                     <AnimatePresence>
                       {mobileAccordion === "products" && (
@@ -373,25 +373,34 @@ export default function Navbar() {
                     </AnimatePresence>
                   </div>
 
-                  {/* اكورديون الحلول على الموبايل */}
+                  {/* خانة الحلول على الموبايل: النص يذهب لـ /solutions والسهم يفتح القائمة */}
                   <div className="border-b border-slate-200/70 pb-2">
-                    <button
-                      onClick={() =>
-                        setMobileAccordion(mobileAccordion === "solutions" ? null : "solutions")
-                      }
-                      className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading uppercase text-slate-900"
-                    >
-                      <span className="flex items-center gap-2">
+                    <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading uppercase text-slate-900">
+                      <Link
+                        href="/solutions"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
+                      >
                         <span>Solutions</span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/20">
                           {solutionsList.length}
                         </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${mobileAccordion === "solutions" ? "rotate-180 text-[#df9d17]" : ""
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileAccordion(mobileAccordion === "solutions" ? null : "solutions")
+                        }
+                        aria-label="Toggle Solutions List"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${
+                            mobileAccordion === "solutions" ? "rotate-180 text-[#df9d17]" : ""
                           }`}
-                      />
-                    </button>
+                        />
+                      </button>
+                    </div>
 
                     <AnimatePresence>
                       {mobileAccordion === "solutions" && (
@@ -430,7 +439,6 @@ export default function Navbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>Projects</span>
-                    <span className="text-xs font-mono text-slate-400">04</span>
                   </Link>
 
                   <Link
@@ -439,7 +447,6 @@ export default function Navbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>News</span>
-                    <span className="text-xs font-mono text-slate-400">06</span>
                   </Link>
 
                   <Link
@@ -448,10 +455,8 @@ export default function Navbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>Contact</span>
-                    <span className="text-xs font-mono text-slate-400">06</span>
                   </Link>
                 </div>
-
 
                 {/* تجربة الديسكتوب (Clean Architectural Split with Extended Height) */}
                 <div className="hidden lg:grid grid-cols-12 gap-10 xl:gap-14 items-center min-h-[480px]">
@@ -486,10 +491,11 @@ export default function Navbar() {
                       <Link
                         href="/products"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${activeTab === "products"
-                          ? "text-[#df9d17] translate-x-2"
-                          : "text-[#0B1220]/75 hover:text-[#df9d17]"
-                          }`}
+                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${
+                          activeTab === "products"
+                            ? "text-[#df9d17] translate-x-2"
+                            : "text-[#0B1220]/75 hover:text-[#df9d17]"
+                        }`}
                       >
                         <span className="flex items-center gap-3">
                           Products
@@ -509,10 +515,11 @@ export default function Navbar() {
                       <Link
                         href="/solutions"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${activeTab === "solutions"
-                          ? "text-[#df9d17] translate-x-2"
-                          : "text-[#0B1220]/75 hover:text-[#df9d17]"
-                          }`}
+                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${
+                          activeTab === "solutions"
+                            ? "text-[#df9d17] translate-x-2"
+                            : "text-[#0B1220]/75 hover:text-[#df9d17]"
+                        }`}
                       >
                         <span className="flex items-center gap-3">
                           Solutions
@@ -685,26 +692,26 @@ export default function Navbar() {
               {/* الشريط السفلي المتناسق */}
               <div className="w-full border-t border-slate-200/80 bg-[#FDFCF7] shrink-0 relative z-20">
                 <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-6 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-                    <div className="flex flex-wrap items-center gap-6">
-                      <a href="tel:+971558850631" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <Phone className="w-3.5 h-3.5 text-[#df9d17]" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-xs">
+                    <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6">
+                      <a href="tel:+971558850631" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <Phone className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
                         <span>+971 55 885 0631</span>
                       </a>
 
-                      <a href="https://wa.me/97143444091" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <MessageCircle className="w-3.5 h-3.5 text-[#df9d17]" />
+                      <a href="https://wa.me/97143444091" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <MessageCircle className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
                         <span>+971 4 344 4091</span>
                       </a>
 
-                      <a href="mailto:info@baitalnokhada.com" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <Mail className="w-3.5 h-3.5 text-[#df9d17]" />
-                        <span>info@baitalnokhada.com</span>
+                      <a href="mailto:info@baitalnokhada.com" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <Mail className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
+                        <span className="truncate">info@baitalnokhada.com</span>
                       </a>
 
-                      <a href="mailto:info.Ksa@baitalnokhada.com" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <Mail className="w-3.5 h-3.5 text-[#df9d17]" />
-                        <span>info.Ksa@baitalnokhada.com</span>
+                      <a href="mailto:info.Ksa@baitalnokhada.com" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <Mail className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
+                        <span className="truncate">info.Ksa@baitalnokhada.com</span>
                       </a>
                     </div>
 
@@ -712,9 +719,9 @@ export default function Navbar() {
                       href="https://www.google.com/maps/place/%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D9%86%D9%88%D8%AE%D8%B0%D8%A9+-+BAITALNOKHADA+TENTS+FACTORY+-HEAD+OFFICE+DUBAI%E2%80%AD/@24.934106,55.065001,10z/data=!4m6!3m5!1s0x3e5f0da58ab6364d:0xb668e74c8c5b934b!8m2!3d24.9341063!4d55.065001!16s%2Fg%2F11k3_kdvx5?hl=en&entry=ttu&g_ep=EgoyMDI2MDkwMS4wIKXMDSoASAFQAw%3D%3D"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors"
+                      className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-[#df9d17]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
                       <span>Technopark, Mina Jebel Ali, Dubai, UAE</span>
                     </a>
                   </div>
@@ -742,14 +749,16 @@ export default function Navbar() {
                           className="w-8 h-8 rounded-full bg-white border border-slate-200/90 flex items-center justify-center text-slate-700 hover:bg-[#df9d17] hover:border-[#df9d17] hover:text-white transition-all duration-300 shadow-2xs hover:scale-105"
                           aria-label={s.label}
                         >
-                          <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d={s.path} /></svg>
+                          <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                            <path d={s.path} />
+                          </svg>
                         </a>
                       ))}
                     </div>
                   </div>
                 </div>
               </div>
-
+              
             </motion.div>
           </div>
         )}

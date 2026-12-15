@@ -13,8 +13,6 @@ import {
   MapPin,
   Sparkles,
   MessageCircle,
-  Building,
-  Layers,
   ChevronDown,
 } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
@@ -146,7 +144,6 @@ export default function ArabicNavbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
@@ -178,17 +175,19 @@ export default function ArabicNavbar() {
       {/* الترويسة الرئيسية للموقع */}
       <header
         dir="rtl"
-        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${isScrolled
-          ? "bg-[#FDFCF7]/95 backdrop-blur-md shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] py-3"
-          : "bg-transparent py-6 sm:py-8"
-          }`}
+        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${
+          isScrolled
+            ? "bg-[#FDFCF7]/95 backdrop-blur-md shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] py-3"
+            : "bg-transparent py-6 sm:py-8"
+        }`}
       >
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
           {/* اللوجو العربي */}
           <Link href="/ar" className="flex items-center group transition-transform duration-300 hover:scale-[1.02]">
             <div
-              className={`relative transition-all duration-300 ${isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
-                }`}
+              className={`relative transition-all duration-300 ${
+                isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
+              }`}
             >
               <Image
                 src="/logo.png"
@@ -302,7 +301,7 @@ export default function ArabicNavbar() {
               {/* مساحة العرض الرئيسية */}
               <div className="w-full flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8 relative z-10 flex flex-col justify-center">
 
-                {/* تجربة الموبايل (Native Mobile Accordion العربي) */}
+                {/* تجربة الموبايل (العربي) */}
                 <div className="lg:hidden flex flex-col space-y-2 py-4">
                   <Link
                     href="/ar"
@@ -310,7 +309,6 @@ export default function ArabicNavbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>الرئيسية</span>
-                    <span className="text-xs font-mono text-slate-400">01</span>
                   </Link>
 
                   <Link
@@ -319,28 +317,36 @@ export default function ArabicNavbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>من نحن</span>
-                    <span className="text-xs font-mono text-slate-400">02</span>
                   </Link>
 
-                  {/* أكورديون المنتجات على الموبايل */}
+                  {/* خانة المنتجات على الموبايل: النص يذهب لـ /ar/products والسهم يفتح القائمة */}
                   <div className="border-b border-slate-200/70 pb-2">
-                    <button
-                      onClick={() =>
-                        setMobileAccordion(mobileAccordion === "products" ? null : "products")
-                      }
-                      className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading text-slate-900"
-                    >
-                      <span className="flex items-center gap-2">
+                    <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading text-slate-900">
+                      <Link
+                        href="/ar/products"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
+                      >
                         <span>المنتجات</span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/20">
                           {productsList.length}
                         </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${mobileAccordion === "products" ? "rotate-180 text-[#df9d17]" : ""
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileAccordion(mobileAccordion === "products" ? null : "products")
+                        }
+                        aria-label="إظهار أو إخفاء قائمة المنتجات"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${
+                            mobileAccordion === "products" ? "rotate-180 text-[#df9d17]" : ""
                           }`}
-                      />
-                    </button>
+                        />
+                      </button>
+                    </div>
 
                     <AnimatePresence>
                       {mobileAccordion === "products" && (
@@ -374,25 +380,34 @@ export default function ArabicNavbar() {
                     </AnimatePresence>
                   </div>
 
-                  {/* أكورديون الحلول والخدمات على الموبايل */}
+                  {/* خانة الحلول والخدمات على الموبايل: النص يذهب لـ /ar/solutions والسهم يفتح القائمة */}
                   <div className="border-b border-slate-200/70 pb-2">
-                    <button
-                      onClick={() =>
-                        setMobileAccordion(mobileAccordion === "solutions" ? null : "solutions")
-                      }
-                      className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading text-slate-900"
-                    >
-                      <span className="flex items-center gap-2">
+                    <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading text-slate-900">
+                      <Link
+                        href="/ar/solutions"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
+                      >
                         <span>الحلول والخدمات</span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/20">
                           {solutionsList.length}
                         </span>
-                      </span>
-                      <ChevronDown
-                        className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${mobileAccordion === "solutions" ? "rotate-180 text-[#df9d17]" : ""
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setMobileAccordion(mobileAccordion === "solutions" ? null : "solutions")
+                        }
+                        aria-label="إظهار أو إخفاء قائمة الحلول والخدمات"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                      >
+                        <ChevronDown
+                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${
+                            mobileAccordion === "solutions" ? "rotate-180 text-[#df9d17]" : ""
                           }`}
-                      />
-                    </button>
+                        />
+                      </button>
+                    </div>
 
                     <AnimatePresence>
                       {mobileAccordion === "solutions" && (
@@ -432,7 +447,6 @@ export default function ArabicNavbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>المشاريع</span>
-                    <span className="text-xs font-mono text-slate-400">04</span>
                   </Link>
 
                   <Link
@@ -441,7 +455,6 @@ export default function ArabicNavbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>المقالات والأخبار</span>
-                    <span className="text-xs font-mono text-slate-400">06</span>
                   </Link>
 
                   <Link
@@ -450,7 +463,6 @@ export default function ArabicNavbar() {
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>تواصل معنا</span>
-                    <span className="text-xs font-mono text-slate-400">06</span>
                   </Link>
                 </div>
 
@@ -487,10 +499,11 @@ export default function ArabicNavbar() {
                       <Link
                         href="/ar/products"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading ${activeTab === "products"
-                          ? "text-[#df9d17] -translate-x-2"
-                          : "text-[#0B1220]/80 hover:text-[#df9d17]"
-                          }`}
+                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading ${
+                          activeTab === "products"
+                            ? "text-[#df9d17] -translate-x-2"
+                            : "text-[#0B1220]/80 hover:text-[#df9d17]"
+                        }`}
                       >
                         <span className="flex items-center gap-3">
                           المنتجات
@@ -510,10 +523,11 @@ export default function ArabicNavbar() {
                       <Link
                         href="/ar/solutions"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading ${activeTab === "solutions"
-                          ? "text-[#df9d17] -translate-x-2"
-                          : "text-[#0B1220]/80 hover:text-[#df9d17]"
-                          }`}
+                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading ${
+                          activeTab === "solutions"
+                            ? "text-[#df9d17] -translate-x-2"
+                            : "text-[#0B1220]/80 hover:text-[#df9d17]"
+                        }`}
                       >
                         <span className="flex items-center gap-3">
                           الحلول والخدمات
@@ -703,26 +717,26 @@ export default function ArabicNavbar() {
               {/* الشريط السفلي المتناسق */}
               <div className="w-full border-t border-slate-200/80 bg-[#FDFCF7] shrink-0 relative z-20">
                 <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-4 pb-6 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
-                    <div className="flex flex-wrap items-center gap-6">
-                      <a href="tel:+971558850631" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <Phone className="w-3.5 h-3.5 text-[#df9d17]" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-xs">
+                    <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 sm:gap-6">
+                      <a href="tel:+971558850631" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <Phone className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
                         <span dir="ltr">+971 55 885 0631</span>
                       </a>
 
-                      <a href="https://wa.me/97143444091" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <MessageCircle className="w-3.5 h-3.5 text-[#df9d17]" />
+                      <a href="https://wa.me/97143444091" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <MessageCircle className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
                         <span dir="ltr">+971 4 344 4091</span>
                       </a>
 
-                      <a href="mailto:info@baitalnokhada.com" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <Mail className="w-3.5 h-3.5 text-[#df9d17]" />
-                        <span dir="ltr">info@baitalnokhada.com</span>
+                      <a href="mailto:info@baitalnokhada.com" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <Mail className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
+                        <span dir="ltr" className="truncate">info@baitalnokhada.com</span>
                       </a>
 
-                      <a href="mailto:info.Ksa@baitalnokhada.com" className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
-                        <Mail className="w-3.5 h-3.5 text-[#df9d17]" />
-                        <span dir="ltr">info.Ksa@baitalnokhada.com</span>
+                      <a href="mailto:info.Ksa@baitalnokhada.com" className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors">
+                        <Mail className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
+                        <span dir="ltr" className="truncate">info.Ksa@baitalnokhada.com</span>
                       </a>
                     </div>
 
@@ -730,9 +744,9 @@ export default function ArabicNavbar() {
                       href="https://www.google.com/maps/place/%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D9%86%D9%88%D8%AE%D8%B0%D8%A9+-+BAITALNOKHADA+TENTS+FACTORY+-HEAD+OFFICE+DUBAI%E2%80%AD/@24.934106,55.065001,10z/data=!4m6!3m5!1s0x3e5f0da58ab6364d:0xb668e74c8c5b934b!8m2!3d24.9341063!4d55.065001!16s%2Fg%2F11k3_kdvx5?hl=en&entry=ttu&g_ep=EgoyMDI2MDkwMS4wIKXMDSoASAFQAw%3D%3D"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors"
+                      className="flex items-center gap-2.5 px-3 py-2 lg:p-0 rounded-xl lg:rounded-none bg-white lg:bg-transparent border border-slate-200/70 lg:border-0 font-semibold text-slate-800 hover:text-[#df9d17] transition-colors"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-[#df9d17]" />
+                      <MapPin className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
                       <span>تكنوبارك، ميناء جبل علي، دبي، الإمارات</span>
                     </a>
                   </div>
@@ -769,10 +783,9 @@ export default function ArabicNavbar() {
               </div>
 
             </motion.div>
-          </div >
-        )
-        }
-      </AnimatePresence >
+          </div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
