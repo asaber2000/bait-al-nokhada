@@ -11,7 +11,7 @@ export default function AboutJourneyClient({ journeyMilestones }: { journeyMiles
 
   return (
     <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b border-slate-200/60 relative overflow-hidden bg-[#FDFCF7]">
-      <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+      <div className="text-center max-w-3xl mx-auto space-y-4.5 mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/30 shadow-xs">
           <Compass className="w-3.5 h-3.5" />
           <span>Our Heritage & Milestones</span>
@@ -19,7 +19,7 @@ export default function AboutJourneyClient({ journeyMilestones }: { journeyMiles
         <h2 className="text-3xl sm:text-5xl font-black text-[#0B1220] font-heading tracking-tight">
           Company <span className="text-[#df9d17]">Journey</span>
         </h2>
-        <p className="text-xs sm:text-sm text-slate-600 font-normal max-w-md mx-auto leading-relaxed">
+        <p className="text-[15px] sm:text-[16px] text-slate-600 font-normal max-w-md mx-auto leading-relaxed">
           Tracing our progression from a local manufacturing pioneer to an international modular engineering powerhouse.
         </p>
       </div>
@@ -81,7 +81,7 @@ export default function AboutJourneyClient({ journeyMilestones }: { journeyMiles
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center w-full relative z-10">
-            <div className="lg:col-span-7 relative h-[320px] sm:h-[355px] shadow-md p-2 bg-white rounded-2xl group border border-slate-200/80">
+            <div className="lg:col-span-7 relative h-[215px] sm:h-[260px] lg:h-[355px] shadow-md p-2 bg-white rounded-2xl group border border-slate-200/80">
               <div className="relative w-full h-full rounded-xl overflow-hidden bg-slate-100">
                 <Image
                   key={active.image}
@@ -120,7 +120,7 @@ export default function AboutJourneyClient({ journeyMilestones }: { journeyMiles
                   </p>
                 </div>
 
-                <p className="text-slate-600 text-xs sm:text-sm lg:text-base font-normal leading-relaxed">
+                <p className="text-slate-600 text-[15px] sm:text-[16px] lg:text-base font-normal leading-relaxed">
                   {active.desc}
                 </p>
 

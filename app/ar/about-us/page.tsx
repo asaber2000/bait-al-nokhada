@@ -268,7 +268,7 @@ export default function ArabicAboutPage() {
               <Compass className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-black text-[#0B1220] font-heading">رؤيتنا</h3>
-            <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-slate-600 font-normal leading-relaxed">
               ترسيخ معايير متقدمة في الكفاءة الهندسية وجودة التصنيع من خلال منشآتنا المعيارية الحديثة. هدفنا أن نكون الشريك المفضل للحلول الإنشائية والقاعات المؤقتة وشبه الدائمة في الإمارات والسعودية والأسواق العالمية.
             </p>
           </div>
@@ -278,7 +278,7 @@ export default function ArabicAboutPage() {
               <Target className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-black text-[#0B1220] font-heading">رسالتنا</h3>
-            <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed">
+            <p className="text-[15px] sm:text-[17px] text-slate-600 font-normal leading-relaxed">
               تقديم منشآت معيارية وخيام هندسية عالية الاعتمادية تجمع بين سرعة التشييد الميداني، وأعلى اشتراطات الأمان المعتمدة، والتجهيزات الراقية؛ لتمكين المؤسسات والجهات المنظمة حول العالم من استضافة فعالياتها ومشاريعها بأعلى درجات الثقة والتميز.
             </p>
           </div>
@@ -294,7 +294,7 @@ export default function ArabicAboutPage() {
           <h2 className="text-3xl sm:text-5xl font-black text-[#0B1220] font-heading tracking-tight">
             قدراتنا الهندسية والتصنيعية الشاملة
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-normal">
+          <p className="text-[15px] sm:text-[17px] text-slate-600 font-normal">
             تصنيع محلي في مصانعنا، دراسات هندسية دقيقة، وتنفيذ ميداني سريع في الإمارات والسعودية وحول العالم.
           </p>
         </div>
@@ -322,7 +322,7 @@ export default function ArabicAboutPage() {
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed max-w-2xl antialiased">
+                    <p className="text-[13px] sm:text-[14px] text-slate-700 font-medium leading-relaxed max-w-2xl antialiased">
                       {item.desc}
                     </p>
                   </div>
@@ -351,7 +351,7 @@ export default function ArabicAboutPage() {
               </div>
             </div>
 
-            <p className="text-slate-700 text-sm sm:text-base font-normal leading-relaxed italic">
+            <p className="text-slate-700 text-[16px] sm:text-[18px] font-normal leading-relaxed italic">
               {`"في بيت النوخذة، نفخر بدمج الهندسة المعيارية الحديثة مع تراثنا الأصيل. كل منشأة نشيدها مصممة لتضع معياراً صناعياً يحتذى به في متانة البناء ودقة التنفيذ. التزامنا واضح: تقديم قاعات ومنشآت متطورة تضمن سلامة الأفراد، وتلبي طموحات شركائنا في دولة الإمارات، والمملكة العربية السعودية، ومشاريعنا حول العالم."`}
             </p>
 
@@ -375,8 +375,8 @@ export default function ArabicAboutPage() {
                 <Award className="w-6 h-6" />
                 <span className="text-4xl sm:text-5xl font-black text-[#0B1220] font-mono">+30</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">عاماً من الخبرة</p>
-              <p className="text-xs text-slate-600 font-normal leading-relaxed">دة تصنيع وتشييد المنشآت والخيام المعيارية في المنطقة منذ عام 1997.</p>
+              <p className="text-[15px] sm:text-[15px] sm:text-sm font-bold uppercase tracking-wider text-slate-800">عاماً من الخبرة</p>
+              <p className="text-[14px] sm:text-[15px] text-slate-600 font-normal leading-relaxed">دة تصنيع وتشييد المنشآت والخيام المعيارية في المنطقة منذ عام 1997.</p>
             </div>
 
             <div className="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-3">
@@ -384,8 +384,8 @@ export default function ArabicAboutPage() {
                 <Users className="w-6 h-6" />
                 <span className="text-4xl sm:text-5xl font-black text-[#0B1220] font-mono">+3,000</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">شريك ومؤسسة</p>
-              <p className="text-xs text-slate-600 font-normal leading-relaxed">علاقات وشراكات استراتيجية طويلة الأمد مع جهات حكومية وشركات كبرى.</p>
+              <p className="text-[15px] sm:text-[15px] sm:text-sm font-bold uppercase tracking-wider text-slate-800">شريك ومؤسسة</p>
+              <p className="text-[14px] sm:text-[15px] text-slate-600 font-normal leading-relaxed">علاقات وشراكات استراتيجية طويلة الأمد مع جهات حكومية وشركات كبرى.</p>
             </div>
 
             <div className="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-3">
@@ -393,8 +393,8 @@ export default function ArabicAboutPage() {
                 <Building className="w-6 h-6" />
                 <span className="text-4xl sm:text-5xl font-black text-[#0B1220] font-mono">+6,000</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">مشروع منجز</p>
-              <p className="text-xs text-slate-600 font-normal leading-relaxed">قاعات معارض، مستودعات، ومنشآت فعاليات كبرى تم تسليمها بنجاح محلياً وحول العالم.</p>
+              <p className="text-[15px] sm:text-[15px] font-bold uppercase tracking-wider text-slate-800">مشروع منجز</p>
+              <p className="text-[14px] sm:text-[15px] text-slate-600 font-normal leading-relaxed">قاعات معارض، مستودعات، ومنشآت فعاليات كبرى تم تسليمها بنجاح محلياً وحول العالم.</p>
             </div>
           </div>
         </div>

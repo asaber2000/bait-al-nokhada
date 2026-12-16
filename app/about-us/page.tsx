@@ -116,7 +116,7 @@ export default function AboutPage() {
       desc: "Expanded direct manufacturing supply across Saudi Arabia and the wider GCC to support giga-projects and entertainment seasons. Scaled operations to engineer and export custom modular structures worldwide for international commercial clients.",
       highlight: "Delivering high-span industrial and event structures across the GCC and worldwide markets.",
       image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/About+Page/Bait-Al-Nokhada-New-Front.webp",
-      imagePosition: "object-[75%_center]",
+      imagePosition: "object-[95%_center]",
     },
     {
       year: "Now",
@@ -271,7 +271,7 @@ export default function AboutPage() {
               <Compass className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-black text-[#0B1220] font-heading">Our Vision</h3>
-            <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed">
+            <p className="text-[15px] sm:text-[16px] text-slate-600 font-normal leading-relaxed">
               To set industry benchmarks in durability, engineering precision, and modern design through advanced modular structures. As a premier manufacturer, our goal is to remain the preferred global partner for temporary and semi-permanent venues across the GCC and worldwide.
             </p>
           </div>
@@ -281,7 +281,7 @@ export default function AboutPage() {
               <Target className="w-6 h-6" />
             </div>
             <h3 className="text-2xl font-black text-[#0B1220] font-heading">Our Mission</h3>
-            <p className="text-xs sm:text-sm text-slate-600 font-normal leading-relaxed">
+            <p className="text-[15px] sm:text-[16px] text-slate-600 font-normal leading-relaxed">
               To deliver reliable, high-performance modular structures that unite rapid on-site assembly, certified safety standards, and functional luxury. We engineer bespoke temporary and semi-permanent solutions that empower governments, global brands, and enterprises worldwide to host landmark projects with complete confidence.
             </p>
           </div>
@@ -297,7 +297,7 @@ export default function AboutPage() {
           <h2 className="text-3xl sm:text-5xl font-black text-[#0B1220] font-heading tracking-tight">
             End-to-End Structural Capabilities
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-normal">
+          <p className="text-[15px] sm:text-[16px] text-slate-600 font-normal">
             In-house manufacturing, precision structural engineering, and rapid on-site installation across the UAE, KSA, and worldwide.
           </p>
         </div>
@@ -325,7 +325,7 @@ export default function AboutPage() {
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed max-w-2xl antialiased">
+                    <p className="text-[13px] sm:text-[14px] text-slate-700 font-medium leading-relaxed max-w-2xl antialiased">
                       {item.desc}
                     </p>
                   </div>
@@ -353,7 +353,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <p className="text-slate-700 text-sm sm:text-base font-medium leading-relaxed italic">
+            <p className="text-slate-700 text-[15px] sm:text-base font-medium leading-relaxed italic">
               {`"At Bait Al Nokhada, we proudly blend modern modular architecture with our rich royal traditions. Every project we craft is engineered to set international benchmarks in the tensile structures industry. Our mission is simple: to deliver high-capacity shelters that combine structural integrity, aesthetic prestige, and German-certified safety across the UAE, KSA, and the GCC."`}
             </p>
 
@@ -377,8 +377,8 @@ export default function AboutPage() {
                 <Award className="w-6 h-6" />
                 <span className="text-4xl sm:text-5xl font-black text-[#0B1220] font-mono">30+</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">Years Experience</p>
-              <p className="text-xs text-slate-600 font-normal leading-relaxed">Pioneering modular architecture in the GCC since 1997.</p>
+              <p className="text-[14px] sm:text-[15px] font-bold uppercase tracking-wider text-slate-800">Years Experience</p>
+              <p className="text-[13px] sm:text-[15px] text-slate-600 font-normal leading-relaxed">Pioneering modular architecture in the GCC since 1997.</p>
             </div>
 
             <div className="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-3">
@@ -386,8 +386,8 @@ export default function AboutPage() {
                 <Users className="w-6 h-6" />
                 <span className="text-4xl sm:text-5xl font-black text-[#0B1220] font-mono">3,000+</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">Satisfied Clients</p>
-              <p className="text-xs text-slate-600 font-normal leading-relaxed">We have many returning customers that got to trust us as a solid partner.</p>
+              <p className="text-[14px] sm:text-[15px] font-bold uppercase tracking-wider text-slate-800">Satisfied Clients</p>
+              <p className="text-[13px] sm:text-[15px] text-slate-600 font-normal leading-relaxed">We have many returning customers that got to trust us as a solid partner.</p>
             </div>
 
             <div className="p-8 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-3">
@@ -395,8 +395,8 @@ export default function AboutPage() {
                 <Building className="w-6 h-6" />
                 <span className="text-4xl sm:text-5xl font-black text-[#0B1220] font-mono">6,000+</span>
               </div>
-              <p className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-800">Completed Projects</p>
-              <p className="text-xs text-slate-600 font-normal leading-relaxed">High-span temporary structures and semi-permanent venues delivered worldwide.</p>
+              <p className="text-[14px] sm:text-[15px] font-bold uppercase tracking-wider text-slate-800">Completed Projects</p>
+              <p className="text-[13px] sm:text-[15px] text-slate-600 font-normal leading-relaxed">High-span temporary structures and semi-permanent venues delivered worldwide.</p>
             </div>
           </div>
         </div>
