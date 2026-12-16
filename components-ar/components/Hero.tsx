@@ -51,11 +51,10 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
       {/* حاوية الموقع الأساسية - تطابق كامل مع هوامش وحواف سكشنات الموقع */}
       <div className="site-container max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
 
-        <div className="relative w-full h-[540px] sm:h-[680px] lg:h-[600px] lg:h-[calc(100vh-160px)] lg:h-[calc(100svh-160px)] xl:h-[640px] 2xl:h-[720px] rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#070B14] border border-slate-900/[0.08] shadow-[0_15px_45px_-15px_rgba(0,0,0,0.12)] transform-gpu flex items-center justify-center">
+        <div className="relative w-full h-[540px] sm:h-[680px] lg:h-[calc(100vh-160px)] lg:h-[calc(100svh-160px)] 2xl:h-[720px] rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#070B14] border border-slate-900/[0.08] shadow-[0_15px_45px_-15px_rgba(0,0,0,0.12)] transform-gpu flex items-center justify-center">
 
           {/* 1. طبقة الفيديو */}
-          <div className="absolute inset-0 w-f
-          ull h-full z-0 overflow-hidden pointer-events-none">
+          <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
             {/* صورة البوستر المحسّنة بـ Next.js Image كعنصر LCP فوري */}
             <Image
               src={mobilePosterUrl}
