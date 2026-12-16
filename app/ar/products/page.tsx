@@ -245,14 +245,14 @@ export default async function ArabicProductsCatalogPage() {
             <span>أكثر من 30 عاماً من الريادة في تصنيع وتوريد الخيام</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-tight text-[#0B1220] leading-[1.2] font-heading">
+          <h1 className="text-[30px] sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-tight text-[#0B1220] leading-[1.2] font-heading">
             حلول خيام معمارية فاخرة<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fbc200] via-[#e6b224] to-[#df9d17]">
               للفعاليات الكبرى والمشاريع
             </span>
           </h1>
 
-          <p className="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto font-normal leading-relaxed">
+          <p className="text-slate-600 text-[15px] sm:text-base max-w-3xl mx-auto font-normal leading-relaxed">
             في شركة بيت النوخذة، نجمع بين خبرة تتجاوز 30 عاماً والتميز الهندسي في تصنيع وتوريد وتأجير الخيام الفاخرة لقطاعات الفعاليات والمعارض الكبرى والمشاريع في الإمارات والمملكة العربية السعودية. نوفر تشكيلة متكاملة من خيام الهياكل الصلبة المصممة بمساحات واسعة خالية من الأعمدة، والمقاومة لأقسى الظروف المناخية. سواء كنت تبحث عن استئجار خيام للمؤتمرات العالمية أو شراء حلول مخصصة وطويلة الأمد، يقدم فريقنا الهندسي أعلى معايير الجودة والتنفيذ السريع. استكشف مجموعتنا الهندسية أدناه.</p>
         </div>
       </section>

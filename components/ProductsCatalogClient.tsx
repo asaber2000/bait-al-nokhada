@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Search, Wind, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Search, Wind, ShieldCheck, ArrowUpRight, Maximize2, CloudSun, Flame, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -37,6 +37,26 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
       product.slug?.toLowerCase().includes(query)
     );
   });
+
+  const getSpecIcon = (text?: string) => {
+    const value = (text || "").toLowerCase();
+    if (value.includes("clear span") || value.includes("span")) {
+      return <Maximize2 className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+    if (value.includes("weather") || value.includes("high peak") || value.includes("peak")) {
+      return <CloudSun className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+    if (value.includes("din") || value.includes("fire") || value.includes("b1")) {
+      return <Flame className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+    if (value.includes("km") || value.includes("wind")) {
+      return <Wind className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+    if (value.includes("vip") || value.includes("royal") || value.includes("luxury")) {
+      return <Sparkles className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+    return <ShieldCheck className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -75,7 +95,7 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
       <div className="site-container max-w-7xl mx-auto w-full space-y-10">
 
         {/* Search Input Bar */}
-        <div className="scroll-item max-w-xl mx-auto w-full">
+        <div className="scroll-item pt-6 max-w-xl mx-auto w-full">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -83,7 +103,7 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by tent name, model, or specifications..."
-              className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#FDFCF7] border border-slate-200/90 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none shadow-2xs transition-all placeholder:text-slate-400"
+              className="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200/90 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none shadow-2xs transition-all placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -100,7 +120,8 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
               {filteredProducts.map((product, idx) => (
                 <div
                   key={product.slug || idx}
-                  className={`${idx >= 3 ? "scroll-item " : ""}group relative rounded-3xl bg-white border border-slate-200/80 hover:border-[#df9d17]/60 transition-all duration-500 flex flex-col justify-between shadow-xs hover:shadow-md hover:-translate-y-1.5 overflow-hidden`}                >
+                  className={`${idx >= 3 ? "scroll-item " : ""}h-full group relative rounded-3xl bg-white border border-slate-200/80 hover:border-[#df9d17]/60 transition-all duration-500 flex flex-col justify-between shadow-xs hover:shadow-md hover:-translate-y-1.5 overflow-hidden`}
+                >
                   <div className="absolute inset-0 bg-gradient-to-b from-[#df9d17]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                   <div>
@@ -118,7 +139,9 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
 
                         <div className="absolute top-4 left-4 z-10">
                           <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/95 backdrop-blur-md text-[#df9d17] border border-slate-200/80 shadow-xs">
-                            {product.category || "Modular Structure"}
+                            {product.category === "Mega Arenas & Expos"
+                              ? "Architectural Structures"
+                              : product.category || "Architectural Structures"}
                           </span>
                         </div>
                       </div>
@@ -133,16 +156,22 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
                         {product.tagline}
                       </p>
 
-                      <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
-                        <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
-                          <Wind className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
-                          <span className="text-slate-700 font-medium truncate">{product.windSpeed}</span>
-                        </div>
-                        <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
-                          <ShieldCheck className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
-                          <span className="text-slate-700 font-medium truncate">{product.catalogBadge || product.badge || "DIN 4102 B1"}</span>
-                        </div>
-                      </div>
+                      {(() => {
+                        const firstSpec = product.windSpeed || "120 km/h Wind";
+                        const secondSpec = product.catalogBadge || product.badge || "DIN 4102 B1";
+                        return (
+                          <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                            <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
+                              {getSpecIcon(firstSpec)}
+                              <span className="text-slate-700 font-medium truncate">{firstSpec}</span>
+                            </div>
+                            <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
+                              {getSpecIcon(secondSpec)}
+                              <span className="text-slate-700 font-medium truncate">{secondSpec}</span>
+                            </div>
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
 

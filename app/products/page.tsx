@@ -32,7 +32,7 @@ async function getSanityProducts() {
         slug: item.slug,
         name: item.titleEn || local?.name || "Custom Architectural Structure",
         tagline: item.summaryEn || local?.tagline || "Engineered architectural tent solution.",
-        category: item.categoryEn || (local as any)?.category || "Mega Arenas & Expos",
+        category: item.categoryEn || (local as any)?.category || "Architectural Structures",
         catalogImage: item.catalogImage || (local as any)?.catalogImage || item.image || local?.heroImage,
         heroImage: item.coverImage || local?.heroImage || item.image,
         windSpeed: item.windSpeed || (local as any)?.windSpeed || "120 km/h Wind",
@@ -95,7 +95,7 @@ export default async function ProductsCatalogPage() {
       slug: lp.slug,
       name: lp.name,
       tagline: lp.tagline,
-      category: lp.category || "Mega Arenas & Expos",
+      category: lp.category || "Architectural Structures",
       catalogImage: (lp as any).catalogImage || lp.heroImage,
       heroImage: lp.heroImage || "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
       windSpeed: lp.windSpeed || "120 km/h Wind",
@@ -195,14 +195,14 @@ export default async function ProductsCatalogPage() {
             <span>Over 30 Years of Excellence in Tent Manufacturing & Supply</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#0B1220] leading-tight font-heading">
+          <h1 className="text-[28px] sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B1220] leading-[1.2] sm:leading-tight font-heading">
             Architectural Luxury Tent Solutions <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fbc200] via-[#e6b224] to-[#df9d17]">
               for Events & Megaprojects
             </span>
           </h1>
 
-          <p className="text-slate-600 text-sm sm:text-base max-w-3xl mx-auto font-normal leading-relaxed">
+          <p className="text-slate-600 text-[14px] sm:text-base max-w-3xl mx-auto font-normal leading-relaxed">
             Backed by over 30 years of manufacturing excellence, Bait Al Nokhada is a premier tent supplier delivering clear-span modular structures for world-class exhibitions, summits, and corporate events across the UAE, Saudi Arabia, and the GCC. Engineered to withstand demanding desert climates, our portfolio spans high-peak pavilions, giant clear-span halls, and futuristic domes available for short-term rental or permanent direct purchase. Explore our engineering collections below.
           </p>
         </div>

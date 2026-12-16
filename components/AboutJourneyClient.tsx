@@ -112,7 +112,7 @@ export default function AboutJourneyClient({ journeyMilestones }: { journeyMiles
                   </div>
 
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1220] font-heading tracking-tight leading-tight">
-                    {active.title}
+                    {active.title} 
                   </h3>
 
                   <p className="text-xs sm:text-sm font-mono text-[#df9d17] font-semibold tracking-wide">

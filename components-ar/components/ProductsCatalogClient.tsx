@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Search, Wind, ShieldCheck, ArrowUpLeft } from "lucide-react";
+import { Search, Wind, ShieldCheck, ArrowUpLeft, Maximize2, CloudSun, Flame, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -36,37 +36,109 @@ export default function ProductsCatalogClientAr({ initialProducts }: { initialPr
     );
   });
 
-  useEffect(() => {
-  const ctx = gsap.context(() => {
-    gsap.utils.toArray<HTMLElement>(".scroll-item").forEach((el) => {
-      gsap.fromTo(
-        el,
-        { y: 22, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.55,
-          ease: "power2.out",
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
-    });
-  }, sectionRef);
+  const getSpecIcon = (text?: string) => {
+    const value = (text || "").toLowerCase();
 
-  const timer = setTimeout(() => {
-    ScrollTrigger.refresh();
-  }, 150);
+    // المساحات، الامتداد، الارتفاعات، والطوابق
+    if (
+      value.includes("clear span") ||
+      value.includes("span") ||
+      value.includes("حر") ||
+      value.includes("امتداد") ||
+      value.includes("عملاقة") ||
+      value.includes("واسعة") ||
+      value.includes("طابق") ||
+      value.includes("منصات") ||
+      value.includes("مرتفع") ||
+      value.includes("شاهق") ||
+      value.includes("أعمدة")
+    ) {
+      return <Maximize2 className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
 
-  return () => {
-    clearTimeout(timer);
-    ctx.revert();
+    // الطقس، الرطوبة، العزل الحراري، والرياح
+    if (
+      value.includes("weather") ||
+      value.includes("high peak") ||
+      value.includes("peak") ||
+      value.includes("طقس") ||
+      value.includes("عوامل") ||
+      value.includes("قمة") ||
+      value.includes("رطوبة") ||
+      value.includes("عزل") ||
+      value.includes("km") ||
+      value.includes("wind") ||
+      value.includes("رياح")
+    ) {
+      return <CloudSun className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+
+    // الحريق والمعايير القياسية
+    if (
+      value.includes("din") ||
+      value.includes("fire") ||
+      value.includes("b1") ||
+      value.includes("حريق")
+    ) {
+      return <Flame className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+
+    // التصميم المعماري، البانوراما، القباب، العروض، والطابع التراثي
+    if (
+      value.includes("vip") ||
+      value.includes("royal") ||
+      value.includes("luxury") ||
+      value.includes("ملكي") ||
+      value.includes("فاخر") ||
+      value.includes("بانوراما") ||
+      value.includes("رؤية") ||
+      value.includes("قوسي") ||
+      value.includes("زجاجية") ||
+      value.includes("كروي") ||
+      value.includes("ضوئية") ||
+      value.includes("هجين") ||
+      value.includes("مموج") ||
+      value.includes("مستقبلي") ||
+      value.includes("تراثي") ||
+      value.includes("صلب")
+    ) {
+      return <Sparkles className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
+    }
+
+    return <ShieldCheck className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />;
   };
-}, [searchQuery]);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".scroll-item").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+
+    return () => {
+      clearTimeout(timer);
+      ctx.revert();
+    };
+  }, [searchQuery]);
 
   return (
     <section ref={sectionRef} className="relative z-10 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#FDFCF7]" dir="rtl">
@@ -97,7 +169,7 @@ export default function ProductsCatalogClientAr({ initialProducts }: { initialPr
             {filteredProducts.map((product, idx) => (
               <div
                 key={product.slug || idx}
-                className={`${idx >= 3 ? "scroll-item " : ""}group relative rounded-3xl bg-white border border-slate-200/80 hover:border-[#df9d17]/60 transition-all duration-500 flex flex-col justify-between shadow-xs hover:shadow-md hover:-translate-y-1.5 overflow-hidden text-right`}
+                className={`${idx >= 3 ? "scroll-item " : ""}h-full group relative rounded-3xl bg-white border border-slate-200/80 hover:border-[#df9d17]/60 transition-all duration-500 flex flex-col justify-between shadow-xs hover:shadow-md hover:-translate-y-1.5 overflow-hidden text-right`}
               >
                 <div className="absolute inset-0 bg-gradient-to-b from-[#df9d17]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
@@ -117,7 +189,9 @@ export default function ProductsCatalogClientAr({ initialProducts }: { initialPr
 
                       <div className="absolute top-4 left-4 z-10">
                         <span className="px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/95 backdrop-blur-md text-[#df9d17] border border-slate-200/80 shadow-xs">
-                          {product.category || "Modular Structure"}
+                          {product.category === "Mega Arenas & Expos"
+                            ? "هياكل معمارية"
+                            : product.category || "هياكل معمارية"}
                         </span>
                       </div>
                     </div>
@@ -133,16 +207,22 @@ export default function ProductsCatalogClientAr({ initialProducts }: { initialPr
                       {product.tagline}
                     </p>
 
-                    <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
-                        <Wind className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
-                        <span className="text-slate-700 font-medium truncate">{product.windSpeed}</span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
-                        <span className="text-slate-700 font-medium truncate">{product.badge || "DIN 4102 B1"}</span>
-                      </div>
-                    </div>
+                    {(() => {
+                      const firstSpec = product.windSpeed || "120 km/h Wind";
+                      const secondSpec = product.badge || "DIN 4102 B1";
+                      return (
+                        <div className="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                          <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
+                            {getSpecIcon(firstSpec)}
+                            <span className="text-slate-700 font-medium truncate">{firstSpec}</span>
+                          </div>
+                          <div className="p-2.5 rounded-xl bg-[#FDFCF7] border border-slate-200/70 flex items-center gap-2 group-hover:border-[#df9d17]/40 transition-colors">
+                            {getSpecIcon(secondSpec)}
+                            <span className="text-slate-700 font-medium truncate">{secondSpec}</span>
+                          </div>
+                        </div>
+                      );
+                    })()}
                   </div>
                 </div>
 
