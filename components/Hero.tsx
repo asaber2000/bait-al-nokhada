@@ -51,7 +51,7 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
       {/* حاوية الموقع الأساسية */}
       <div className="site-container max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
         {/* الحاوية المعمارية العائمة */}
-        <div className="relative w-full h-[540px] sm:h-[680px] lg:h-[720px] rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#070B14] border border-slate-900/[0.08] shadow-[0_15px_45px_-15px_rgba(0,0,0,0.12)] flex items-center justify-center">
+        <div className="relative w-full h-[540px] sm:h-[680px] lg:h-[calc(100svh-170px)] 2xl:h-[720px] rounded-[24px] sm:rounded-[32px] lg:rounded-[36px] overflow-hidden bg-[#070B14] border border-slate-900/[0.08] shadow-[0_15px_45px_-15px_rgba(0,0,0,0.12)] flex items-center justify-center">
           {/* 1. طبقة البوستر والفيديو */}
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
             {/* صورة البوستر المحسّنة بـ Next.js Image كعنصر LCP فوري */}
