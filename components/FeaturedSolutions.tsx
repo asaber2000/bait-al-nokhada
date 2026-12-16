@@ -142,8 +142,8 @@ export default function FeaturedProjects() {
               >
                 <span
                   className={`block h-1.5 sm:h-2 rounded-full transition-all duration-500 relative overflow-hidden ${currentIdx === i
-                      ? "w-5 sm:w-12 bg-[#9C6600]"
-                      : "w-2 sm:w-3 bg-slate-300 hover:bg-slate-400"
+                    ? "w-5 sm:w-12 bg-[#9C6600]"
+                    : "w-2 sm:w-3 bg-slate-300 hover:bg-slate-400"
                     }`}
                 >
                   <span className="hidden md:block">
@@ -162,24 +162,24 @@ export default function FeaturedProjects() {
 
           {/* عداد رقمي مع أسهم النقر ثلاثية الأبعاد */}
           <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
-          <span className="font-mono text-[11px] sm:text-sm tracking-normal sm:tracking-widest text-[#9C6600] bg-white px-2 sm:px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs font-semibold whitespace-nowrap shrink-0">
-            <span className="text-[#0B1220] font-bold">{active.id}</span> / 06
-          </span>
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            <button
-              onClick={handlePrev}
-              className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 transition-all shadow-xs active:scale-90"
-              aria-label="Previous Project"
-            >
-              <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </button>
-            <button
-              onClick={handleNext}
-              className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-[#df9d17] hover:bg-[#b87d0e] text-white transition-all shadow-md active:scale-90 font-bold"
-              aria-label="Next Project"
-            >
-              <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            </button>
+            <span className="font-mono text-[11px] sm:text-sm tracking-normal sm:tracking-widest text-[#9C6600] bg-white px-2 sm:px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs font-semibold whitespace-nowrap shrink-0">
+              <span className="text-[#0B1220] font-bold">{active.id}</span> / 06
+            </span>
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+              <button
+                onClick={handlePrev}
+                className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 transition-all shadow-xs active:scale-90"
+                aria-label="Previous Project"
+              >
+                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+              <button
+                onClick={handleNext}
+                className="p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-[#df9d17] hover:bg-[#b87d0e] text-white transition-all shadow-md active:scale-90 font-bold"
+                aria-label="Next Project"
+              >
+                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
             </div>
           </div>
         </div>
