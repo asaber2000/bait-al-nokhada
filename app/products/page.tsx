@@ -190,19 +190,19 @@ export default async function ProductsCatalogPage() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#df9d17]/5 blur-[180px] rounded-full pointer-events-none" />
 
         <div className="scroll-item site-container max-w-7xl mx-auto w-full text-center space-y-5 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest uppercase bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/30 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-widest uppercase bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/30 shadow-xs">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Over 30 Years of Excellence in Tent Manufacturing & Supply</span>
           </div>
 
-          <h1 className="text-[28px] sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B1220] leading-[1.2] sm:leading-tight font-heading">
+          <h1 className="text-[26px] sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B1220] leading-[1.2] sm:leading-tight font-heading">
             Architectural Luxury Tent Solutions <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fbc200] via-[#e6b224] to-[#df9d17]">
               for Events & Megaprojects
             </span>
           </h1>
 
-          <p className="text-slate-600 text-[14px] sm:text-base max-w-3xl mx-auto font-normal leading-relaxed">
+          <p className="text-slate-600 text-[15px] sm:text-base max-w-3xl mx-auto font-normal leading-relaxed">
             Backed by over 30 years of manufacturing excellence, Bait Al Nokhada is a premier tent supplier delivering clear-span modular structures for world-class exhibitions, summits, and corporate events across the UAE, Saudi Arabia, and the GCC. Engineered to withstand demanding desert climates, our portfolio spans high-peak pavilions, giant clear-span halls, and futuristic domes available for short-term rental or permanent direct purchase. Explore our engineering collections below.
           </p>
         </div>

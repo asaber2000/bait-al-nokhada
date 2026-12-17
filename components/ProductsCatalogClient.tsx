@@ -152,7 +152,7 @@ export default function ProductsCatalogClient({ initialProducts }: { initialProd
                         {product.name}
                       </h2>
 
-                      <p className="text-xs sm:text-sm text-slate-600 font-normal line-clamp-2 leading-relaxed min-h-[2.5rem]">
+                      <p className="text-sm sm:text-sm text-slate-600 font-normal line-clamp-2 leading-relaxed min-h-[2.5rem]">
                         {product.tagline}
                       </p>
 

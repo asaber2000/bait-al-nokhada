@@ -245,7 +245,7 @@ export default async function ArabicProductsCatalogPage() {
             <span>أكثر من 30 عاماً من الريادة في تصنيع وتوريد الخيام</span>
           </div>
 
-          <h1 className="text-[30px] sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-tight text-[#0B1220] leading-[1.2] font-heading">
+          <h1 className="text-[28px] sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-tight text-[#0B1220] leading-[1.2] font-heading">
             حلول خيام معمارية فاخرة<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fbc200] via-[#e6b224] to-[#df9d17]">
               للفعاليات الكبرى والمشاريع

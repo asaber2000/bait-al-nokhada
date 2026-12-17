@@ -642,7 +642,7 @@ export default async function ProductDetailPage({
                         <span className="leading-snug">{title}</span>
                       </h3>
                       {desc && (
-                        <p className="text-xs text-slate-500 font-normal leading-relaxed pl-6">
+                        <p className="text-[12.5px] sm:text-[14px] text-slate-500 font-normal leading-relaxed pl-6">
                           {desc}
                         </p>
                       )}
@@ -654,26 +654,33 @@ export default async function ProductDetailPage({
 
             {/* الجانب الأيمن: المقاسات */}
             <div className="scroll-item lg:col-span-5">
-              <div className="p-7 rounded-3xl bg-white border border-slate-200/80 space-y-4 shadow-xs">
+              <div className="p-5 sm:p-7 rounded-3xl bg-white border border-slate-200/80 space-y-4 shadow-xs">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#df9d17] flex items-center gap-2">
-                  <Maximize2 className="w-4 h-4" />
+                  <Maximize2 className="w-4 h-4 shrink-0" />
                   <span>Available Profiles & Standard Dimensions</span>
                 </h3>
-                <div className="space-y-2">
+                <div className="space-y-2.5 sm:space-y-2">
                   {enData?.models?.map((mod: any, idx: number) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-2xl border transition-all flex items-center justify-between bg-[#FDFCF7] border-slate-200/70 text-slate-600"
+                      className="rounded-2xl border border-l-4 border-l-[#df9d17] sm:border-l sm:border-l-slate-200/70 transition-all bg-[#FDFCF7] border-slate-200/70 text-slate-600 p-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div>
-                        <strong className="block text-sm font-bold text-[#0B1220]">
-                          {mod.name}
-                        </strong>
-                        <span className="text-xs text-[#df9d17] font-semibold">{mod.size}</span>
+                      <div className="flex items-start gap-2.5 sm:block">
+                        <span className="sm:hidden w-2 h-2 rounded-full bg-[#df9d17] mt-1.5 shrink-0" />
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <strong className="block text-sm font-bold text-[#0B1220] leading-snug">
+                            {mod.name}
+                          </strong>
+                          <span className="text-xs text-[#df9d17] font-semibold block leading-snug break-words">
+                            {mod.size}
+                          </span>
+                        </div>
                       </div>
-                      <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-200/80 shadow-xs">
-                        {mod.capacity}
-                      </span>
+                      <div className="pl-4.5 sm:pl-0">
+                        <span className="inline-block text-xs font-semibold px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-lg bg-white text-slate-700 border border-slate-200/80 shadow-xs leading-snug break-words">
+                          {mod.capacity}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -694,7 +701,7 @@ export default async function ProductDetailPage({
                   key={idx}
                   className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 flex flex-col justify-between gap-1.5"
                 >
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <span className="text-[12px] font-semibold uppercase tracking-wider text-slate-500">
                     {spec.label}
                   </span>
                   <span className="text-xs sm:text-[13px] font-bold text-[#0B1220] leading-snug">
@@ -720,7 +727,7 @@ export default async function ProductDetailPage({
             <h3 className="text-2xl sm:text-4xl font-black text-[#0B1220] font-heading tracking-tight">
               Planning a Specialized Tent Project for Your Event?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto font-normal leading-relaxed">
+            <p className="text-[12.5px] sm:text-sm text-slate-600 max-w-xl mx-auto font-normal leading-relaxed">
               Connect directly with our engineering team for site visits, customized 3D structural
               layouts, and competitive direct-from-factory quotations.
             </p>
@@ -731,7 +738,7 @@ export default async function ProductDetailPage({
               href="/contact-us"
               className="px-8 py-4 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-xs uppercase tracking-wider hover:scale-105 shadow-md shadow-[#df9d17]/20 transition-all flex items-center gap-2"
             >
-              <span>Request a Technical Proposal & Quote</span>
+              <span>Request a Quote</span>
               <Send className="w-4 h-4" />
             </Link>
           </div>

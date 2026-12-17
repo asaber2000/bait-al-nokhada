@@ -62,13 +62,13 @@ export default function ProductGalleryLightbox({
       >
         {/* Responsive Header */}
         <div className="scroll-item text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 px-2">
-          <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17]">
+          <span className="text-[12px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17]">
             Engineering & Project Showcase
           </span>
           <h2 className="text-xl sm:text-3xl lg:text-4xl font-black text-[#0B1220] font-heading tracking-tight leading-snug">
             Real-World Deployments & Projects for {productName}
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-normal max-w-xl mx-auto leading-relaxed">
+          <p className="text-[12.5px] sm:text-sm text-slate-600 font-normal max-w-xl mx-auto leading-relaxed">
             Explore field installations, clear-span engineered frameworks, and turnkey interior fit-outs with uncompromised high-resolution clarity.
           </p>
         </div>

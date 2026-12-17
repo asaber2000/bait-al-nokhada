@@ -62,15 +62,15 @@ export default function ProductGalleryLightboxAr({
       >
         {/* الترويسة المتجاوبة */}
         <div className="scroll-item text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 px-2">
-          <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17]">
-            معرض الصور والأعمال الهندسية
-          </span>
-          <h2 className="text-xl sm:text-3xl lg:text-4xl font-black text-[#0B1220] font-heading tracking-tight leading-snug">
-            نماذج من مشاريعنا وتنفيذ {productName} على أرض الواقع
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 font-normal max-w-xl mx-auto leading-relaxed">
-            استعرض التجهيزات الميدانية والمساحات المفتوحة دون أعمدة بمقاسات وتفاصيل كاملة الدقة.
-          </p>
+          <span className="inline-block text-[12px] sm:text-xs font-[family-name:var(--font-body-ar)] font-bold tracking-normal text-[#df9d17]">
+              معرض الصور والأعمال الهندسية
+            </span>
+            <h2 className="text-xl sm:text-3xl lg:text-4xl font-[family-name:var(--font-body-ar)] font-extrabold text-[#0B1220] tracking-normal leading-snug">
+              نماذج من مشاريعنا وتنفيذ {productName} على أرض الواقع
+            </h2>
+            <p className="text-[13px] sm:text-sm font-[family-name:var(--font-body-ar)] text-slate-600 font-normal max-w-xl mx-auto leading-relaxed">
+              استعرض التجهيزات الميدانية والمساحات المفتوحة دون أعمدة بمقاسات وتفاصيل كاملة الدقة.
+            </p>
         </div>
 
         {/* الحاوية البانورامية المتجاوبة لكل الأجهزة */}

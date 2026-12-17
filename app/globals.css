@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-body-en), var(--font-body-ar), "Montserrat", "Cairo", sans-serif;
+  --font-mono: var(--font-body-en), var(--font-body-ar), "Montserrat", "Cairo", sans-serif;
+  --font-serif: var(--font-heading-en), var(--font-heading-ar), serif;
+}
+
 :root {
   --background: #ffffff;      /* أبيض ناصع صريح مثل اللاندينج بيج تماماً */
   --surface: #ffffff;
@@ -197,6 +203,22 @@ section {
 .btn-primary-unified:hover {
   background-color: var(--gold-dark);
   transform: translateY(-1px);
+}
+
+
+/* توحيد الخط الإنجليزي (Montserrat) على كل عناصر الإنجليزي */
+html[lang="en"],
+html[lang="en"] body,
+[dir="ltr"],
+[dir="ltr"] * {
+  font-family: var(--font-body-en), "Montserrat", sans-serif !important;
+}
+
+/* توحيد الخط العربي (Cairo) على كل عناصر العربي */
+[dir="rtl"],
+[dir="rtl"] * {
+  font-family: var(--font-body-ar), "Cairo", sans-serif !important;
+  letter-spacing: normal !important;
 }
 
 

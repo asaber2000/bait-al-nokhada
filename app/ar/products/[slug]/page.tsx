@@ -457,17 +457,17 @@ export default async function ArabicProductDetailPage({
         <div className="site-container max-w-7xl mx-auto w-full relative z-10">
           <Link
             href="/ar/products"
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#df9d17] hover:text-black transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-xs font-[family-name:var(--font-body-ar)] font-bold tracking-normal text-[#df9d17] hover:text-black transition-colors mb-8"
           >
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
             <span>العودة إلى كتالوج المنتجات بالكامل</span>
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* جهة النصوص والأزرار */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-mono font-bold tracking-widest uppercase bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/30 shadow-xs">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-[family-name:var(--font-body-ar)] font-bold tracking-normal bg-[#df9d17]/10 text-[#df9d17] border border-[#df9d17]/30 shadow-xs">
+                <Sparkles className="w-3.5 h-3.5 shrink-0" /> 
                 <span>{arData?.badge || "خيام وهياكل مؤقتة"}</span>
               </div>
 
@@ -530,7 +530,7 @@ export default async function ArabicProductDetailPage({
 
             <div className="scroll-item lg:col-span-7 space-y-8">
               <div className="space-y-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17]">
+                <span className="inline-block text-xs font-[family-name:var(--font-body-ar)] font-bold tracking-normal text-[#df9d17]">
                   جودة تصنيع وخبرة معتمدة
                 </span>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1220] font-heading tracking-tight leading-[1.2]">
@@ -562,7 +562,7 @@ export default async function ArabicProductDetailPage({
                         <span className="leading-snug">{title}</span>
                       </h3>
                       {desc && (
-                        <p className="text-xs text-slate-600 font-normal leading-relaxed pr-6">
+                        <p className="text-sm text-slate-600 font-normal leading-relaxed pr-6">
                           {desc}
                         </p>
                       )}
@@ -574,29 +574,36 @@ export default async function ArabicProductDetailPage({
 
             {/* كرت المقاسات المعتمدة والأبعاد */}
             <div className="scroll-item lg:col-span-5">
-              <div className="p-7 rounded-3xl bg-white border border-slate-200/80 space-y-4 shadow-xs">
+              <div className="p-5 sm:p-7 rounded-3xl bg-white border border-slate-200/80 space-y-4 shadow-xs">
                 <h3 className="text-sm font-bold tracking-wider text-[#df9d17] flex items-center gap-2">
                   <Maximize2 className="w-4 h-4 shrink-0" />
                   <span>المقاسات والأبعاد المعتمدة</span>
                 </h3>
-                <div className="space-y-2">
+                <div className="space-y-2.5 sm:space-y-2">
                   {arData?.models?.map((mod: any, idx: number) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-2 bg-[#FDFCF7] border-slate-200/70 text-slate-600"
+                      className="rounded-2xl border border-r-4 border-r-[#df9d17] sm:border-r sm:border-r-slate-200/70 transition-all bg-[#FDFCF7] border-slate-200/70 text-slate-600 p-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <div>
-                        <strong className="block text-sm font-bold text-[#0B1220]">
-                          {mod.name}
-                        </strong>
-                        {mod.size && (
-                          <span className="text-xs text-[#df9d17] font-semibold">{mod.size}</span>
-                        )}
+                      <div className="flex items-start gap-2.5 sm:block">
+                        <span className="sm:hidden w-2 h-2 rounded-full bg-[#df9d17] mt-1.5 shrink-0" />
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <strong className="block text-sm font-bold text-[#0B1220] leading-snug">
+                            {mod.name}
+                          </strong>
+                          {mod.size && (
+                            <span className="text-xs text-[#df9d17] font-semibold block leading-snug break-words">
+                              {mod.size}
+                            </span>
+                          )}
+                        </div>
                       </div>
                       {mod.capacity && (
-                        <span className="text-xs font-semibold px-3 py-1 rounded-lg bg-white text-slate-700 border border-slate-200/80 shadow-xs shrink-0">
-                          {mod.capacity}
-                        </span>
+                        <div className="pr-4.5 sm:pr-0">
+                          <span className="inline-block text-xs font-semibold px-3 py-1.5 sm:py-1 rounded-xl sm:rounded-lg bg-white text-slate-700 border border-slate-200/80 shadow-xs leading-snug break-words">
+                            {mod.capacity}
+                          </span>
+                        </div>
                       )}
                     </div>
                   ))}
@@ -607,7 +614,7 @@ export default async function ArabicProductDetailPage({
 
           {/* المواصفات الفنية الهندسية - شبكة متراصة ملمومة */}
           <div className="scroll-item mt-8 p-6 sm:p-7 rounded-3xl bg-white border border-slate-200/80 space-y-5 shadow-xs">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <h3 className="text-xs font-[family-name:var(--font-body-ar)] font-bold tracking-normal text-slate-600 flex items-center gap-2">
               <Boxes className="w-4 h-4 text-[#df9d17] shrink-0" />
               <span>المواصفات الفنية الهندسية</span>
             </h3>
@@ -618,7 +625,7 @@ export default async function ArabicProductDetailPage({
                   key={idx}
                   className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 flex flex-col justify-between gap-1.5"
                 >
-                  <span className="text-[11px] font-semibold tracking-wider text-slate-500">
+                  <span className="text-[13px] sm:text-[14px] font-semibold tracking-wider text-slate-500">
                     {spec.label}
                   </span>
                   <span className="text-xs sm:text-[13px] font-bold text-[#0B1220] leading-snug">
@@ -641,7 +648,7 @@ export default async function ArabicProductDetailPage({
       <section className="pb-20 pt-10 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <div className="scroll-item p-8 sm:p-14 rounded-3xl bg-white border border-slate-200/90 text-center space-y-5 shadow-xs">
           <div className="space-y-3">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17]">
+            <span className="inline-block text-[11px] sm:text-sm font-[family-name:var(--font-body-ar)] font-bold tracking-normal text-[#df9d17]">
               استشارة هندسية وعرض سعر مباشر من المصنع
             </span>
             <h3 className="text-2xl sm:text-4xl font-black text-[#0B1220] font-heading tracking-tight">
