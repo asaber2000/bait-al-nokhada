@@ -30,11 +30,12 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
     const targetUrl = isDesktop ? desktopVideoUrl : mobileVideoUrl;
 
     if (video.src !== targetUrl) {
+      setVideoPlaying(false);
       video.src = targetUrl;
       video.load();
-      video.play().catch(() => {});
+      video.play().catch(() => { });
     }
-  }, [desktopVideoUrl, mobileVideoUrl]); 
+  }, [desktopVideoUrl, mobileVideoUrl]);
 
 
   return (
@@ -64,9 +65,8 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               fetchPriority="high"
               quality={85}
               sizes="(max-width: 767px) 780px, 100vw"
-              className={`block md:hidden object-cover brightness-105 z-0 ${
-                videoPlaying ? "opacity-0" : "opacity-100"
-              }`}
+              className={`block md:hidden object-cover brightness-105 z-0 transition-opacity duration-300 ${videoPlaying ? "opacity-0" : "opacity-100"
+                }`}
             />
 
             {/* بوستر الديسكتوب: ظاهر فقط من 768px فما فوق */}
@@ -74,16 +74,18 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               src={desktopPosterUrl}
               alt="Bait Al Nokhada Event and Exhibition Tents"
               fill
+              priority
+              fetchPriority="high"
               quality={85}
               sizes="(min-width: 768px) 1440px, 100vw"
-              className={`hidden md:block object-cover brightness-105 z-0 ${
-                videoPlaying ? "opacity-0" : "opacity-100"
-              }`}
+              className={`hidden md:block object-cover brightness-105 z-0 transition-opacity duration-300 ${videoPlaying ? "opacity-0" : "opacity-100"
+                }`}
             />
 
             {/* الفيديو: يشتغل فوق الصورة ويخفيها فور التشغيل */}
             <video
               ref={videoRef}
+              poster={desktopPosterUrl}
               autoPlay
               loop
               muted
@@ -91,7 +93,9 @@ export default function Hero({ sanityData }: { sanityData?: any }) {
               preload="metadata"
               disablePictureInPicture
               onPlaying={() => setVideoPlaying(true)}
-              className="relative z-10 w-full h-full object-cover brightness-105 pointer-events-none"
+              onError={() => setVideoPlaying(false)}
+              className={`relative z-10 w-full h-full object-cover brightness-105 pointer-events-none transition-opacity duration-300 ${videoPlaying ? "opacity-100" : "opacity-0"
+                }`}
             />
 
             {/* تظليل سينمائي خفيف */}
