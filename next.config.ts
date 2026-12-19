@@ -711,9 +711,11 @@ const nextConfig: NextConfig = {
       { source: "/looking-for-tent-rental-services-for-your-next-event/", destination: "/news/", permanent: true },
       
 
+      { source: "/blog/wp-content/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/wp-content/uploads/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/udesign_template/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
+      { source: "/:path*/feed/", destination: "/news/", permanent: true },
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
 
       // تحويلات /ar/fr/* القديمة
