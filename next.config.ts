@@ -429,7 +429,7 @@ const nextConfig: NextConfig = {
       { source: "/fr/tent-rental-services/", destination: "/news/tent-rental/", permanent: true },
       { source: "/fr/are-you-looking-for-tent-rental-in-uae/", destination: "/news/tent-rental/", permanent: true },
       { source: "/fr/tent-rental-for-events/", destination: "/news/event-tent-rental/", permanent: true },
-      { source: "/fr/are-you-looking-for-the-wedding-tent-for-your-big-day/", destination: "/fr/solutions/wedding-tent/", permanent: true },
+      { source: "/fr/are-you-looking-for-the-wedding-tent-for-your-big-day/", destination: "/solutions/wedding-tent/", permanent: true },
       { source: "/fr/tent-rental-prices/", destination: "/news/tent-rental/", permanent: true },
       { source: "/fr/european-tents-for-rent/", destination: "/news/event-tent-rental/", permanent: true },
       { source: "/fr/looking-for-the-best-tent-rental-services/", destination: "/news/tent-rental/", permanent: true },
@@ -518,48 +518,43 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/fr/:slug/",
-        destination: "/products/:slug/",
-        permanent: true,
-      },
-      {
         source: "/fr/:path*",
         destination: "/",
         permanent: true,
       }, // توجيه أي رابط فرنسي قديم للصفحة الرئيسية بأمان
       { source: "/ar/ar/:path*", destination: "/ar/:path*", permanent: true, },
-      { source: "/tents/page/:page/", destination: "/products", permanent: true },
-      { source: "/ar/tents/page/:page/", destination: "/ar/products", permanent: true },
-      { source: "/fr/tents/page/:page/", destination: "/products", permanent: true },
+      { source: "/tents/page/:page/", destination: "/products/", permanent: true },
+      { source: "/ar/tents/page/:page/", destination: "/ar/products/", permanent: true },
+      { source: "/fr/tents/page/:page/", destination: "/products/", permanent: true },
 
       // 2. صفحات الترقيم العربية القديمة تحت /خيام/page/:page/ (مشفر ومباشر)
-      { source: "/خيام/page/:page/", destination: "/ar/products", permanent: true },
-      { source: "/ar/خيام/page/:page/", destination: "/ar/products", permanent: true },
+      { source: "/خيام/page/:page/", destination: "/ar/products/", permanent: true },
+      { source: "/ar/خيام/page/:page/", destination: "/ar/products/", permanent: true },
       {
         source: "/%D8%AE%D9%8A%D8%A7%D9%85/page/:page/",
-        destination: "/ar/products",
+        destination: "/ar/products/",
         permanent: true,
       },
       {
         source: "/ar/%D8%AE%D9%8A%D8%A7%D9%85/page/:page/",
-        destination: "/ar/products",
+        destination: "/ar/products/",
         permanent: true,
       },
 
       // 3. روابط فرعية أو أرشيفية قديمة تحت /tents/:slug و /خيام/:slug (لو فيه صفحات كتير بنفس الـ slug)
-      { source: "/tents/:slug/", destination: "/products", permanent: true },
-      { source: "/ar/tents/:slug/", destination: "/ar/products", permanent: true },
-      { source: "/fr/tents/:slug/", destination: "/products", permanent: true },
-      { source: "/خيام/:slug/", destination: "/ar/products", permanent: true },
-      { source: "/ar/خيام/:slug/", destination: "/ar/products", permanent: true },
+      { source: "/tents/:slug/", destination: "/products/", permanent: true },
+      { source: "/ar/tents/:slug/", destination: "/ar/products/", permanent: true },
+      { source: "/fr/tents/:slug/", destination: "/products/", permanent: true },
+      { source: "/خيام/:slug/", destination: "/ar/products/", permanent: true },
+      { source: "/ar/خيام/:slug/", destination: "/ar/products/", permanent: true },
       {
         source: "/%D8%AE%D9%8A%D8%A7%D9%85/:slug/",
-        destination: "/ar/products",
+        destination: "/ar/products/",
         permanent: true,
       },
       {
         source: "/ar/%D8%AE%D9%8A%D8%A7%D9%85/:slug/",
-        destination: "/ar/products",
+        destination: "/ar/products/",
         permanent: true,
       },
       { source: "/category/خيام/", destination: "/ar/news/", permanent: true },
@@ -718,6 +713,23 @@ const nextConfig: NextConfig = {
       { source: "/udesign_template/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
+
+      // تحويلات /ar/fr/* القديمة
+    { source: "/ar/fr/produits/:slug/", destination: "/products/:slug/", permanent: true },
+    { source: "/ar/fr/solutions/:slug/", destination: "/solutions/:slug/", permanent: true },
+    { source: "/ar/fr/:path*", destination: "/ar/", permanent: true },
+
+    // تحويلات Tag والأرشيف القديمة
+    { source: "/tag/:path*", destination: "/news/", permanent: true },
+    { source: "/ar/tag/:path*", destination: "/ar/news/", permanent: true },
+    { source: "/ar/category/tents/page/:page/", destination: "/ar/news/", permanent: true },
+    { source: "/category/tents/page/:page/", destination: "/news/", permanent: true },
+
+    // أرشيف التواريخ والملفات القديمة
+    { source: "/:year(2024|2025|2026)/:month/:day/", destination: "/news/", permanent: true },
+    { source: "/ar/:year(2024|2025|2026)/:month/:day/", destination: "/ar/news/", permanent: true },
+    { source: "/index.html", destination: "/", permanent: true },
+    { source: "/download/", destination: "/", permanent: true },
     ];
     return rawRedirects.flatMap((rule) => {
       const encodedSource = encodeURI(rule.source);
