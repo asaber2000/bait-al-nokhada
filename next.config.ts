@@ -708,6 +708,10 @@ const nextConfig: NextConfig = {
       { source: "/products/rent-a-tent-dubai/", destination: "/news/rent-a-tent-dubai/", permanent: true },
       { source: "/products/خيام-للبيع-بالرياض/", destination: "/ar/news/tents-for-sale-riyadh/", permanent: true },
       { source: "/products/خيام-المجالس-العربية/", destination: "/ar/products/arabic-majlis-tent/", permanent: true },
+      { source: "/looking-for-tent-rental-services-for-your-next-event/", destination: "/news/", permanent: true },
+      { source: "/ar/tent-rental-events-dubai-riyadh/", destination: "/ar/news/tent-rental/", permanent: true },
+      { source: "/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
+      { source: "/ar/tent-installation/", destination: "/ar/news/tent-supplier-installation-riyadh/", permanent: true },
 
       { source: "/wp-content/uploads/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/udesign_template/:path*", destination: "https://baitalnokhada.com/", permanent: true },
