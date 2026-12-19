@@ -45,12 +45,8 @@ const legacyArArticles = [
   "european-tent-rental",
   "european-tent-rental-dubai-abu-dhabi",
   "tent-rental-uae",
-  "majlis-tent-rental",  // need to add
   "tent-rental-guide-uae",
   "tent-suppliers-dammam",
-  "tent-installation",  // need to add
-  "tent-rental-events-dubai-riyadh", // need to add
-  "tent-rental-dammam",  // need to add
   "tents-for-sale-abu-dhabi",
   "event-tents-rental",
   "best-tent-prices-uae",
@@ -445,7 +441,7 @@ const nextConfig: NextConfig = {
       { source: "/fr/whatsform/", destination: "/contact-us/", permanent: true },
       { source: "/fr/web-stories/feed/", destination: "/about-us/", permanent: true },
       { source: "/products/موردين-الخيام-في-السعودية/", destination: "/ar/news/tent-suppliers-ksa/", permanent: true },
-      { source: "/fr/tent-rental-dammam/", destination: "/news/tent-rental-dammam/", permanent: true },
+      { source: "/fr/tent-rental-dammam/", destination: "/news/tent-rental/", permanent: true },
       { source: "/fr/luxury-tents-for-sale/", destination: "/news/tents-for-sale/", permanent: true },
       { source: "/fr/tent-rental-uae-saudi-arabia/", destination: "/ar/news/tent-rental-uae-saudi-arabia/", permanent: true },
       { source: "/fr/funeral-tent-rental-uae-saudi/", destination: "/ar/news/funeral-tent-rental-uae-saudi/", permanent: true },
