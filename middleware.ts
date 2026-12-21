@@ -3,134 +3,181 @@ import type { NextRequest } from "next/server";
 
 const JUNK_PARAMS = ["ref", "genre_select", "ga_action"];
 
-// خريطة التحويل المباشر لكل المسارات القديمة الظاهرة في الفحص (قفزة واحدة 308 -> 200)
+const SOLUTION_SLUGS = [
+  "aircraft-hangar-tent",
+  "warehouse-tent",
+  "sports-tent",
+  "exhibition-tent",
+  "wedding-tent",
+  "event-tent",
+  "ramadan-tent",
+];
+
+const PRODUCT_SLUGS = [
+  "pyramid-dome-tent",
+  "double-decker-tent",
+  "wave-tent",
+  "geodesic-tent",
+  "panoramic-tent",
+  "arch-tent",
+  "polygon-tent",
+  "revolution-tent",
+  "dome-tent",
+  "pyramid-tent",
+  "arabic-majlis-tent",
+  "capsule-tent",
+];
+
 const REDIRECT_MAP: Record<string, string> = {
-  // Arabic / Majlis tents
+  // مسارات قديمة متفرقة
   "/arabic-tent/": "/products/arabic-majlis-tent/",
-  "/arabic-majlis-tent/": "/products/arabic-majlis-tent/",
-  "/arabic-majlis-tents/": "/products/arabic-majlis-tent/",
   "/ar/arabic-tent/": "/ar/products/arabic-majlis-tent/",
-  "/ar/arabic-majlis-tents/": "/ar/products/arabic-majlis-tent/",
-  "/fr/produits/luxury-arabic-majlis-tent/": "/products/arabic-majlis-tent/",
-
-  // Event & news
-  "/event-tent/": "/solutions/event-tent/",
+  "/fr/arabic-tent/": "/products/arabic-majlis-tent/",
   "/event-tent-rental/": "/news/event-tent-rental/",
-  "/projects/adipec-exhibition-2025/": "/projects/",
+  "/ar/event-tent-rental/": "/news/event-tent-rental/",
 
-  // Products
-  "/capsule-tent/": "/products/capsule-tent/",
-  "/fr/capsule-tent/": "/products/capsule-tent/",
-  "/polygon-tent/": "/products/polygon-tent/",
-  "/panoramic-tent/": "/products/panoramic-tent/",
-  "/fr/panoramic-tent/": "/products/panoramic-tent/",
-  "/double-decker-tent/": "/products/double-decker-tent/",
-  "/ar/double-decker-tent/": "/ar/products/double-decker-tent/",
-  "/fr/double-decker-tent/": "/products/double-decker-tent/",
-  "/arch-tent/": "/products/arch-tent/",
-  "/ar/arch-tent/": "/ar/products/arch-tent/",
-  "/fr/arch-tent/": "/products/arch-tent/",
-  "/pyramid-tent/": "/products/pyramid-tent/",
-  "/ar/pyramid-tent/": "/ar/products/pyramid-tent/",
-  "/fr/pyramid-tent/": "/products/pyramid-tent/",
-  "/ar/pyramid-dome-tent/": "/ar/products/pyramid-dome-tent/",
+  "/combo-pyramid-tent/": "/products/pyramid-dome-tent/",
   "/ar/combo-pyramid-tent/": "/ar/products/pyramid-dome-tent/",
-  "/dome-tent/": "/products/dome-tent/",
-  "/revolution-tent/": "/products/revolution-tent/",
+  "/fr/combo-pyramid-tent/": "/products/pyramid-dome-tent/",
 
-  // Solutions
-  "/ramadan-tent/": "/solutions/ramadan-tent/",
-  "/fr/solutions/ramadan-tent/": "/solutions/ramadan-tent/",
-  "/fr/solutions/industries-we-serve/": "/solutions/",
-  "/wedding-tent/": "/solutions/wedding-tent/",
-  "/ar/wedding-tent/": "/ar/solutions/wedding-tent/",
-  "/fr/wedding-tent/": "/solutions/wedding-tent/",
-  "/aircraft-hangar-tent/": "/solutions/aircraft-hangar-tent/",
   "/exhibition-tents-for-sale/": "/solutions/exhibition-tent/",
-  "/ar/exhibition-tent/": "/ar/solutions/exhibition-tent/",
+  "/ar/exhibition-tents-for-sale/": "/ar/solutions/exhibition-tent/",
+  "/fr/exhibition-tents-for-sale/": "/solutions/exhibition-tent/",
+  "/fr/produits/luxury-arabic-majlis-tent/": "/products/arabic-majlis-tent/",
+  "/fr/solutions/industries-we-serve/": "/solutions/",
+
   "/royal-tent/": "/solutions/",
   "/ar/royal-tent/": "/ar/solutions/",
   "/fr/royal-tent/": "/solutions/",
+  "/ar/fr/royal-tent/": "/ar/",
+  "/خيمة-ملكية/": "/ar/solutions/",
   "/ar/خيمة-ملكية/": "/ar/solutions/",
 
-  // Locale duplicates & legacy junk paths
-  "/ar/fr/royal-tent/": "/ar/",
+  "/projects/adipec-exhibition-2025/": "/projects/",
+  "/ar/projects/adipec-exhibition-2025/": "/ar/projects/",
+
+  // /ar/ar/خيمة-القبة/ بعد التطبيع بتبقى دي
+  "/خيمة-القبة/": "/ar/products/dome-tent/",
+  "/ar/خيمة-القبة/": "/ar/products/dome-tent/",
+  "/خيمة-هرميه/": "/ar/products/pyramid-tent/",
+  "/ar/خيمة-هرميه/": "/ar/products/pyramid-tent/",
+
+  // روابط junk
   "/fr/arch-tent/'/": "/",
   "/fr/tents-faqs/'/": "/",
 };
 
+// توليد الخريطة من قوائم الـ slugs
+for (const slug of SOLUTION_SLUGS) {
+  REDIRECT_MAP[`/${slug}/`] = `/solutions/${slug}/`;
+  REDIRECT_MAP[`/ar/${slug}/`] = `/ar/solutions/${slug}/`;
+  REDIRECT_MAP[`/fr/${slug}/`] = `/solutions/${slug}/`;
+  REDIRECT_MAP[`/fr/solutions/${slug}/`] = `/solutions/${slug}/`;
+  REDIRECT_MAP[`/${slug}s/`] = `/solutions/${slug}/`;
+  REDIRECT_MAP[`/ar/${slug}s/`] = `/ar/solutions/${slug}/`;
+}
+
+for (const slug of PRODUCT_SLUGS) {
+  REDIRECT_MAP[`/${slug}/`] = `/products/${slug}/`;
+  REDIRECT_MAP[`/ar/${slug}/`] = `/ar/products/${slug}/`;
+  REDIRECT_MAP[`/fr/${slug}/`] = `/products/${slug}/`;
+  REDIRECT_MAP[`/fr/produits/${slug}/`] = `/products/${slug}/`;
+  // الجمع (-tents)
+  REDIRECT_MAP[`/${slug}s/`] = `/products/${slug}/`;
+  REDIRECT_MAP[`/ar/${slug}s/`] = `/ar/products/${slug}/`;
+}
+
+// /2024/08/27/ أو /ar/2025/01/05/
+const DATE_ARCHIVE_RE = /^\/(ar\/)?(2024|2025|2026)\/[^/]+\/[^/]+\/$/;
+
 function normalizePath(rawPathname: string): string {
-  let decoded = rawPathname;
+  let p = rawPathname;
   try {
-    decoded = decodeURIComponent(rawPathname);
+    p = decodeURIComponent(rawPathname);
   } catch {
-    decoded = rawPathname;
+    p = rawPathname;
   }
 
-  let clean = decoded.toLowerCase();
+  p = p.toLowerCase().replace(/\/{2,}/g, "/");
 
-  // إزالة تكرار /ar/ar/ في البداية
-  while (clean.startsWith("/ar/ar/")) {
-    clean = clean.replace(/^\/ar\/ar\//, "/ar/");
-  }
-  if (clean === "/ar/ar" || clean === "/ar/ar/") {
-    return "/ar/";
-  }
+  // /ar/ar/... (أي عدد مرات) -> /ar/...
+  p = p.replace(/^(\/ar)+(?=\/|$)/, "/ar");
 
-  // إزالة شرطة مائلة مكررة وتوحيد النهاية بـ /
-  clean = clean.replace(/\/{2,}/g, "/");
-  if (!clean.endsWith("/")) {
-    clean += "/";
-  }
-
-  return clean;
+  if (!p.endsWith("/")) p += "/";
+  return p;
 }
 
 export function middleware(request: NextRequest) {
   const { pathname, search, searchParams } = request.nextUrl;
-
-  // 0. Malformed legacy path with dashes/spaces
   const normalized = normalizePath(pathname);
+
+  // 0. مسار تالف
   if (normalized === "/- --/" || pathname === "/-%20--/") {
     return NextResponse.redirect(new URL("/", request.url), 308);
   }
 
-  // 1. Direct single-hop redirect for known legacy/polluted paths
-  const directTarget = REDIRECT_MAP[normalized];
-  if (directTarget) {
-    const targetUrl = request.nextUrl.clone();
-    targetUrl.pathname = directTarget;
-    targetUrl.search = "";
-    return NextResponse.redirect(targetUrl, 308);
+  // 1. نحسب المسار النهائي
+  let targetPath: string | null = REDIRECT_MAP[normalized] ?? null;
+  
+  if (!targetPath && DATE_ARCHIVE_RE.test(normalized)) {
+    targetPath = normalized.startsWith("/ar/") ? "/ar/news/" : "/news/";
   }
-
-  // 2. Clean roy1 or legacy root ?p= in a single 308
-  const hasRoy1 = search.includes("roy1");
-  const hasRootP = pathname === "/" && searchParams.has("p");
-  if (hasRoy1 || hasRootP) {
-    const cleanUrl = request.nextUrl.clone();
-    cleanUrl.search = "";
-    return NextResponse.redirect(cleanUrl, 308);
-  }
-
-  // 3. Strip known tracking/scanner query params in a single 308
-  let modified = false;
-  const cleanUrl = request.nextUrl.clone();
-  for (const param of JUNK_PARAMS) {
-    if (cleanUrl.searchParams.has(param)) {
-      cleanUrl.searchParams.delete(param);
-      modified = true;
+  if (!targetPath) {
+    const m = normalized.match(/^(?:\/ar)?\/fr\/(solutions|products|produits)\/([^/]+)\/$/);
+    if (m) {
+      targetPath = `/${m[1] === "solutions" ? "solutions" : "products"}/${m[2]}/`;
     }
   }
-  if (modified) {
-    return NextResponse.redirect(cleanUrl, 308);
+  if (!targetPath && normalized.startsWith("/ar/fr/")) {
+    targetPath = "/ar/";
+  }
+  if (!targetPath && normalized.startsWith("/fr/")) {
+    targetPath = "/";
+  }
+  if (!targetPath && /^\/ar\/ar(\/|$)/i.test(pathname)) {
+    targetPath = normalized; // مجرد إزالة تكرار /ar/ar
+  }
+
+  const url = request.nextUrl.clone();
+  let needsRedirect = false;
+  if (targetPath) {
+    url.pathname = targetPath;
+    url.search = "";
+    needsRedirect = true;
+  } else {
+    // 2. تنظيف roy1 و ?p= في الرابط الرئيسي
+    const hasRoy1 = search.includes("roy1");
+    const hasRootP = pathname === "/" && searchParams.has("p");
+
+    if (hasRoy1 || hasRootP) {
+      url.search = "";
+      needsRedirect = true;
+    } else {
+      // 3. تنظيف باراميترات التتبع
+      for (const param of JUNK_PARAMS) {
+        if (url.searchParams.has(param)) {
+          url.searchParams.delete(param);
+          needsRedirect = true;
+        }
+      }
+    }
+  }
+
+  // إضافة الـ slash في نفس القفزة (بدل redirect Next التلقائي)
+  const lastSegment = url.pathname.split("/").pop() ?? "";
+  const isFile = /\.[a-z0-9]+$/i.test(lastSegment);
+  if (!url.pathname.endsWith("/") && !isFile) {
+    url.pathname += "/";
+    needsRedirect = true;
+  }
+
+  if (needsRedirect) {
+    return NextResponse.redirect(url, 308);
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|api/|Admin/).*)",
-  ],
+  matcher: ["/((?!_next/|_vercel/|\\.well-known/|favicon.ico|api/|Admin/).*)"],
 };

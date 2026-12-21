@@ -24,7 +24,6 @@ const legacyEnArticles = [
   "wedding-tent-rentals",
   "tents-for-sale",
   "tent-rental-services-in-uae-ksa",
-  "event-tent-rental",
   "looking-for-the-best-events-tent",
   "custom-ramadan-tent",
   "tent-rental-guide-uae",
@@ -59,8 +58,6 @@ const arabicLegacyRedirects: Array<[string, string]> = [
   ["محل-تاجير-خيام", "/ar/"],
   ["الخيام-ذات-الطابقين", "/ar/products/double-decker-tent/"],
   ["الخيمة-الرمضانية", "/ar/solutions/ramadan-tent/"],
-  ["خيمة-القبة", "/ar/products/dome-tent/"],
-  ["خيمة-هرميه", "/ar/products/pyramid-tent/"],
   ["خيمة-المجلس", "/ar/products/arabic-majlis-tent/"],
   ["الخيمة-المضلعة", "/ar/products/polygon-tent/"],
   ["هل-تبحث-عن-خيام-اوروبية-للإيجار-؟", "/ar/products/"],
@@ -70,7 +67,6 @@ const arabicLegacyRedirects: Array<[string, string]> = [
   ["خيام-رمضانيه", "/ar/solutions/ramadan-tent/"],
   ["خيمة-المناسبات", "/ar/solutions/event-tent/"],
   ["خيام-المنحني", "/ar/solutions/"],
-  ["خيمة-ملكية", "/ar/solutions/"],
   ["خيام-العزاء", "/ar/news/funeral-tent-rental-uae-saudi/"],
   ["تأجير-خيام-العزاء-في-الإمارات", "/ar/news/funeral-tent-rental-uae-saudi/"],
   ["تاجير-الخيام", "/ar/news/tent-rental/"],
@@ -92,13 +88,12 @@ const arabicLegacyRedirects: Array<[string, string]> = [
   ["هل-تبحث-عن-تأجير-خيام-اوروبية؟", "/ar/news/european-tent-rental-dubai-abu-dhabi/"],
   ["تأجير-خيام-الدمام", "/ar/news/tent-suppliers-dammam/"],
   ["تركيب-خيام", "/ar/news/tent-supplier-installation-riyadh/"],
-  ["هل-تبحث-عن-تأجير-الخيام؟", "/ar/news/tent-rental-events-dubai-riyadh/"],
+  ["هل-تبحث-عن-تأجير-الخيام؟", "/ar/news/tent-rental/"],
   ["تأجير-الخيام-2", "/ar/news/tent-rental-uae-saudi-arabia/"],
   ["تأجير-الخيام", "/ar/news/tent-rental/"],
   ["الخيمة-العربية", "/ar/news/arabic-tent-rental/"],
   ["هل-تبحث-عن-خيام-رمضانية-للإيجار؟", "/ar/solutions/ramadan-tent/"],
   ["خيام-المجالس-العربية", "/ar/products/arabic-majlis-tent/"],
-  ["أسعار-الخيام-في-الإمارات", "/ar/products/arabic-majlis-tent/"],
   ["افضل-انواع-الخيام-في-السعودية", "/ar/news/tent-suppliers-ksa/"],
   ["تلبية-احتياجاتك-مع-أفضل-موردين-الخيام", "/ar/news/tent-suppliers-ksa/"],
   ["الخيام-الاوروبية", "/ar/news/european-tent-rental-dubai-abu-dhabi/"],
@@ -111,6 +106,7 @@ const arabicLegacyRedirects: Array<[string, string]> = [
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
       {
@@ -258,64 +254,9 @@ const nextConfig: NextConfig = {
             destination: `/ar/products/${singularSlug}/`,
             permanent: true,
           },
-          {
-            source: `/${pluralSlug}`,
-            destination: `/products/${singularSlug}/`,
-            permanent: true,
-          },
-          {
-            source: `/ar/${pluralSlug}`,
-            destination: `/ar/products/${singularSlug}/`,
-            permanent: true,
-          },
         ];
       }),
 
-      ...[
-        // قائمة الحلول (Solutions)
-        "aircraft-hangar-tent",
-        "warehouse-tent",
-        "sports-tent",
-        "exhibition-tent",
-        "wedding-tent",
-        "event-tent",
-        "ramadan-tent",
-      ].flatMap((slug) => [
-        // 1. تحويل المسارات العربية المباشرة القديمة إلى /ar/solutions/slug/
-        { source: `/ar/${slug}/`, destination: `/ar/solutions/${slug}/`, permanent: true },
-        { source: `/ar/${slug}`, destination: `/ar/solutions/${slug}/`, permanent: true },
-        // 2. تحويل المسارات الإنجليزية المباشرة القديمة إلى /solutions/slug/
-        { source: `/${slug}/`, destination: `/solutions/${slug}/`, permanent: true },
-        { source: `/${slug}`, destination: `/solutions/${slug}/`, permanent: true },
-        // 3. تحويل المسارات الفرنسية القديمة إلى /solutions/slug/
-        { source: `/fr/${slug}/`, destination: `/solutions/${slug}/`, permanent: true },
-      ]),
-
-      ...[
-        // قائمة المنتجات (Products)
-        "pyramid-dome-tent",
-        "double-decker-tent",
-        "wave-tent",
-        "geodesic-tent",
-        "panoramic-tent",
-        "arch-tent",
-        "polygon-tent",
-        "revolution-tent",
-        "dome-tent",
-        "pyramid-tent",
-        "arabic-majlis-tent",
-        "capsule-tent"
-      ].flatMap((slug) => [
-        // 1. تحويل المسارات العربية المباشرة القديمة إلى /ar/products/slug/
-        { source: `/ar/${slug}/`, destination: `/ar/products/${slug}/`, permanent: true },
-        { source: `/ar/${slug}`, destination: `/ar/products/${slug}/`, permanent: true },
-        // 2. تحويل المسارات الإنجليزية المباشرة القديمة إلى /products/slug/
-        { source: `/${slug}/`, destination: `/products/${slug}/`, permanent: true },
-        { source: `/${slug}`, destination: `/products/${slug}/`, permanent: true },
-        // 3. تحويل المسارات الفرنسية القديمة إلى /products/slug/
-        { source: `/fr/${slug}/`, destination: `/products/${slug}/`, permanent: true },
-        { source: `/fr/produits/${slug}/`, destination: `/products/${slug}/`, permanent: true },
-      ]),
       // تحويلات صفحات قديمة ظهرت في page-sitemap القديم
       { source: "/ar/sports-tents/", destination: "/ar/solutions/sports-tent/", permanent: true },
       { source: "/tents-faqs/", destination: "/", permanent: true },
@@ -372,7 +313,6 @@ const nextConfig: NextConfig = {
       { source: "/fr/category/خيام/page/:page/", destination: "/ar/news/", permanent: true },
 
       // منتجات وحلول محددة تحت /fr/produits و /fr/solutions
-      { source: "/fr/produits/luxury-arabic-majlis-tent/", destination: "/products/arabic-majlis-tent/", permanent: true },
       { source: "/fr/produits/curve-tent/", destination: "/products/", permanent: true },
       { source: "/fr/produits/pyramid-dome-tent-2/", destination: "/products/pyramid-dome-tent/", permanent: true },
       { source: "/fr/solutions/royal-tent/", destination: "/solutions/", permanent: true },
@@ -401,10 +341,6 @@ const nextConfig: NextConfig = {
       { source: "/fr/car-parkings/", destination: "/products/", permanent: true },
       { source: "/fr/tensile-shade/", destination: "/solutions/", permanent: true },
       { source: "/fr/curve-tent/", destination: "/products/", permanent: true },
-      { source: "/fr/arabic-tent/", destination: "/products/arabic-majlis-tent/", permanent: true },
-      { source: "/fr/exhibition-tents-for-sale/", destination: "/solutions/exhibition-tent/", permanent: true },
-      { source: "/fr/royal-tent/", destination: "/solutions/", permanent: true },
-      { source: "/fr/combo-pyramid-tent/", destination: "/products/pyramid-dome-tent/", permanent: true },
       { source: "/fr/tent-rentals-for-event/", destination: "/news/event-tent-rental/", permanent: true },
       { source: "/fr/tent-rental-looking-for-one/", destination: "/news/tent-rental-dubai/", permanent: true },
       { source: "/fr/tent-and-table-rentals/", destination: "/news/tent-rental/", permanent: true },
@@ -500,27 +436,8 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
-      {
-        source: "/fr/products/:slug/",
-        destination: "/products/:slug/",
-        permanent: true,
-      },
-      {
-        source: "/fr/solutions/:slug/",
-        destination: "/solutions/:slug/",
-        permanent: true,
-      },
-      {
-        source: "/fr/produits/:slug/",
-        destination: "/products/:slug/",
-        permanent: true,
-      },
-      {
-        source: "/fr/:path*",
-        destination: "/",
-        permanent: true,
-      }, // توجيه أي رابط فرنسي قديم للصفحة الرئيسية بأمان
-      { source: "/ar/ar/:path*", destination: "/ar/:path*", permanent: true, },
+      
+       // توجيه أي رابط فرنسي قديم للصفحة الرئيسية بأمان
       { source: "/tents/page/:page/", destination: "/products/", permanent: true },
       { source: "/ar/tents/page/:page/", destination: "/ar/products/", permanent: true },
       { source: "/fr/tents/page/:page/", destination: "/products/", permanent: true },
@@ -593,20 +510,12 @@ const nextConfig: NextConfig = {
       { source: "/en/curve-tent/", destination: "/products/", permanent: true },
       { source: "/ar/products/curve-tent/", destination: "/ar/products/", permanent: true },
       { source: "/products/curve-tent/", destination: "/products/", permanent: true },
-      { source: "/arabic-tent/", destination: "/products/arabic-majlis-tent/", permanent: true },
-      { source: "/ar/arabic-tent/", destination: "/ar/products/arabic-majlis-tent/", permanent: true },
-      { source: "/exhibition-tents-for-sale/", destination: "/solutions/exhibition-tent/", permanent: true },
-      { source: "/ar/exhibition-tents-for-sale/", destination: "/ar/solutions/exhibition-tent/", permanent: true },
       { source: "/ar/tent-rental-services-2/", destination: "/ar/news/tent-rental/", permanent: true },
       { source: "/tent-rental-services-2/", destination: "/news/tent-rental/", permanent: true },
       { source: "/services/", destination: "/solutions/", permanent: true },
       { source: "/ar/services/", destination: "/ar/solutions/", permanent: true },
-      { source: "/ar/royal-tent/", destination: "/ar/solutions/", permanent: true },
-      { source: "/royal-tent/", destination: "/solutions/", permanent: true },
       { source: "/ar/solutions/royal-tent/", destination: "/ar/solutions/", permanent: true },
       { source: "/solutions/royal-tent/", destination: "/solutions/", permanent: true },
-      { source: "/combo-pyramid-tent/", destination: "/products/pyramid-dome-tent/", permanent: true },
-      { source: "/ar/combo-pyramid-tent/", destination: "/ar/products/pyramid-dome-tent/", permanent: true },
       { source: "/tent-rentals-for-event/", destination: "/news/event-tent-rental/", permanent: true },
       { source: "/ar/tent-rentals-for-event/", destination: "/ar/news/event-tent-rental/", permanent: true },
       { source: "/tent-rental-looking-for-one/", destination: "/news/tent-rental-dubai/", permanent: true },
@@ -691,8 +600,6 @@ const nextConfig: NextConfig = {
       { source: "/ar/projects/emirates-agriculture-conference-exhibition-2026/", destination: "/ar/projects/gitex-global-2025/", permanent: true },
       { source: "/ar/projects/north-star-2025/", destination: "/ar/projects/", permanent: true },
       { source: "/projects/north-star-2025/", destination: "/projects/", permanent: true },
-      { source: "/ar/projects/adipec-exhibition-2025/", destination: "/ar/projects/", permanent: true },
-      { source: "/projects/adipec-exhibition-2025/", destination: "/projects/", permanent: true },
       { source: "/ar/projects/luxury-vip-hospitality-marquee/", destination: "/ar/projects/", permanent: true },
       { source: "/projects/luxury-vip-hospitality-marquee/", destination: "/projects/", permanent: true },
       { source: "/ar/projects/world-health-expo-whx-dubai-2026/", destination: "/ar/projects/", permanent: true },
@@ -702,8 +609,6 @@ const nextConfig: NextConfig = {
       { source: "/luxury-tents-for-sale/", destination: "/news/tents-for-sale/", permanent: true },
       { source: "/ar/luxury-tents-for-sale/", destination: "/ar/news/tents-for-sale/", permanent: true },
       { source: "/tents-and-shades-companies-in-uae/", destination: "/solutions/", permanent: true },
-      { source: "/ar/ar/خيمة-القبة/", destination: "/ar/products/dome-tent/", permanent: true },
-      { source: "/ar/خيمة-القبة/", destination: "/ar/products/dome-tent/", permanent: true },
       { source: "/products/الخيام-ذات-الطابقين/", destination: "/ar/products/double-decker-tent/", permanent: true },
       { source: "/ar/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/ar/news/tent-suppliers-ksa/", permanent: true },
       { source: "/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/news/tent-suppliers-ksa/", permanent: true },
@@ -730,10 +635,6 @@ const nextConfig: NextConfig = {
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/:path*/feed/", destination: "/news/", permanent: true },
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
-      // تحويلات /ar/fr/* القديمة
-      { source: "/ar/fr/produits/:slug/", destination: "/products/:slug/", permanent: true },
-      { source: "/ar/fr/solutions/:slug/", destination: "/solutions/:slug/", permanent: true },
-      { source: "/ar/fr/:path*", destination: "/ar/", permanent: true },
 
       // تحويلات Tag والأرشيف القديمة
       { source: "/tag/:path*", destination: "/news/", permanent: true },
