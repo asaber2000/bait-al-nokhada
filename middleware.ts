@@ -98,7 +98,9 @@ export function middleware(request: NextRequest) {
   // 1. Direct single-hop redirect for known legacy/polluted paths
   const directTarget = REDIRECT_MAP[normalized];
   if (directTarget) {
-    return NextResponse.redirect(new URL(directTarget, request.url), 308);
+    const targetUrl = new URL(directTarget, request.url);
+    targetUrl.search = "";
+    return NextResponse.redirect(targetUrl, 308);
   }
 
   // 2. Clean roy1 or legacy root ?p= in a single 308
