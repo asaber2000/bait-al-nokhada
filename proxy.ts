@@ -172,8 +172,14 @@ export function proxy(request: NextRequest) {
   }
 
   if (needsRedirect) {
-    return NextResponse.redirect(url, 308);
-  }
+      if (!url.pathname.endsWith("/") && !isFile) {
+        url.pathname += "/";
+      }
+      if (url.pathname === pathname && url.search === search) {
+        return NextResponse.next();
+      }
+      return NextResponse.redirect(url, 308);
+    }
 
   return NextResponse.next();
 }
