@@ -1,21 +1,42 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const pollutedPaths = [
-  "/news/event-tent-rental/",
-  "/news/tent-rental/", // مثال لأي مسار تاني يظهر
-];
+const JUNK_PARAMS = ["ref", "genre_select", "ga_action"];
 
 export function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, search, searchParams } = request.nextUrl;
 
-  if (pollutedPaths.includes(pathname) && search.includes("roy1")) {
-    return NextResponse.redirect(new URL(pathname, request.url), 308);
+  // 1. Remove polluted roy1 query string completely
+  if (search.includes("roy1")) {
+    const cleanUrl = request.nextUrl.clone();
+    cleanUrl.search = "";
+    return NextResponse.redirect(cleanUrl, 308);
+  }
+
+  // 2. Handle legacy WordPress ?p= URLs on root domain
+  if (pathname === "/" && searchParams.has("p")) {
+    return NextResponse.redirect(new URL("/", request.url), 308);
+  }
+
+  // 3. Strip known tracking/scanner query parameters
+  let modified = false;
+  const cleanUrl = request.nextUrl.clone();
+  for (const param of JUNK_PARAMS) {
+    if (cleanUrl.searchParams.has(param)) {
+      cleanUrl.searchParams.delete(param);
+      modified = true;
+    }
+  }
+
+  if (modified) {
+    return NextResponse.redirect(cleanUrl, 308);
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/news/event-tent-rental/", "/news/tent-rental/"],
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|api/|Admin/).*)",
+  ],
 };
