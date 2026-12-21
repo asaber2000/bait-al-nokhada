@@ -730,8 +730,6 @@ const nextConfig: NextConfig = {
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/:path*/feed/", destination: "/news/", permanent: true },
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
-      { source: "https://baitalnokhada.com/- --/", destination: "https://baitalnokhada.com/", permanent: true },
-
       // تحويلات /ar/fr/* القديمة
       { source: "/ar/fr/produits/:slug/", destination: "/products/:slug/", permanent: true },
       { source: "/ar/fr/solutions/:slug/", destination: "/solutions/:slug/", permanent: true },
