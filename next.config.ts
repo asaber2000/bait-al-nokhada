@@ -94,6 +94,7 @@ const arabicLegacyRedirects: Array<[string, string]> = [
   ["تركيب-خيام", "/ar/news/tent-supplier-installation-riyadh/"],
   ["هل-تبحث-عن-تأجير-الخيام؟", "/ar/news/tent-rental-events-dubai-riyadh/"],
   ["تأجير-الخيام-2", "/ar/news/tent-rental-uae-saudi-arabia/"],
+  ["تأجير-الخيام", "/ar/news/tent-rental/"],
   ["الخيمة-العربية", "/ar/news/arabic-tent-rental/"],
   ["هل-تبحث-عن-خيام-رمضانية-للإيجار؟", "/ar/solutions/ramadan-tent/"],
   ["خيام-المجالس-العربية", "/ar/products/arabic-majlis-tent/"],
@@ -316,6 +317,7 @@ const nextConfig: NextConfig = {
         { source: `/fr/produits/${slug}/`, destination: `/products/${slug}/`, permanent: true },
       ]),
       // تحويلات صفحات قديمة ظهرت في page-sitemap القديم
+      { source: "/ar/sports-tents/", destination: "/ar/solutions/sports-tent/", permanent: true },
       { source: "/tents-faqs/", destination: "/", permanent: true },
       { source: "/ar/tents-faqs/", destination: "/ar/", permanent: true },
       { source: "/solutions/industries-we-serve/", destination: "/solutions/", permanent: true },
@@ -558,6 +560,7 @@ const nextConfig: NextConfig = {
       { source: "/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
       { source: "/news/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
       { source: "/ar/news/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
+      { source: "/ar/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
       { source: "/ar/tent-installation/", destination: "/ar/news/tent-supplier-installation-riyadh/", permanent: true },
       { source: "/category/خيام/", destination: "/ar/news/", permanent: true },
       { source: "/ar/category/خيام/", destination: "/ar/news/", permanent: true },
@@ -587,6 +590,7 @@ const nextConfig: NextConfig = {
       { source: "/exhibition-tents/", destination: "/solutions/exhibition-tent/", permanent: true },
       { source: "/ar/curve-tent/", destination: "/ar/products/", permanent: true },
       { source: "/curve-tent/", destination: "/products/", permanent: true },
+      { source: "/en/curve-tent/", destination: "/products/", permanent: true },
       { source: "/ar/products/curve-tent/", destination: "/ar/products/", permanent: true },
       { source: "/products/curve-tent/", destination: "/products/", permanent: true },
       { source: "/arabic-tent/", destination: "/products/arabic-majlis-tent/", permanent: true },
@@ -684,6 +688,7 @@ const nextConfig: NextConfig = {
       { source: "/ar/who-we-are/", destination: "/ar/about-us/", permanent: true },
       { source: "/ar/web-stories/feed/", destination: "/about-us/", permanent: true },
       { source: "/web-stories/feed/", destination: "/about-us/", permanent: true },
+      { source: "/ar/projects/emirates-agriculture-conference-exhibition-2026/", destination: "/ar/projects/gitex-global-2025/", permanent: true },
       { source: "/ar/projects/north-star-2025/", destination: "/ar/projects/", permanent: true },
       { source: "/projects/north-star-2025/", destination: "/projects/", permanent: true },
       { source: "/ar/projects/adipec-exhibition-2025/", destination: "/ar/projects/", permanent: true },
@@ -725,6 +730,7 @@ const nextConfig: NextConfig = {
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/:path*/feed/", destination: "/news/", permanent: true },
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
+      { source: "https://baitalnokhada.com/- --/", destination: "https://baitalnokhada.com/", permanent: true },
 
       // تحويلات /ar/fr/* القديمة
       { source: "/ar/fr/produits/:slug/", destination: "/products/:slug/", permanent: true },
