@@ -172,14 +172,16 @@ export function proxy(request: NextRequest) {
   }
 
   if (needsRedirect) {
-      if (!url.pathname.endsWith("/") && !isFile) {
-        url.pathname += "/";
-      }
-      if (url.pathname === pathname && url.search === search) {
-        return NextResponse.next();
-      }
-      return NextResponse.redirect(url, 308);
-    }
+  let finalPath = url.pathname;
+  if (!finalPath.endsWith("/") && !isFile) {
+    finalPath += "/";
+  }
+  if (finalPath === pathname && url.search === search) {
+    return NextResponse.next();
+  }
+  const redirectUrl = new URL(finalPath + url.search, request.url);
+  return NextResponse.redirect(redirectUrl, 308);
+}
 
   return NextResponse.next();
 }
