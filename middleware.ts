@@ -98,7 +98,8 @@ export function middleware(request: NextRequest) {
   // 1. Direct single-hop redirect for known legacy/polluted paths
   const directTarget = REDIRECT_MAP[normalized];
   if (directTarget) {
-    const targetUrl = new URL(directTarget, request.url);
+    const targetUrl = request.nextUrl.clone();
+    targetUrl.pathname = directTarget;
     targetUrl.search = "";
     return NextResponse.redirect(targetUrl, 308);
   }
