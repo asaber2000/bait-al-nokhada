@@ -258,15 +258,15 @@ const nextConfig: NextConfig = {
             permanent: true,
           },
           {
-          source: `/${pluralSlug}`,
-          destination: `/products/${singularSlug}/`,
-          permanent: true,
-        },
-        {
-          source: `/ar/${pluralSlug}`,
-          destination: `/ar/products/${singularSlug}/`,
-          permanent: true,
-        },
+            source: `/${pluralSlug}`,
+            destination: `/products/${singularSlug}/`,
+            permanent: true,
+          },
+          {
+            source: `/ar/${pluralSlug}`,
+            destination: `/ar/products/${singularSlug}/`,
+            permanent: true,
+          },
         ];
       }),
 
@@ -457,7 +457,7 @@ const nextConfig: NextConfig = {
       { source: "/fr/تلبية-احتياجاتك-مع-أفضل-موردين-الخيام/", destination: "/news/tent-suppliers-ksa/", permanent: true },
       { source: "/fr/tent-installation/", destination: "/ar/news/tent-supplier-installation-riyadh/", permanent: true },
       { source: "/fr/tent-rental-in-dubai/", destination: "/news/tent-rental-in-dubai/", permanent: true },
-      
+
       {
         source: "/fr/news/:slug/",
         destination: "/news/:slug/",
@@ -556,6 +556,8 @@ const nextConfig: NextConfig = {
       { source: "/ar/news/tent-rental-events-dubai-riyadh/", destination: "/ar/news/tent-rental/", permanent: true },
       { source: "/ar/tent-rental-events-dubai-riyadh/", destination: "/ar/news/tent-rental/", permanent: true },
       { source: "/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
+      { source: "/news/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
+      { source: "/ar/news/tent-rental-dammam/", destination: "/ar/news/tent-suppliers-dammam/", permanent: true },
       { source: "/ar/tent-installation/", destination: "/ar/news/tent-supplier-installation-riyadh/", permanent: true },
       { source: "/category/خيام/", destination: "/ar/news/", permanent: true },
       { source: "/ar/category/خيام/", destination: "/ar/news/", permanent: true },
@@ -715,7 +717,7 @@ const nextConfig: NextConfig = {
       { source: "/products/خيام-للبيع-بالرياض/", destination: "/ar/news/tents-for-sale-riyadh/", permanent: true },
       { source: "/products/خيام-المجالس-العربية/", destination: "/ar/products/arabic-majlis-tent/", permanent: true },
       { source: "/looking-for-tent-rental-services-for-your-next-event/", destination: "/news/", permanent: true },
-      
+
 
       { source: "/blog/wp-content/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/wp-content/uploads/:path*", destination: "https://baitalnokhada.com/", permanent: true },
@@ -725,21 +727,21 @@ const nextConfig: NextConfig = {
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
 
       // تحويلات /ar/fr/* القديمة
-    { source: "/ar/fr/produits/:slug/", destination: "/products/:slug/", permanent: true },
-    { source: "/ar/fr/solutions/:slug/", destination: "/solutions/:slug/", permanent: true },
-    { source: "/ar/fr/:path*", destination: "/ar/", permanent: true },
+      { source: "/ar/fr/produits/:slug/", destination: "/products/:slug/", permanent: true },
+      { source: "/ar/fr/solutions/:slug/", destination: "/solutions/:slug/", permanent: true },
+      { source: "/ar/fr/:path*", destination: "/ar/", permanent: true },
 
-    // تحويلات Tag والأرشيف القديمة
-    { source: "/tag/:path*", destination: "/news/", permanent: true },
-    { source: "/ar/tag/:path*", destination: "/ar/news/", permanent: true },
-    { source: "/ar/category/tents/page/:page/", destination: "/ar/news/", permanent: true },
-    { source: "/category/tents/page/:page/", destination: "/news/", permanent: true },
+      // تحويلات Tag والأرشيف القديمة
+      { source: "/tag/:path*", destination: "/news/", permanent: true },
+      { source: "/ar/tag/:path*", destination: "/ar/news/", permanent: true },
+      { source: "/ar/category/tents/page/:page/", destination: "/ar/news/", permanent: true },
+      { source: "/category/tents/page/:page/", destination: "/news/", permanent: true },
 
-    // أرشيف التواريخ والملفات القديمة
-    { source: "/:year(2024|2025|2026)/:month/:day/", destination: "/news/", permanent: true },
-    { source: "/ar/:year(2024|2025|2026)/:month/:day/", destination: "/ar/news/", permanent: true },
-    { source: "/index.html", destination: "/", permanent: true },
-    { source: "/download/", destination: "/", permanent: true },
+      // أرشيف التواريخ والملفات القديمة
+      { source: "/:year(2024|2025|2026)/:month/:day/", destination: "/news/", permanent: true },
+      { source: "/ar/:year(2024|2025|2026)/:month/:day/", destination: "/ar/news/", permanent: true },
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/download/", destination: "/", permanent: true },
     ];
     return rawRedirects.flatMap((rule) => {
       const encodedSource = encodeURI(rule.source);
