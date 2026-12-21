@@ -577,6 +577,8 @@ const nextConfig: NextConfig = {
       { source: "/car-parkings/", destination: "/products/", permanent: true },
       { source: "/ar/tensile-shade/", destination: "/ar/solutions/", permanent: true },
       { source: "/tensile-shade/", destination: "/solutions/", permanent: true },
+      { source: "/products/privacy-policy/", destination: "/privacy-policy/", permanent: true },
+      { source: "/ar/products/privacy-policy/", destination: "/ar/privacy-policy/", permanent: true },
       { source: "/ar/warehouse-tents/", destination: "/ar/solutions/warehouse-tent/", permanent: true },
       { source: "/warehouse-tents/", destination: "/solutions/warehouse-tent/", permanent: true },
       { source: "/ar/exhibition-tents/", destination: "/ar/solutions/exhibition-tent/", permanent: true },
