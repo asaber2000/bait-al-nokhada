@@ -455,7 +455,7 @@ const nextConfig: NextConfig = {
       { source: "/fr/تأجير-خيم-المناسبات/", destination: "/news/tent-rental-in-dubai/", permanent: true },
       { source: "/fr/خيام-للبيع/", destination: "/news/tents-for-sale/", permanent: true },
       { source: "/fr/تلبية-احتياجاتك-مع-أفضل-موردين-الخيام/", destination: "/news/tent-suppliers-ksa/", permanent: true },
-      { source: "/fr/tent-installation/", destination: "/ar/news/tent-installation/", permanent: true },
+      { source: "/fr/tent-installation/", destination: "/ar/news/tent-supplier-installation-riyadh/", permanent: true },
       { source: "/fr/tent-rental-in-dubai/", destination: "/news/tent-rental-in-dubai/", permanent: true },
       
       {
@@ -701,6 +701,10 @@ const nextConfig: NextConfig = {
       { source: "/ar/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/ar/news/tent-suppliers-ksa/", permanent: true },
       { source: "/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/news/tent-suppliers-ksa/", permanent: true },
       { source: "/products/خيام-للبيع-في-أبو-ظبي-تجربة-فريدة-لمناس/", destination: "/ar/news/tents-for-sale-abu-dhabi/", permanent: true },
+      { source: "/products/تفصيل-خيام-الدمام/", destination: "/ar/news/tent-manufacturing-dammam/", permanent: true },
+      { source: "/products/أسعار-الخيام-في-الإمارات/", destination: "/ar/news/best-tent-prices-uae/", permanent: true },
+      { source: "/products/funeral-tent-rental-uae-saudi/", destination: "/solutions/funeral-tent/", permanent: true },
+      { source: "/ar/news/tent-installation/", destination: "/ar/news/tent-supplier-installation-riyadh/", permanent: true },
       { source: "/ar/products/arabic-majlis-tent-2/", destination: "/ar/products/arabic-majlis-tent/", permanent: true },
       { source: "/products/car-parkings/", destination: "/products/", permanent: true },
       { source: "/products/contact-us/", destination: "/contact-us/", permanent: true },
