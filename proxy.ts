@@ -107,7 +107,7 @@ function normalizePath(rawPathname: string): string {
   return p;
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search, searchParams } = request.nextUrl;
   const normalized = normalizePath(pathname);
 
