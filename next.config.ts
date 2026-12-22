@@ -108,6 +108,7 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   images: {
+    qualities: [75, 80, 85],
     remotePatterns: [
       {
         protocol: "https",
