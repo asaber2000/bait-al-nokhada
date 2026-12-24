@@ -188,14 +188,14 @@ export default async function ProjectsCatalogPage() {
             <span>PROVEN TRACK RECORD • CERTIFIED ENGINEERING EXCELLENCE</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#0B1220] leading-tight font-heading">
+          <h1 className="text-[28px] sm:text-6xl font-black tracking-tight text-[#0B1220] leading-tight font-heading">
               Engineering Landmark Venues & <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#fbc200] via-[#e6b224] to-[#df9d17]">
               Industrial Projects Across the GCC
             </span>
           </h1>
 
-          <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="text-slate-600 text-base sm:text-base max-w-2xl mx-auto font-normal leading-relaxed">
             Explore our proven execution of high-capacity exhibition halls, specialized industrial projects, and custom VIP installations engineered to international standards.
           </p>
         </div>

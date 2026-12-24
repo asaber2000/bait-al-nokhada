@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Calendar, Play, ArrowUpRight, X } from "lucide-react";
+import { MapPin, Calendar, Play, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import ProjectAutoVideo from "@/components/ProjectAutoVideo";
@@ -15,7 +15,6 @@ interface ProjectsGridProps {
 export default function ProjectsGrid({ initialProjects, filterTabs }: ProjectsGridProps) {
   const [activeTab, setActiveTab] = useState(filterTabs[0]);
   const [searchQuery] = useState("");
-  const [playingVideoSlug, setPlayingVideoSlug] = useState<string | null>(null);
 
   const filteredProjects = initialProjects.filter((proj) => {
     const matchesSearch =
@@ -29,32 +28,12 @@ export default function ProjectsGrid({ initialProjects, filterTabs }: ProjectsGr
 
   return (
     <>
-      {/* Filter Tabs */}
-      <div className="pt-6 flex flex-wrap items-center justify-center gap-2.5">
-        {filterTabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-5 py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === tab
-              ? "bg-[#df9d17] text-white shadow-md shadow-[#df9d17]/25 font-black scale-105"
-              : "bg-white text-slate-700 border border-slate-200/80 hover:border-[#df9d17]/50 hover:bg-slate-50 shadow-xs"
-              }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
+      
 
       {/* Projects Grid */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 gap-14">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 gap-10 sm:gap-14">
           {filteredProjects.map((project, idx) => {
-            const isPlaying = playingVideoSlug === project.slug;
-
-            // رابط الفيديو السحابي (أو رابط افتراضي للفحص إن كان قادماً من Sanity بدون فيديو)
-            const videoSource =
-              project.videoUrl ||
-              "https://d3g07f5oxrfvni.cloudfront.net/media-videos/Hero-video-for-bait-al-nokhada-tents.mp4";
 
             return (
               <div
@@ -62,7 +41,7 @@ export default function ProjectsGrid({ initialProjects, filterTabs }: ProjectsGr
                 className="group rounded-3xl overflow-hidden bg-white border border-slate-200/80 hover:border-[#df9d17]/60 transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-md"
               >
                 {/* Media Box - Intelligent Scroll Autoplay */}
-                <div className="relative aspect-[16/9] sm:aspect-[21/9] min-h-[350px] w-full overflow-hidden bg-black">
+                <div className="relative aspect-video sm:aspect-[21/9] w-full overflow-hidden bg-black">
                   {project.videoUrl ? (
                     <ProjectAutoVideo
                       videoUrl={project.videoUrl}
@@ -76,32 +55,30 @@ export default function ProjectsGrid({ initialProjects, filterTabs }: ProjectsGr
                       fill
                       priority={idx === 0}
                       sizes="(max-width: 1280px) 100vw, 1400px"
-                      className="object-cover"
+                      className="w-full h-full object-cover"
                     />
                   )}
 
                   {/* شارة التصنيف فوق الفيديو */}
-                  <span className="absolute top-5 left-5 z-10 px-4 py-1.5 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#df9d17] border border-slate-200/80 shadow-xs pointer-events-none">
-                    {project.category}
-                  </span>
+                  
                 </div>
 
                 {/* Information Body */}
-                <div className="p-8 sm:p-10 space-y-4">
-                  <div className="flex items-center gap-3 text-sm text-slate-500 font-medium">
+                <div className="p-5 sm:p-10 space-y-3.5 sm:space-y-4">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-slate-500 font-medium">
                     <span className="flex items-center gap-1.5 text-[#df9d17] font-semibold">
-                      <MapPin className="w-4 h-4" />
+                      <MapPin className="w-4 h-4 shrink-0" />
                       {project.city}, {project.country}
                     </span>
                     <span className="text-slate-300">•</span>
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4" />
+                      <Calendar className="w-4 h-4 shrink-0" />
                       {project.year}
                     </span>
                   </div>
 
-                  <Link href={`/projects/${project.slug}`} className="block">
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#0B1220] group-hover:text-[#df9d17] transition-colors leading-snug font-heading tracking-tight">
+                  <Link href={`/projects/${project.slug}/`} className="block">
+                    <h2 className="text-xl sm:text-3xl font-black text-[#0B1220] group-hover:text-[#df9d17] transition-colors leading-snug font-heading tracking-tight">
                       {project.title}
                     </h2>
                   </Link>
@@ -110,21 +87,21 @@ export default function ProjectsGrid({ initialProjects, filterTabs }: ProjectsGr
                     {project.summary}
                   </p>
 
-                  <div className="pt-5 border-t border-slate-100 flex items-center justify-between text-sm">
+                  <div className="pt-4 sm:pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
                     <Link
-                      href={`/projects/${project.slug}#project-video`}
-                      className="text-[#df9d17] hover:text-black font-bold uppercase tracking-wider flex items-center gap-2 transition-colors"
+                      href={`/projects/${project.slug}/#project-video`}
+                      className="text-[#df9d17] hover:text-black font-bold uppercase tracking-wider flex items-center gap-1.5 whitespace-nowrap transition-colors"
                     >
-                      <Play className="w-4 h-4 fill-current" />
-                      <span>Watch Full Video Coverage</span>
+                      <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                      <span>Watch Video</span>
                     </Link>
 
                     <Link
-                      href={`/projects/${project.slug}`}
-                      className="text-slate-600 hover:text-[#df9d17] font-semibold flex items-center gap-1.5 transition-colors"
+                      href={`/projects/${project.slug}/`}
+                      className="text-slate-600 hover:text-[#df9d17] font-semibold flex items-center gap-1 whitespace-nowrap transition-colors"
                     >
-                      <span>Full Case Details</span>
-                      <ArrowUpRight className="w-4 h-4" />
+                      <span>Case Details</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" />
                     </Link>
                   </div>
                 </div>

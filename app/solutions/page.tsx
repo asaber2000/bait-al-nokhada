@@ -224,21 +224,21 @@ export default async function SolutionsCatalogPage() {
                       </div>
                     </div>
 
-                    <div className="p-6 space-y-3.5">
-                      <h2 className="text-xl font-black text-[#0B1220] group-hover:text-[#df9d17] transition-colors leading-snug font-heading">
+                    <div className="p-5 sm:p-6 space-y-3.5">
+                      <h2 className="text-lg sm:text-xl font-black text-[#0B1220] group-hover:text-[#df9d17] transition-colors leading-snug font-heading">
                         {solData.name}
                       </h2>
 
-                      <p className="text-xs sm:text-sm text-slate-600 font-normal line-clamp-2 leading-relaxed">
+                      <p className="text-sm sm:text-[15px] text-slate-600 font-normal leading-relaxed">
                         {solData.tagline || solData.overview}
                       </p>
 
                       {solData.industryApplications?.length > 0 && (
-                        <div className="space-y-1.5 pt-3 border-t border-slate-100 text-xs text-slate-600 font-medium">
+                        <div className="space-y-2 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 font-medium">
                           {solData.industryApplications.slice(0, 2).map((app: string, aIdx: number) => (
-                            <div key={aIdx} className="flex items-center gap-2 truncate">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#df9d17] shrink-0" />
-                              <span className="truncate">{app}</span>
+                            <div key={aIdx} className="flex items-start gap-2">
+                              <CheckCircle2 className="w-4 h-4 text-[#df9d17] shrink-0 mt-0.5" />
+                              <span className="leading-snug">{app}</span>
                             </div>
                           ))}
                         </div>
@@ -246,9 +246,9 @@ export default async function SolutionsCatalogPage() {
                     </div>
                   </div>
 
-                  <div className="p-6 pt-0">
+                  <div className="p-5 sm:p-6 pt-0">
                     <Link
-                      href={`/solutions/${solution.slug}`}
+                      href={`/solutions/${solution.slug}/`}
                       className="w-full py-3.5 rounded-xl bg-slate-50 hover:bg-[#df9d17] text-slate-800 hover:text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 border border-slate-200/80 hover:border-[#df9d17] transition-all shadow-xs hover:shadow-md group/btn"
                     >
                       <span>View Solution & Video</span>
