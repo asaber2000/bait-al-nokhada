@@ -440,15 +440,15 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           </div>
 
           {/* 2. Modern Engineering HUD Dashboard - بعرض الحاوية الكامل لنفس خط المشاريع */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-5 rounded-3xl bg-white border border-slate-200/80 shadow-xs w-full text-left">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-xs w-full text-left">
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">Client</span>
-              <p className="text-xs sm:text-sm font-bold text-[#0B1220] truncate">{project.clientEn}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#0B1220] leading-snug">{project.clientEn}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">Location</span>
-              <p className="text-xs sm:text-sm font-bold text-[#df9d17] truncate">{project.locationEn}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#df9d17] leading-snug">{project.locationEn}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
@@ -459,11 +459,6 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">Covered Area</span>
               <p className="text-xs sm:text-sm font-black text-[#df9d17]">{project.coveredArea}</p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">Category</span>
-              <p className="text-xs sm:text-sm font-bold text-[#df9d17] truncate">{project.categoryEn}</p>
             </div>
           </div>
         </div>

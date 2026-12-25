@@ -130,7 +130,7 @@ export default function ProjectInteractiveMedia({
                 fill
                 priority
                 quality={95}
-                className="object-contain object-center p-2"
+                className="object-contain object-center"
               />
 
               {validImages[activeIndex].caption && (
@@ -155,14 +155,14 @@ export default function ProjectInteractiveMedia({
             <div
               key={idx}
               onClick={() => setActiveIndex(idx)}
-              className="group relative h-80 rounded-3xl overflow-hidden cursor-pointer border border-slate-200/80 hover:border-[#df9d17] transition-all shadow-xs hover:shadow-md bg-slate-100"
+              className="group relative aspect-video rounded-3xl overflow-hidden cursor-pointer border border-slate-200/80 hover:border-[#df9d17] transition-all shadow-xs hover:shadow-md bg-slate-100"
             >
               <Image
                 src={img.url}
                 alt={img.caption || "Project photo"}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
 

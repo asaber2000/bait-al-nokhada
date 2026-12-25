@@ -444,15 +444,15 @@ export default async function ArabicProjectDetailPage({ params }: { params: Prom
           </div>
 
           {/* 2. Modern Engineering HUD Dashboard - بعرض كامل w-full */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 p-5 rounded-3xl bg-white border border-slate-200/80 shadow-xs w-full text-right">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 p-4 sm:p-5 rounded-3xl bg-white border border-slate-200/80 shadow-xs w-full text-right">
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">العميل</span>
-              <p className="text-xs sm:text-sm font-bold text-[#0B1220] truncate">{project.clientAr}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#0B1220] leading-snug break-words">{project.clientAr}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">الموقع</span>
-              <p className="text-xs sm:text-sm font-bold text-[#df9d17] truncate">{project.locationAr}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#df9d17] leading-snug break-words">{project.locationAr}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
@@ -463,11 +463,6 @@ export default async function ArabicProjectDetailPage({ params }: { params: Prom
             <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">المساحة المغطاة</span>
               <p className="text-xs sm:text-sm font-black text-[#df9d17]">{project.coveredArea}</p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-[#FDFCF7] border border-slate-200/70 space-y-1">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500">التصنيف</span>
-              <p className="text-xs sm:text-sm font-bold text-[#df9d17] truncate">{project.categoryAr}</p>
             </div>
           </div>
         </div>
