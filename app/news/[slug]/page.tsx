@@ -32,11 +32,14 @@ const portableTextComponents = {
 
       return (
         <figure className="my-6 space-y-2">
-          <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+          <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
             <Image
               src={imageUrl}
               alt={value.alt || "Article illustration"}
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px"
+              quality={80}
+              loading="lazy"
               className="object-cover"
             />
           </div>
@@ -55,7 +58,7 @@ const portableTextComponents = {
 
       return (
         <figure className="my-6 space-y-2">
-          <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+          <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
             <Image
               src={src}
               alt={value.alt || "Bait Al Nokhada Tents"}
@@ -93,7 +96,8 @@ const portableTextComponents = {
                 src={`https://www.youtube-nocookie.com/embed/${videoId}`}
                 title={value.videoCaption || "Video explanation"}
                 loading="lazy"
-                className="w-full h-full border-0"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="w-full h-full aspect-video border-0 block"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
@@ -768,12 +772,14 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                   {/* الصورة الكبيرة الرئيسية للسكشن */}
                   {section.sectionImageUrl && (
                     <div className="pt-2">
-                      <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
                         <Image
                           src={section.sectionImageUrl}
                           alt={section.sectionImageAlt || section.heading}
                           fill
-                          sizes="(max-width: 768px) 100vw, 60vw"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 900px"
+                          quality={80}
+                          loading="lazy"
                           className="object-cover"
                         />
                       </div>
@@ -783,13 +789,13 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                   {/* فيديو السكشن */}
                   {section.sectionVideoUrl && (
                     <div className="pt-2">
-                      <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-black">
                         <video
                           autoPlay
                           loop
                           muted
                           playsInline
-                          preload="auto"
+                          preload="metadata"
                           className="w-full h-full object-cover"
                         >
                           <source src={section.sectionVideoUrl} type="video/mp4" />
@@ -818,6 +824,11 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
               ))}
             </div>
 
+            {/* FAQs Accordion */}
+            {article.faqs && article.faqs.length > 0 && (
+              <ArticleFaqAccordion faqs={article.faqs} />
+            )}
+
             {/* Tags Section */}
             {article.tags && article.tags.length > 0 && (
               <div className="pt-8 border-t border-slate-200/60 space-y-3">
@@ -838,10 +849,6 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
               </div>
             )}
 
-            {/* FAQs Accordion */}
-            {article.faqs && article.faqs.length > 0 && (
-              <ArticleFaqAccordion faqs={article.faqs} />
-            )}
           </div>
 
           {/* Sidebar Table of Contents & Quick Contact */}

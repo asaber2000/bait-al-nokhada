@@ -22,7 +22,7 @@ export default function ArticleFaqAccordion({ faqs }: { faqs: { q: string; a: st
                 className="w-full p-4 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#0B1220] hover:text-[#df9d17] transition-colors cursor-pointer"
               >
                 <span>{faq.q}</span>
-                <ChevronDown className={`w-4 h-4 text-[#df9d17] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                <ChevronDown className={`w-4 h-4 shrink-0 text-[#df9d17] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
               </button>
               {isOpen && (
                 <div className="px-4 pb-4 text-xs text-slate-600 font-normal leading-relaxed border-t border-slate-100 pt-2">

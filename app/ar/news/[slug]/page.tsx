@@ -71,7 +71,7 @@ const portableTextComponentsAr = {
 
       return (
         <figure className="my-6 space-y-2">
-          <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+          <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
             <Image
               src={src}
               alt={value.alt || "بيت النوخذة للخيام"}
@@ -96,7 +96,7 @@ const portableTextComponentsAr = {
 
       return (
         <figure className="my-6 space-y-2">
-          <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+          <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
             <Image
               src={src}
               alt={value.alt || "بيت النوخذة للخيام"}
@@ -134,7 +134,8 @@ const portableTextComponentsAr = {
                 src={`https://www.youtube-nocookie.com/embed/${videoId}`}
                 title={value.videoCaption || "فيديو توضيحي"}
                 loading="lazy"
-                className="w-full h-full border-0"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="w-full h-full aspect-video border-0 block"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
@@ -158,7 +159,9 @@ const portableTextComponentsAr = {
             <video
               src={value.fileUrl}
               controls
-              className="w-full h-full object-contain"
+              playsInline
+              preload="metadata"
+              className="w-full h-full object-cover"
             />
           </div>
           {value.videoCaption && (
@@ -763,12 +766,14 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
                   {/* صورة القسم الكبيرة */}
                   {section.sectionImageUrl && (
                     <div className="pt-4">
-                      <div className="relative h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
+                      <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-slate-200/80 shadow-xs bg-slate-100">
                         <Image
                           src={section.sectionImageUrl}
                           alt={section.sectionImageAlt || section.heading}
                           fill
-                          sizes="(max-width: 768px) 100vw, 80vw"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 900px"
+                          quality={80}
+                          loading="lazy"
                           className="object-cover"
                         />
                       </div>
@@ -792,6 +797,11 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
               ))}
             </div>
 
+            {/* الأسئلة الشائعة */}
+            {article.faqs && article.faqs.length > 0 && (
+              <ArticleFaqAccordionAr faqs={article.faqs} />
+            )}
+
             {/* الوسوم */}
             {article.tags && article.tags.length > 0 && (
               <div className="pt-8 border-t border-slate-200/60 space-y-3">
@@ -812,10 +822,6 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
               </div>
             )}
 
-            {/* الأسئلة الشائعة */}
-            {article.faqs && article.faqs.length > 0 && (
-              <ArticleFaqAccordionAr faqs={article.faqs} />
-            )}
           </div>
 
           {/* الشريط الجانبي */}
