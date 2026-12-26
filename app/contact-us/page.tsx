@@ -56,10 +56,39 @@ const BASE_URL = "https://baitalnokhada.com";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to send inquiry");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", company: "", email: "", phone: "", message: "" });
+    } catch {
+      setErrorMsg("Something went wrong. Please try again or contact us on WhatsApp.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const contactSchema = {
@@ -241,17 +270,19 @@ export default function ContactPage() {
                       required
                       type="text"
                       placeholder="Your Full Name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#FDFCF7] border border-slate-200 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none transition-colors placeholder:text-slate-400"
                     />
                   </div>
-                  </div>
-                  
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700">Company / Entity Name</label>
                     <input
                       type="text"
                       placeholder="Company or Entity Name (Optional)"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#FDFCF7] border border-slate-200 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none transition-colors placeholder:text-slate-400"
                     />
                   </div>
@@ -262,6 +293,8 @@ export default function ContactPage() {
                       required
                       type="email"
                       placeholder="name@company.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#FDFCF7] border border-slate-200 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none transition-colors placeholder:text-slate-400"
                     />
                   </div>
@@ -272,25 +305,34 @@ export default function ContactPage() {
                       required
                       type="tel"
                       placeholder="+971 50 000 0000"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#FDFCF7] border border-slate-200 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none transition-colors placeholder:text-slate-400"
                     />
                   </div>
-
+                </div>
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-700">Project Dimensions & Site Specifics</label>
                   <textarea
                     rows={4}
                     placeholder="Tell us about your project (dimensions, location, tent type, or required date)..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-[#FDFCF7] border border-slate-200 focus:border-[#df9d17] text-[#0B1220] text-sm outline-none transition-colors resize-none placeholder:text-slate-400"
                   />
                 </div>
 
+                {errorMsg && (
+                  <p className="text-xs text-red-600 font-medium">{errorMsg}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.01] shadow-md shadow-[#df9d17]/20 transition-all cursor-pointer"
+                  disabled={loading}
+                  className="w-full py-4 rounded-xl bg-[#df9d17] hover:bg-black disabled:opacity-60 text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 hover:scale-[1.01] shadow-md shadow-[#df9d17]/20 transition-all cursor-pointer"
                 >
-                  <span>SUBMIT INQUIRY</span>
+                  <span>{loading ? "SENDING..." : "SUBMIT INQUIRY"}</span>
                   <Send className="w-4 h-4" />
                 </button>
               </form>
