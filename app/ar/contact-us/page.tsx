@@ -233,7 +233,7 @@ export default function ArabicContactPage() {
                   <p className="text-xs text-slate-500 mt-1">يرجى إدخال تفاصيل طلبك وسيقوم فريق المبيعات بالتواصل معك فوراً</p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700">الاسم الكامل *</label>
                     <input

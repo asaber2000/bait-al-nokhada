@@ -234,7 +234,7 @@ export default function ContactPage() {
                   <p className="text-xs text-slate-500 mt-1">Please share your project details and our team will get back to you shortly.</p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-4">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700">Your Full Name *</label>
                     <input
@@ -245,6 +245,7 @@ export default function ContactPage() {
                     />
                   </div>
                   </div>
+                  
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700">Company / Entity Name</label>
