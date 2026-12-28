@@ -272,7 +272,7 @@ export default function FeaturedProjects() {
           </div>
 
           <Link
-            href={`/projects/${active.slug}`}
+            href={`/projects${active.slug}/`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#df9d17] text-[#0B1220] hover:text-white border border-slate-200 hover:border-[#df9d17] shadow-xs hover:shadow-md transition-all text-xs font-bold uppercase tracking-widest shrink-0 group"
           >
             <span>Explore Case Study</span>

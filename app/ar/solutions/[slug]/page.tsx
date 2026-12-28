@@ -392,7 +392,7 @@ const rawSolutionVideo = String(solution?.videoUrl || "").trim();
           {/* زر الرجوع لأعلى الهيرو */}
           <div className="mb-8">
             <Link
-              href="/ar/solutions"
+              href="/ar/solutions/"
               className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17] hover:text-black transition-colors"
             >
               <ArrowRight className="w-4 h-4" />
@@ -421,7 +421,7 @@ const rawSolutionVideo = String(solution?.videoUrl || "").trim();
               {/* أزرار الأكشن */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <Link
-                  href="/ar/contact-us"
+                  href="/ar/contact-us/"
                   className="px-8 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-[#df9d17]/20 flex items-center gap-2"
                 >
                   <span>طلب عرض سعر</span>
@@ -616,7 +616,7 @@ const rawSolutionVideo = String(solution?.videoUrl || "").trim();
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/ar/contact-us"
+              href="/ar/contact-us/"
               className="px-8 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-xs uppercase tracking-wider hover:scale-105 shadow-md shadow-[#df9d17]/20 transition-all flex items-center gap-2"
             >
               <span>أرسل متطلبات مشروعك</span>

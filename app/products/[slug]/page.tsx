@@ -526,7 +526,7 @@ export default async function ProductDetailPage({
 
         <div className="site-container max-w-7xl mx-auto w-full relative z-10">
           <Link
-            href="/products"
+            href="/products/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17] hover:text-black transition-colors mb-8"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -551,7 +551,7 @@ export default async function ProductDetailPage({
 
               <div className="flex flex-wrap items-center gap-4 pt-3">
                 <Link
-                  href="/contact-us"
+                  href="/contact-us/"
                   className="px-7 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-xs uppercase tracking-wider hover:scale-105 shadow-md shadow-[#df9d17]/20 transition-all flex items-center gap-2"
                 >
                   <span>REQUEST A QUOTE</span>
@@ -735,7 +735,7 @@ export default async function ProductDetailPage({
 
           <div className="pt-2 flex justify-center">
             <Link
-              href="/contact-us"
+              href="/contact-us/"
               className="px-8 py-4 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-xs uppercase tracking-wider hover:scale-105 shadow-md shadow-[#df9d17]/20 transition-all flex items-center gap-2"
             >
               <span>Request a Quote</span>

@@ -229,7 +229,7 @@ export default function ProductsCatalogClientAr({ initialProducts }: { initialPr
                 {/* زر الإجراء السفلي الموحد */}
                 <div className="p-6 pt-0 relative z-10">
                   <Link
-                    href={`/ar/products/${product.slug}`}
+                    href={`/ar/products/${product.slug}/`}
                     className="w-full py-3.5 rounded-xl bg-slate-50 hover:bg-[#df9d17] text-slate-800 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-200/80 hover:border-[#df9d17] transition-all duration-300 group/btn shadow-xs hover:shadow-md"
                   >
                     <span>عرض المواصفات والمقاسات</span>

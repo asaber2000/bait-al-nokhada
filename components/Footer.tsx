@@ -8,22 +8,22 @@ import Image from "next/image";
 
 const quickLinks = [
   { name: "Home", href: "/" },
-  { name: "About Us", href: "/about-us" },
-  { name: "Products", href: "/products" },
-  { name: "Solutions", href: "/solutions" },
-  { name: "Projects", href: "/projects" },
-  { name: "News & Media", href: "/news" },
-  { name: "Contact", href: "/contact-us" },
+  { name: "About Us", href: "/about-us/" },
+  { name: "Products", href: "/products/" },
+  { name: "Solutions", href: "/solutions/" },
+  { name: "Projects", href: "/projects/" },
+  { name: "News & Media", href: "/news/" },
+  { name: "Contact", href: "/contact-us/" },
 ];
 
 const featuredSolutions = [
-  { name: "Tent Rental & Leasing", href: "/news/tent-rental" },
-  { name: "Royal Wedding Tents", href: "/solutions/wedding-tent" },
-  { name: "Exhibition & Event Arenas", href: "/solutions/exhibition-tent" },
-  { name: "Sports & Stadium Domes", href: "/solutions/sports-tent" },
-  { name: "Warehouse & Industrial Tents", href: "/solutions/warehouse-tent" },
-  { name: "Aircraft Hangar Tents", href: "/solutions/aircraft-hangar-tent" },
-  { name: "Ramadan Hospitality Tents", href: "/solutions/ramadan-tent" },
+  { name: "Tent Rental & Leasing", href: "/news/tent-rental/" },
+  { name: "Royal Wedding Tents", href: "/solutions/wedding-tent/" },
+  { name: "Exhibition & Event Arenas", href: "/solutions/exhibition-tent/" },
+  { name: "Sports & Stadium Domes", href: "/solutions/sports-tent/" },
+  { name: "Warehouse & Industrial Tents", href: "/solutions/warehouse-tent/" },
+  { name: "Aircraft Hangar Tents", href: "/solutions/aircraft-hangar-tent/" },
+  { name: "Ramadan Hospitality Tents", href: "/solutions/ramadan-tent/" },
 ];
 
 const socialLinks = [
@@ -314,7 +314,7 @@ const Footer = memo(function Footer() {
 
           <div className="pt-3 border-t border-slate-200/70">
             <Link
-              href="/contact-us"
+              href="/contact-us/"
               className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-[#090D16] hover:text-[#df9d17] transition-colors group"
             >
               <span className="border-b border-[#df9d17] pb-0.5">Request Quotation</span>
@@ -345,8 +345,8 @@ const Footer = memo(function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6 mt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
         <p>© 2026 Bait Al Nokhada Tents. All Rights Reserved.</p>
         <div className="flex items-center gap-6">
-          <Link href="/terms" className="hover:text-slate-900 transition-colors">Privacy Policy</Link>
-          <Link href="/privacy-policy" className="hover:text-slate-900 transition-colors">Terms of Service</Link>
+          <Link href="/terms/" className="hover:text-slate-900 transition-colors">Privacy Policy</Link>
+          <Link href="/privacy-policy/" className="hover:text-slate-900 transition-colors">Terms of Service</Link>
         </div>
       </div>
     </footer>

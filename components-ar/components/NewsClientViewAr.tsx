@@ -77,7 +77,7 @@ export default function NewsClientViewAr({ initialArticles }: { initialArticles:
                   </span>
                 </div>
 
-                <Link href={`/ar/news/${featuredArticle.slug}`}>
+                <Link href={`/ar/news/${featuredArticle.slug}/`}>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#0B1220] hover:text-[#df9d17] transition-colors leading-tight font-heading">
                     {featuredArticle.ar?.title}
                   </h2>
@@ -89,7 +89,7 @@ export default function NewsClientViewAr({ initialArticles }: { initialArticles:
               </div>
 
               <Link
-                href={`/ar/news/${featuredArticle.slug}`}
+                href={`/ar/news/${featuredArticle.slug}/`}
                 className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17] hover:text-black transition-colors"
               >
                 <span>قراءة المقال بالكامل</span>
@@ -113,7 +113,7 @@ export default function NewsClientViewAr({ initialArticles }: { initialArticles:
                 className="group rounded-3xl overflow-hidden bg-white border border-slate-200/80 hover:border-[#df9d17]/60 transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-md hover:-translate-y-1"
               >
                 <div>
-                  <Link href={`/ar/news/${art.slug}`} className="relative h-60 w-full overflow-hidden block bg-slate-100">
+                  <Link href={`/ar/news/${art.slug}/`} className="relative h-60 w-full overflow-hidden block bg-slate-100">
                     <Image
                       src={art.heroImage}
                       alt={arData.title || "صورة المقال"}
@@ -141,7 +141,7 @@ export default function NewsClientViewAr({ initialArticles }: { initialArticles:
                       </span>
                     </div>
 
-                    <Link href={`/ar/news/${art.slug}`} className="block">
+                    <Link href={`/ar/news/${art.slug}/`} className="block">
                       <h2 className="text-xl font-black text-[#0B1220] group-hover:text-[#df9d17] transition-colors leading-snug font-heading">
                         {arData.title}
                       </h2>
@@ -155,7 +155,7 @@ export default function NewsClientViewAr({ initialArticles }: { initialArticles:
 
                 <div className="p-7 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                   <Link
-                    href={`/ar/news/${art.slug}`}
+                    href={`/ar/news/${art.slug}/`}
                     className="text-[#df9d17] hover:text-black font-bold tracking-wider flex items-center gap-1.5 transition-colors"
                   >
                     <span>قراءة المقال بالكامل</span>

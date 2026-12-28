@@ -1,57 +1,7 @@
 import type { NextConfig } from "next";
+import { arabicEquivalents, legacyArArticles, legacyEnArticles } from "./app/lib/legacy-slugs";
 
-const legacyEnArticles = [
-  "tent-rental",
-  "tent-companies-in-uae",
-  "aircraft-hangar-for-rent",
-  "rental-tents-in-dubai",
-  "tent-rental-in-abu-dhabi",
-  "tent-rental-dubai",
-  "warehouse-tent-rental",
-  "tent-supplier-in-uae",
-  "tents-for-rental",
-  "tent-manufacturers-in-dubai",
-  "tent-rental-in-dubai",
-  "majlis-tents",
-  "rent-a-tent-dubai",
-  "tent-supplier-in-gcc",
-  "tents-rental-in-dubai",
-  "tent-rentals-in-riyadh",
-  "tent-rental-suppliers",
-  "arabic-majlis-tents-in-uae",
-  "tents-supplier",
-  "tent-rental-for-event",
-  "wedding-tent-rentals",
-  "tents-for-sale",
-  "tent-rental-services-in-uae-ksa",
-  "looking-for-the-best-events-tent",
-  "custom-ramadan-tent",
-  "tent-rental-guide-uae",
-];
 
-const legacyArArticles = [
-  "tent-rental-khobar",
-  "tent-manufacturing-dammam",
-  "tent-rental",
-  "tents-for-sale-riyadh",
-  "event-tents-uae",
-  "tents-for-rent-dubai",
-  "tent-rental-ajman",
-  "tent-supplier-installation-riyadh",
-  "funeral-tent-rental-uae-saudi",
-  "arabic-tent-rental",
-  "tent-rental-uae-saudi-arabia",
-  "european-tent-rental",
-  "european-tent-rental-dubai-abu-dhabi",
-  "tent-rental-uae",
-  "tent-rental-guide-uae",
-  "tent-suppliers-dammam",
-  "tents-for-sale-abu-dhabi",
-  "event-tents-rental",
-  "best-tent-prices-uae",
-  "are-you-looking-for-arabic-majlis-tents",
-  "tent-suppliers-ksa",
-];
 
 const arabicLegacyRedirects: Array<[string, string]> = [
   ["شركة-مظلات", "/ar/"],
@@ -180,7 +130,7 @@ const nextConfig: NextConfig = {
           ? [
             {
               source: `/ar/${slug}`,
-              destination: `/news/${slug}/`,
+              destination: arabicEquivalents[slug],
               permanent: true,
             },
           ]
@@ -485,7 +435,7 @@ const nextConfig: NextConfig = {
       { source: "/ar/category/خيام/page/:page/", destination: "/ar/news/", permanent: true },
       { source: "/category/خيام/page/:page/", destination: "/ar/news/", permanent: true },
       { source: "/ar/خيام/", destination: "/ar/news/", permanent: true },
-      { source: "/خيام/", destination: "/news/", permanent: true },
+      { source: "/خيام/", destination: "/ar/news/", permanent: true },
       { source: "/category/tents/", destination: "/news/", permanent: true },
       { source: "/ar/category/tents/", destination: "/ar/news/", permanent: true },
       { source: "/ar/tents/", destination: "/ar/", permanent: true },
@@ -539,7 +489,7 @@ const nextConfig: NextConfig = {
       { source: "/tent-rental-2/", destination: "/news/tent-rental/", permanent: true },
       { source: "/luxury-arabic-majlis-tent/", destination: "/products/arabic-majlis-tent/", permanent: true },
       { source: "/ar/ar-tent-rental-in-dubai/", destination: "/ar/news/tents-for-rent-dubai/", permanent: true },
-      { source: "/ar-tent-rental-in-dubai/", destination: "/news/tents-for-rent-dubai/", permanent: true },
+      { source: "/ar-tent-rental-in-dubai/", destination: "/ar/news/tents-for-rent-dubai/", permanent: true },
       { source: "/ar/tent-rental-in-dubai/", destination: "/ar/news/tent-rental-in-dubai/", permanent: true },
       { source: "/looking-for-event-tent-rental-company/", destination: "/news/tent-rental/", permanent: true },
       { source: "/ar/looking-for-event-tent-rental-company/", destination: "/ar/news/tent-rental/", permanent: true },
@@ -596,9 +546,9 @@ const nextConfig: NextConfig = {
       { source: "/ar/privacy/", destination: "/ar/privacy-policy/", permanent: true },
       { source: "/who-we-are/", destination: "/about-us/", permanent: true },
       { source: "/ar/who-we-are/", destination: "/ar/about-us/", permanent: true },
-      { source: "/ar/web-stories/feed/", destination: "/about-us/", permanent: true },
+      { source: "/ar/web-stories/feed/", destination: "/ar/about-us/", permanent: true },
       { source: "/web-stories/feed/", destination: "/about-us/", permanent: true },
-      { source: "/ar/projects/emirates-agriculture-conference-exhibition-2026/", destination: "/ar/projects/gitex-global-2025/", permanent: true },
+      { source: "/ar/projects/emirates-agriculture-conference-exhibition-2026/", destination: "/ar/projects/", permanent: true },
       { source: "/ar/projects/north-star-2025/", destination: "/ar/projects/", permanent: true },
       { source: "/projects/north-star-2025/", destination: "/projects/", permanent: true },
       { source: "/ar/projects/luxury-vip-hospitality-marquee/", destination: "/ar/projects/", permanent: true },
@@ -612,7 +562,7 @@ const nextConfig: NextConfig = {
       { source: "/tents-and-shades-companies-in-uae/", destination: "/solutions/", permanent: true },
       { source: "/products/الخيام-ذات-الطابقين/", destination: "/ar/products/double-decker-tent/", permanent: true },
       { source: "/ar/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/ar/news/tent-suppliers-ksa/", permanent: true },
-      { source: "/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/news/tent-suppliers-ksa/", permanent: true },
+      { source: "/افضل-انواع-الخيام-في-السعودية/feed/", destination: "/ar/news/tent-suppliers-ksa/", permanent: true },
       { source: "/products/خيام-للبيع-في-أبو-ظبي-تجربة-فريدة-لمناس/", destination: "/ar/news/tents-for-sale-abu-dhabi/", permanent: true },
       { source: "/products/تفصيل-خيام-الدمام/", destination: "/ar/news/tent-manufacturing-dammam/", permanent: true },
       { source: "/products/أسعار-الخيام-في-الإمارات/", destination: "/ar/news/best-tent-prices-uae/", permanent: true },
@@ -634,6 +584,7 @@ const nextConfig: NextConfig = {
       { source: "/wp-content/uploads/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/udesign_template/:path*", destination: "https://baitalnokhada.com/", permanent: true },
       { source: "/en/", destination: "https://baitalnokhada.com/", permanent: true },
+      { source: "/ar/:path*/feed/", destination: "/ar/news/", permanent: true },
       { source: "/:path*/feed/", destination: "/news/", permanent: true },
       { source: "/ar/udesign_template/:path*", destination: "https://baitalnokhada.com/ar/", permanent: true },
 
@@ -650,14 +601,17 @@ const nextConfig: NextConfig = {
       { source: "/download/", destination: "/", permanent: true },
     ];
     return rawRedirects.flatMap((rule) => {
-      const encodedSource = encodeURI(rule.source);
-      if (encodedSource !== rule.source) {
+      // Match with and without the trailing slash, so a legacy URL reaches its
+      // target in one hop (no "add slash" redirect first).
+      const source = rule.source.replace(/(?<=[^/])\/$/, "{/}?");
+      const encodedSource = encodeURI(rule.source).replace(/(?<=[^/])\/$/, "{/}?");
+      if (encodeURI(rule.source) !== rule.source) {
         return [
-          rule,
+          { ...rule, source },
           { ...rule, source: encodedSource },
         ];
       }
-      return [rule];
+      return [{ ...rule, source }];
     });
   },
 

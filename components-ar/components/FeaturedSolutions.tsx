@@ -267,7 +267,7 @@ export default function FeaturedSolutionsAr() {
           </div>
 
           <Link
-            href={`/ar/projects/${active.slug}`}
+            href={`/ar/projects${active.slug}/`}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#df9d17] text-[#0B1220] hover:text-white border border-slate-200 hover:border-[#df9d17] shadow-xs hover:shadow-md transition-all text-xs font-bold uppercase tracking-wider shrink-0 group"
           >
             <span>استكشاف تفاصيل المشروع</span>

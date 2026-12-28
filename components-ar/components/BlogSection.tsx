@@ -63,7 +63,7 @@ export default function ArabicBlogSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <Link
-              href="/ar/news"
+              href="/ar/news/"
               className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl border border-white/15 hover:border-[#D4AF37] bg-white/5 hover:bg-[#D4AF37] text-slate-200 hover:text-[#070B14] text-sm font-bold transition-all duration-300 shadow-xl cursor-pointer"
             >
               <span>عرض كافة المقالات</span>
@@ -109,7 +109,7 @@ export default function ArabicBlogSection() {
                 </div>
 
                 <Link
-                  href={`/ar/news/${blog.slug}`}
+                  href={`/ar/news/${blog.slug}/`}
                   className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[#D4AF37] group-hover:text-white transition-colors pt-2"
                 >
                   <span>قراءة المقال كاملاً</span>

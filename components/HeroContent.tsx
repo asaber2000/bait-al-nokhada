@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { normalizeHref } from "@/app/lib/href";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles, Building2 } from "lucide-react";
 
@@ -24,9 +25,9 @@ export default function HeroContent({ data }: { data?: HeroData }) {
     const description = data?.description || "Precision-engineered exhibition tents, sales centers, and industrial storage solutions built to international standards. Offering premium tents for sale and rental with full on-site deployment across the UAE, KSA, GCC, and worldwide.";
 
     const primaryBtnText = data?.primaryButtonText || "REQUEST INSTANT QUOTE";
-    const primaryBtnUrl = data?.primaryButtonUrl || "/contact-us";
+    const primaryBtnUrl = data?.primaryButtonUrl || "/contact-us/";
     const secondaryBtnText = data?.secondaryButtonText || "EXPLORE PROJECTS";
-    const secondaryBtnUrl = data?.secondaryButtonUrl || "/projects";
+    const secondaryBtnUrl = data?.secondaryButtonUrl || "/projects/";
 
     return (
         <div className="relative z-20 w-full h-full flex flex-col justify-between items-center px-6 sm:px-12 lg:px-20 pt-16 sm:pt-20 pb-8 pointer-events-none">
@@ -81,7 +82,7 @@ export default function HeroContent({ data }: { data?: HeroData }) {
                 >
                     {/* زر Request Instant Quote */}
                     <Link
-                        href={primaryBtnUrl}
+                        href={normalizeHref(primaryBtnUrl)}
                         className="group inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#df9d17] hover:bg-white text-[#0B1220] font-bold text-[10px] sm:text-[11px] uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md"
                     >
                         <span>{primaryBtnText}</span>
@@ -90,7 +91,7 @@ export default function HeroContent({ data }: { data?: HeroData }) {
 
                     {/* زر Explore Projects */}
                     <Link
-                        href={secondaryBtnUrl}
+                        href={normalizeHref(secondaryBtnUrl)}
                         className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full hover:bg-white/10 text-white/90 hover:text-white font-medium text-[10px] sm:text-[11px] uppercase tracking-wider transition-all duration-300"
                     >
                         <Sparkles className="w-3 h-3 text-[#df9d17]" />

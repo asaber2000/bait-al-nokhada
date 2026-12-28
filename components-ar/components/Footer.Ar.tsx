@@ -7,23 +7,23 @@ import { MapPin, Mail, ArrowUpLeft, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 
 const quickLinks = [
-  { name: "الرئيسية", href: "/ar" },
-  { name: "من نحن", href: "/ar/about-us" },
-  { name: "المنتجات", href: "/ar/products" },
-  { name: "الحلول والخدمات", href: "/ar/solutions" },
-  { name: "المشاريع", href: "/ar/projects" },
-  { name: "الأخبار والمقالات", href: "/ar/news" },
-  { name: "تواصل معنا", href: "/ar/contact-us" },
+  { name: "الرئيسية", href: "/ar/" },
+  { name: "من نحن", href: "/ar/about-us/" },
+  { name: "المنتجات", href: "/ar/products/" },
+  { name: "الحلول والخدمات", href: "/ar/solutions/" },
+  { name: "المشاريع", href: "/ar/projects/" },
+  { name: "الأخبار والمقالات", href: "/ar/news/" },
+  { name: "تواصل معنا", href: "/ar/contact-us/" },
 ];
 
 const featuredSolutions = [
-  { name: "تأجير وتوريد الخيام", href: "/ar/news/tent-rental" },
-  { name: "خيام الأعراس الملكية", href: "/ar/solutions/wedding-tent" },
-  { name: "صالات المعارض والقمم", href: "/ar/solutions/exhibition-tent" },
-  { name: "القباب والملاعب الرياضية", href: "/ar/solutions/sports-tent" },
-  { name: "المستودعات والخيام الصناعية", href: "/ar/solutions/warehouse-tent" },
-  { name: "هناجر الطائرات", href: "/ar/solutions/aircraft-hangar-tent" },
-  { name: "خيام الضيافة الرمضانية", href: "/ar/solutions/ramadan-tent" },
+  { name: "تأجير وتوريد الخيام", href: "/ar/news/tent-rental/" },
+  { name: "خيام الأعراس الملكية", href: "/ar/solutions/wedding-tent/" },
+  { name: "صالات المعارض والقمم", href: "/ar/solutions/exhibition-tent/" },
+  { name: "القباب والملاعب الرياضية", href: "/ar/solutions/sports-tent/" },
+  { name: "المستودعات والخيام الصناعية", href: "/ar/solutions/warehouse-tent/" },
+  { name: "هناجر الطائرات", href: "/ar/solutions/aircraft-hangar-tent/" },
+  { name: "خيام الضيافة الرمضانية", href: "/ar/solutions/ramadan-tent/" },
 ];
 
 const socialLinks = [
@@ -137,7 +137,7 @@ const FooterAr = memo(function FooterAr() {
           className="lg:col-span-4 lg:pl-8 space-y-6 flex flex-col justify-between"
         >
           <div className="space-y-4">
-            <Link href="/ar" className="inline-block group transition-transform duration-300">
+            <Link href="/ar/" className="inline-block group transition-transform duration-300">
               <div className="relative overflow-visible flex items-center justify-start h-14 w-56">
                 <Image
                   src="/logo.png"
@@ -315,7 +315,7 @@ const FooterAr = memo(function FooterAr() {
 
           <div className="pt-3 border-t border-slate-200/70">
             <Link
-              href="/ar/contact-us"
+              href="/ar/contact-us/"
               className="inline-flex items-center gap-2 text-sm font-bold text-[#090D16] hover:text-[#df9d17] transition-colors group"
             >
               <span className="border-b border-[#df9d17] pb-0.5">طلب عرض سعر واستشارة</span>
@@ -345,8 +345,8 @@ const FooterAr = memo(function FooterAr() {
       {/* حقوق النشر السفلية */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-6 mt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
         <div className="flex gap-6">
-          <Link href="/ar/terms" className="hover:text-slate-900 transition-colors">شروط الاستخدام</Link>
-          <Link href="/ar/privacy-policy" className="hover:text-slate-900 transition-colors">سياسة الخصوصية</Link>
+          <Link href="/ar/terms/" className="hover:text-slate-900 transition-colors">شروط الاستخدام</Link>
+          <Link href="/ar/privacy-policy/" className="hover:text-slate-900 transition-colors">سياسة الخصوصية</Link>
         </div>
         <p>© 2026 بيت النوخذة للخيام. جميع الحقوق محفوظة.</p>
       </div>

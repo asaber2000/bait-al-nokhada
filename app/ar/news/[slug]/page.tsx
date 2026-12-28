@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { normalizeHref } from "@/app/lib/href";
 import Navbar from "@/components-ar/components/Navbar.Ar";
 import Footer from "@/components-ar/components/Footer.Ar";
 import { articlesArDatabase } from "@/app/data/articlesAr";
@@ -55,7 +56,7 @@ const portableTextComponentsAr = {
     strong: ({ children }: any) => <strong className="font-bold text-slate-900">{children}</strong>,
     link: ({ value, children }: any) => (
       <a
-        href={value?.href}
+        href={normalizeHref(value?.href || "")}
         target="_blank"
         rel="noopener noreferrer"
         className="text-[#df9d17] underline hover:text-black transition-colors"
@@ -455,13 +456,13 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
-                  href={`/news/${slug}`}
+                  href={`/news/${slug}/`}
                   className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-[#0B1220] hover:text-white font-black text-xs uppercase tracking-wider transition-all shadow-md"
                 >
                   اقرأ المقالة باللغة الإنجليزية (Read in English)
                 </Link>
                 <Link
-                  href="/ar/news"
+                  href="/ar/news/"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-slate-700 border border-slate-200 hover:border-[#df9d17] font-bold text-xs uppercase tracking-wider transition-all"
                 >
                   تصفح كافة المقالات العربية
@@ -672,7 +673,7 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
 
         <div className="site-container max-w-7xl mx-auto w-full space-y-6 relative z-10 text-right">
           <Link
-            href="/ar/news"
+            href="/ar/news/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17] hover:text-black transition-colors"
           >
             <ArrowRight className="w-4 h-4" />
@@ -784,7 +785,7 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
                   {section.sectionButton && section.sectionButton.btnText && (
                     <div className="pt-3 text-center">
                       <Link
-                        href={section.sectionButton.btnUrl || "/ar/contact-us"}
+                        href={normalizeHref(section.sectionButton.btnUrl || "/ar/contact-us/")}
                         aria-label={section.sectionButton.btnText || "طلب عرض سعر"}
                         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-[#0B1220] hover:text-white font-black text-xs uppercase tracking-wider shadow-md transition-all duration-300"
                       >
@@ -851,7 +852,7 @@ export default async function ArabicArticleDetailPage({ params }: { params: Prom
               <h4 className="text-sm font-bold text-[#0B1220]">هل تحتاج لعرض أسعار فوري للتأجير أو الشراء؟</h4>
               <p className="text-xs text-slate-600 font-normal">نوفر لك استشارة فنية وأسعار المصنع مباشرة حسب المساحة والتصميم المطلوب في أي مكان.</p>
               <Link
-                href="/ar/contact-us"
+                href="/ar/contact-us/"
                 aria-label="طلب عرض سعر فوري للتأجير أو الشراء"
                 className="w-full py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-[#0B1220] hover:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all"
               >

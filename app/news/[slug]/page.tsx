@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { normalizeHref } from "@/app/lib/href";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { articlesDatabase } from "@/app/data/articlesEn";
@@ -145,7 +146,7 @@ const portableTextComponents = {
     strong: ({ children }: any) => <strong className="font-bold text-slate-900">{children}</strong>,
     link: ({ value, children }: any) => (
       <a
-        href={value?.href}
+        href={normalizeHref(value?.href || "")}
         target="_blank"
         rel="noopener noreferrer"
         className="text-[#df9d17] underline hover:text-black transition-colors"
@@ -437,13 +438,13 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
-                  href={`/ar/news/${slug}`}
+                  href={`/ar/news/${slug}/`}
                   className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-[#0B1220] hover:text-white font-black text-xs uppercase tracking-wider transition-all shadow-md"
                 >
                   Read Article in Arabic (اقرأ المقالة بالعربية)
                 </Link>
                 <Link
-                  href="/news"
+                  href="/news/"
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-slate-700 border border-slate-200 hover:border-[#df9d17] font-bold text-xs uppercase tracking-wider transition-all"
                 >
                   Browse English Insights
@@ -652,7 +653,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
         <div className="site-container max-w-7xl mx-auto w-full space-y-6 relative z-10 text-left">
           <Link
-            href="/news"
+            href="/news/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17] hover:text-black transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -808,7 +809,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                   {section.sectionButton && section.sectionButton.btnText && (
                     <div className="pt-4 flex justify-center sm:justify-start">
                       <Link
-                        href={section.sectionButton.btnUrl || "/contact-us"}
+                        href={normalizeHref(section.sectionButton.btnUrl || "/contact-us/")}
                         aria-label={section.sectionButton.btnText || "Get a quote"}
                         className={`inline-flex items-center gap-2 px-7 py-3 rounded-xl font-black text-xs uppercase tracking-wider transition-all duration-300 hover:scale-105 shadow-md ${section.sectionButton.btnStyle === 'outline'
                           ? 'bg-white text-slate-800 border border-slate-200/80 hover:border-[#df9d17]'
@@ -878,7 +879,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
               <h4 className="text-sm font-bold text-[#0B1220]">Planning an Engineering Tent Project?</h4>
               <p className="text-xs text-slate-600 font-normal">Get direct factory rates with custom sizing, HVAC & setup across Dubai & the UAE, KSA.</p>
               <Link
-                href="/contact-us"
+                href="/contact-us/"
                 aria-label="Request a rapid rental quote"
                 className="w-full py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-[#0B1220] hover:text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all hover:scale-105"
               >

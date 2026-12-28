@@ -95,7 +95,7 @@ useEffect(() => {
             </h2>
           </div>
           <Link
-            href="/ar/projects"
+            href="/ar/projects/"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-[#D4AF37] text-white hover:text-[#070B14] border border-white/10 hover:border-[#D4AF37] transition-all duration-300 text-xs font-bold uppercase tracking-widest shadow-xl shrink-0"
           >
             <span>عرض كافة المشاريع المنفذة</span>
@@ -139,7 +139,7 @@ useEffect(() => {
 
                 <div>
                   <Link
-                    href={`/ar/projects/${project.slug}`}
+                    href={`/ar/projects/${project.slug}/`}
                     className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#D4AF37] hover:text-white transition-colors pt-2 group"
                   >
                     <span>استكشاف دراسة المشروع</span>

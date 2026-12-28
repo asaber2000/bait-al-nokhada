@@ -78,7 +78,7 @@ export default function NewsClientView({ initialArticles }: { initialArticles: a
               </div>
 
               <Link
-                href={`/news/${featuredPost.slug}`}
+                href={`/news/${featuredPost.slug}/`}
                 className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#df9d17] hover:text-black transition-colors"
               >
                 <span>Read Full Comprehensive Article</span>
@@ -136,7 +136,7 @@ export default function NewsClientView({ initialArticles }: { initialArticles: a
 
               <div className="p-6 pt-0">
                 <Link
-                  href={`/news/${article.slug}`}
+                  href={`/news/${article.slug}/`}
                   className="w-full py-3.5 rounded-xl bg-slate-50 hover:bg-[#df9d17] text-slate-800 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-200/80 hover:border-[#df9d17] transition-all duration-300 shadow-xs hover:shadow-md"
                 >
                   <span>Read Article</span>

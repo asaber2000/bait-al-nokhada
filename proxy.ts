@@ -34,7 +34,7 @@ const REDIRECT_MAP: Record<string, string> = {
   "/ar/arabic-tent/": "/ar/products/arabic-majlis-tent/",
   "/fr/arabic-tent/": "/products/arabic-majlis-tent/",
   "/event-tent-rental/": "/news/event-tent-rental/",
-  "/ar/event-tent-rental/": "/news/event-tent-rental/",
+  "/ar/event-tent-rental/": "/ar/news/event-tent-rental/",
 
   "/combo-pyramid-tent/": "/products/pyramid-dome-tent/",
   "/ar/combo-pyramid-tent/": "/ar/products/pyramid-dome-tent/",

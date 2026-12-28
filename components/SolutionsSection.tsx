@@ -17,7 +17,7 @@ const solutions = [
     desc: "Discover premium exhibition tents for events, trade shows, and promotions. Sale & rental available across UAE & KSA. Trusted tent supplier since 1997.",
     specs: "Up to 60m Clear-Span • High Wind Load",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Exhibitions/Exhibition-tent-gulfood.webp",
-    href: "/solutions/exhibition-tent",
+    href: "/solutions/exhibition-tent/",
   },
   {
     id: "02",
@@ -25,7 +25,7 @@ const solutions = [
     desc: "Discover our premium event tents for rent across the UAE, KSA, and GCC—featuring complete branding capabilities, elegant customization, and professional on-site setup services tailored to your event's needs.",
     specs: "Multi-Tiered Staging • Heavy-Duty HVAC Integration",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Events/Luxury-Tents-for-Events.webp",
-    href: "/solutions/event-tent",
+    href: "/solutions/event-tent/",
   },
   {
     id: "03",
@@ -33,7 +33,7 @@ const solutions = [
     desc: "Bait Al Nokhada provides elegant, customized wedding tent rental for outdoor ceremonies in UAE & KSA. Partner with leading outdoor tent experts for your unforgettable celebration in Dubai & Riyadh.",
     specs: "Acoustic Glass Walls • Royal Drapery & Chandeliers",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Wedding/Wedding-tent-for-rent-Dubai.webp",
-    href: "/solutions/wedding-tent",
+    href: "/solutions/wedding-tent/",
   },
   {
     id: "04",
@@ -41,7 +41,7 @@ const solutions = [
     desc: "Custom-built temporary sales center tents designed for real estate developers and commercial launches, featuring premium glass walls, luxury interiors, and full climate control.",
     specs: "Panoramic Glass Façades • Luxury Interior Fit-Out",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Events/AL%20MARWAN3.webp",
-    href: "/solutions/sales-center-tent",
+    href: "/solutions/sales-center-tent/",
   },
   {
     id: "05",
@@ -49,7 +49,7 @@ const solutions = [
     desc: "Bait Al Nokhada offers secure, efficient warehouse & storage tents for rent & sale in UAE & KSA. 30+ years in tent manufacturing ensure durable, weatherproof solutions for your goods.",
     specs: "Rapid Deployment • German DIN Safety Standards",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/warehouse/warehouse.webp",
-    href: "/solutions/warehouse-tent",
+    href: "/solutions/warehouse-tent/",
   },
   {
     id: "06",
@@ -57,7 +57,7 @@ const solutions = [
     desc: "Heavy-duty, insulated labour rest tents engineered for construction sites and industrial facilities, fully compliant with UAE and regional worker welfare regulations.",
     specs: "Thermal Shield PVC • Civil Defense Compliant",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/labour/labour-tent-for-sale.webp",
-    href: "/solutions/labour-break-time-tent",
+    href: "/solutions/labour-break-time-tent/",
   },
   {
     id: "07",
@@ -65,7 +65,7 @@ const solutions = [
     desc: "Our sports tents are specifically designed to provide robust shelter and optimal functionality for athletes, enthusiastic spectators, and essential staff in any sporting environment.",
     specs: "Thermal Roof Insulation • FIFA / Sports Specs",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Sports/2.webp",
-    href: "/solutions/sports-tent",
+    href: "/solutions/sports-tent/",
   },
   {
     id: "08",
@@ -73,7 +73,7 @@ const solutions = [
     desc: "Discover luxurious, fully customized Ramadan tents across the UAE and KSA—perfect for Iftar events, suhoor nights, and cultural gatherings. Our traditional and modern tents combine authentic Arab aesthetics with premium comfort and dedicated service.",
     specs: "Custom Interior Majlis • Fire Retardant Class A",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Ramadan/large-ramadan-tents-UAE.webp",
-    href: "/solutions/ramadan-tent",
+    href: "/solutions/ramadan-tent/",
   },
   {
     id: "09",
@@ -81,7 +81,7 @@ const solutions = [
     desc: "Discover spacious and fully equipped temporary mosque tents for daily prayers, Friday gatherings, and Ramadan. Designed with climate control, premium carpeting, and dedicated ablution areas across UAE & KSA.",
     specs: "Anti-Bacterial Carpeting • Complete Climate Control",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Mosque+Tents/mosque-img2.webp",
-    href: "/solutions/mosque-tent",
+    href: "/solutions/mosque-tent/",
   },
   {
     id: "10",
@@ -89,7 +89,7 @@ const solutions = [
     desc: "Bait Al Nokhada provides dignified, fully equipped funeral tents with 24/7 rapid setup and installation across UAE & KSA. Complete with comfortable seating, powerful air conditioning, and respectful lighting.",
     specs: "24/7 Fast Setup • Full Climate & Seating Setup",
     image: "https://d3g07f5oxrfvni.cloudfront.net/media-images/Funeral+Tents/Funeral-Tents.webp",
-    href: "/solutions/funeral-tent",
+    href: "/solutions/funeral-tent/",
   },
 ];
 
@@ -160,7 +160,7 @@ export default function SolutionsSection() {
             </p>
 
             <Link
-              href="/solutions"
+              href="/solutions/"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-[#df9d17] text-slate-800 hover:text-white border border-slate-200 hover:border-[#df9d17] shadow-xs hover:shadow-md transition-all text-xs font-bold uppercase tracking-widest shrink-0"
             >
               <span>ALL STRUCTURAL SOLUTIONS</span>

@@ -411,7 +411,7 @@ export default async function ArabicProjectDetailPage({ params }: { params: Prom
 
         <div className="site-container max-w-7xl mx-auto w-full space-y-8 relative z-10 text-right">
           <Link
-            href="/ar/projects"
+            href="/ar/projects/"
             className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-wider text-[#df9d17] hover:text-black transition-colors"
           >
             <ArrowRight className="w-4 h-4" />
@@ -626,7 +626,7 @@ export default async function ArabicProjectDetailPage({ params }: { params: Prom
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
-              href="/ar/contact-us"
+              href="/ar/contact-us/"
               className="px-8 py-3.5 rounded-xl bg-[#df9d17] hover:bg-black text-white font-bold text-xs uppercase tracking-wider hover:scale-105 shadow-md shadow-[#df9d17]/20 transition-all"
             >
               <span>طلب استشارة فنية وهندسية</span>
