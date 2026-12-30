@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { withTrailingSlash } from "@/app/lib/href";
 import { useNavMount } from "@/app/lib/use-nav-mount";
+import { useMenuNavigation } from "@/app/lib/use-menu-navigation";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
@@ -103,7 +104,7 @@ function sortByOrder<T extends { slug?: string }>(items: T[], order: string[]): 
 
 export default function ArabicNavbar() {
   useNavMount();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { menuOpen: mobileMenuOpen, openMenu, closeMenu, isNavigating, menuLink } = useMenuNavigation();
   const [activeTab, setActiveTab] = useState<"products" | "solutions">("products");
   const [mobileAccordion, setMobileAccordion] = useState<"products" | "solutions" | null>(null);
 
@@ -159,7 +160,7 @@ export default function ArabicNavbar() {
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") closeMenu();
     };
 
     if (mobileMenuOpen) {
@@ -174,7 +175,7 @@ export default function ArabicNavbar() {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleEsc);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, closeMenu]);
 
   // The server can report the home page as "/index", which used to yield "/ar/index".
   const pathname = (usePathname() || "/").replace(/\/index\/?$/, "/") || "/";
@@ -226,7 +227,7 @@ export default function ArabicNavbar() {
             <button
               onClick={() => {
                 fetchLiveNavDataAr();
-                setMobileMenuOpen(true);
+                openMenu();
               }}
               onPointerEnter={fetchLiveNavDataAr}
               onFocus={fetchLiveNavDataAr}
@@ -253,6 +254,14 @@ export default function ArabicNavbar() {
             dir="rtl"
             className="fixed inset-0 z-[99999] overflow-hidden select-none"
           >
+            {isNavigating && (
+              <div
+                data-menu-progress
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[3px] z-30 bg-[#df9d17] animate-pulse pointer-events-none"
+              />
+            )}
+
             {/* الأعمدة الستارية الخمسة المتتالية المتداخلة بدون أي خطوط باقية */}
             <div className="absolute inset-0 flex pointer-events-none z-10">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -289,8 +298,7 @@ export default function ArabicNavbar() {
               <div className="w-full border-b border-slate-200/80 shrink-0 relative z-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 flex items-center justify-between w-full">
                   <Link
-                    href="/ar/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/ar/")}
                     className="relative block h-8 w-32 sm:h-9 sm:w-40 transition-transform duration-300 hover:scale-[1.02]"
                     aria-label="بيت النوخذة - الرئيسية"
                   >
@@ -304,7 +312,7 @@ export default function ArabicNavbar() {
                   </Link>
 
                   <button
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMenu}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#df9d17] text-slate-800 hover:text-white transition-all cursor-pointer border border-slate-200/90 shadow-2xs hover:shadow-sm group"
                     aria-label="إغلاق القائمة"
                   >
@@ -320,16 +328,14 @@ export default function ArabicNavbar() {
                 {/* تجربة الموبايل (العربي) */}
                 <div className="lg:hidden flex flex-col space-y-2 py-4">
                   <Link
-                    href="/ar/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/ar/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>الرئيسية</span>
                   </Link>
 
                   <Link
-                    href="/ar/about-us/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/ar/about-us/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>من نحن</span>
@@ -339,8 +345,7 @@ export default function ArabicNavbar() {
                   <div className="border-b border-slate-200/70 pb-2">
                     <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading text-slate-900">
                       <Link
-                        href="/ar/products/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/ar/products/")}
                         className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
                       >
                         <span>المنتجات</span>
@@ -378,8 +383,7 @@ export default function ArabicNavbar() {
                             return (
                               <Link
                                 key={item.slug}
-                                href={`/ar/products/${item.slug}/`}
-                                onClick={() => setMobileMenuOpen(false)}
+                                {...menuLink(`/ar/products/${item.slug}/`)}
                                 className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-[#df9d17]/50 transition-colors"
                               >
                                 <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
@@ -399,8 +403,7 @@ export default function ArabicNavbar() {
                   <div className="border-b border-slate-200/70 pb-2">
                     <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading text-slate-900">
                       <Link
-                        href="/ar/solutions/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/ar/solutions/")}
                         className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
                       >
                         <span>الحلول والخدمات</span>
@@ -438,8 +441,7 @@ export default function ArabicNavbar() {
                             return (
                               <Link
                                 key={item.slug}
-                                href={`/ar/solutions/${item.slug}/`}
-                                onClick={() => setMobileMenuOpen(false)}
+                                {...menuLink(`/ar/solutions/${item.slug}/`)}
                                 className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-[#df9d17]/50 transition-colors"
                               >
                                 <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
@@ -456,24 +458,21 @@ export default function ArabicNavbar() {
                   </div>
 
                   <Link
-                    href="/ar/projects/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/ar/projects/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>المشاريع</span>
                   </Link>
 
                   <Link
-                    href="/ar/news/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/ar/news/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>المقالات والأخبار</span>
                   </Link>
 
                   <Link
-                    href="/ar/contact-us/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/ar/contact-us/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading text-slate-900"
                   >
                     <span>تواصل معنا</span>
@@ -487,8 +486,7 @@ export default function ArabicNavbar() {
                   <div className="col-span-4 flex flex-col justify-center space-y-2 border-l border-slate-200/80 pl-10">
                     {/* الرئيسية */}
                     <Link
-                      href="/ar/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/ar/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/80 hover:text-[#df9d17] transition-all font-heading"
                     >
                       <span className="group-hover:-translate-x-2 transition-transform duration-200">الرئيسية</span>
@@ -497,8 +495,7 @@ export default function ArabicNavbar() {
 
                     {/* من نحن */}
                     <Link
-                      href="/ar/about-us/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/ar/about-us/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/80 hover:text-[#df9d17] transition-all font-heading"
                     >
                       <span className="group-hover:-translate-x-2 transition-transform duration-200">من نحن</span>
@@ -511,8 +508,7 @@ export default function ArabicNavbar() {
                       className="cursor-pointer"
                     >
                       <Link
-                        href="/ar/products/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/ar/products/")}
                         className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading ${activeTab === "products"
                             ? "text-[#df9d17] -translate-x-2"
                             : "text-[#0B1220]/80 hover:text-[#df9d17]"
@@ -534,8 +530,7 @@ export default function ArabicNavbar() {
                       className="cursor-pointer"
                     >
                       <Link
-                        href="/ar/solutions/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/ar/solutions/")}
                         className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading ${activeTab === "solutions"
                             ? "text-[#df9d17] -translate-x-2"
                             : "text-[#0B1220]/80 hover:text-[#df9d17]"
@@ -553,8 +548,7 @@ export default function ArabicNavbar() {
 
                     {/*  المشاريع */}
                     <Link
-                      href="/ar/projects/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/ar/projects/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/80 hover:text-[#df9d17] transition-all font-heading"
                     >
                       <span className="group-hover:-translate-x-2 transition-transform duration-200">المشاريع</span>
@@ -563,8 +557,7 @@ export default function ArabicNavbar() {
 
                     {/*  المقالات والأخبار */}
                     <Link
-                      href="/ar/news/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/ar/news/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/80 hover:text-[#df9d17] transition-all font-heading"
                     >
                       <span className="group-hover:-translate-x-2 transition-transform duration-200">المقالات والأخبار</span>
@@ -573,8 +566,7 @@ export default function ArabicNavbar() {
 
                     {/*  تواصل معنا */}
                     <Link
-                      href="/ar/contact-us/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/ar/contact-us/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/80 hover:text-[#df9d17] transition-all font-heading"
                     >
                       <span className="group-hover:-translate-x-2 transition-transform duration-200">تواصل معنا</span>
@@ -600,8 +592,7 @@ export default function ArabicNavbar() {
                               <span>دليل منتجات الخيام ({productsList.length})</span>
                             </div>
                             <Link
-                              href="/ar/products/"
-                              onClick={() => setMobileMenuOpen(false)}
+                              {...menuLink("/ar/products/")}
                               className="text-xs font-semibold text-slate-500 hover:text-[#df9d17] transition-colors"
                             >
                               عرض الكتالوج بالكامل ←
@@ -622,8 +613,7 @@ export default function ArabicNavbar() {
                               return (
                                 <motion.div key={item.slug} variants={itemVariants}>
                                   <Link
-                                    href={`/ar/products/${item.slug}/`}
-                                    onClick={() => setMobileMenuOpen(false)}
+                                    {...menuLink(`/ar/products/${item.slug}/`)}
                                     className="group relative block aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200/90 bg-[#F4F6F9] shadow-xs hover:shadow-lg hover:border-[#df9d17] transition-all duration-300"
                                   >
                                     <Image
@@ -667,8 +657,7 @@ export default function ArabicNavbar() {
                               <span>كافة الحلول والخدمات الإنشائية ({solutionsList.length})</span>
                             </div>
                             <Link
-                              href="/ar/solutions/"
-                              onClick={() => setMobileMenuOpen(false)}
+                              {...menuLink("/ar/solutions/")}
                               className="text-xs font-semibold text-slate-500 hover:text-[#df9d17] transition-colors"
                             >
                               عرض كافة الحلول ←
@@ -689,8 +678,7 @@ export default function ArabicNavbar() {
                               return (
                                 <motion.div key={item.slug} variants={itemVariants}>
                                   <Link
-                                    href={`/ar/solutions/${item.slug}/`}
-                                    onClick={() => setMobileMenuOpen(false)}
+                                    {...menuLink(`/ar/solutions/${item.slug}/`)}
                                     className="group relative block aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-xs hover:shadow-xl hover:border-[#df9d17] transition-all duration-300"
                                   >
                                     <Image

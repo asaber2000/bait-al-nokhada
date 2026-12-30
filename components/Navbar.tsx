@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { withTrailingSlash } from "@/app/lib/href";
 import { useNavMount } from "@/app/lib/use-nav-mount";
+import { useMenuNavigation } from "@/app/lib/use-menu-navigation";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
@@ -103,7 +104,7 @@ function sortByOrder<T extends { slug?: string }>(items: T[], order: string[]): 
 
 export default function Navbar() {
   useNavMount();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { menuOpen: mobileMenuOpen, openMenu, closeMenu, isNavigating, menuLink } = useMenuNavigation();
   const [activeTab, setActiveTab] = useState<"products" | "solutions">("products");
   const [mobileAccordion, setMobileAccordion] = useState<"products" | "solutions" | null>(null);
 
@@ -159,7 +160,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileMenuOpen(false);
+      if (e.key === "Escape") closeMenu();
     };
 
     if (mobileMenuOpen) {
@@ -174,7 +175,7 @@ export default function Navbar() {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleEsc);
     };
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, closeMenu]);
 
   // The server can report the home page as "/index", which used to yield "/ar/index".
   const pathname = (usePathname() || "/").replace(/\/index\/?$/, "/") || "/";
@@ -222,7 +223,7 @@ export default function Navbar() {
             <button
               onClick={() => {
                 fetchLiveNavData();
-                setMobileMenuOpen(true);
+                openMenu();
               }}
               onPointerEnter={fetchLiveNavData}
               onFocus={fetchLiveNavData}
@@ -248,6 +249,14 @@ export default function Navbar() {
             data-lenis-prevent
             className="fixed inset-0 z-[99999] overflow-hidden"
           >
+            {isNavigating && (
+              <div
+                data-menu-progress
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[3px] z-30 bg-[#df9d17] animate-pulse pointer-events-none"
+              />
+            )}
+
             {/* الأعمدة الستارية المتتالية (أنيميشن بيور بدون أي حدود أو خطوط متبقية) */}
             <div className="absolute inset-0 flex pointer-events-none z-10">
               {[0, 1, 2, 3, 4].map((i) => (
@@ -284,8 +293,7 @@ export default function Navbar() {
               <div className="w-full border-b border-slate-200/80 shrink-0 relative z-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 flex items-center justify-between w-full">
                   <Link
-                    href="/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/")}
                     className="relative block h-8 w-32 sm:h-9 sm:w-40 transition-transform duration-300 hover:scale-[1.02]"
                     aria-label="Bait Al Nokhada Home"
                   >
@@ -299,7 +307,7 @@ export default function Navbar() {
                   </Link>
 
                   <button
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMenu}
                     className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#df9d17] text-slate-800 hover:text-[#0B1220] transition-all cursor-pointer border border-slate-200/90 shadow-2xs hover:shadow-sm group"
                     aria-label="Close Menu"
                   >
@@ -315,16 +323,14 @@ export default function Navbar() {
                 {/* تجربة الموبايل */}
                 <div className="lg:hidden flex flex-col space-y-2 py-4">
                   <Link
-                    href="/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>Home</span>
                   </Link>
 
                   <Link
-                    href="/about-us/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/about-us/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>About Us</span>
@@ -334,8 +340,7 @@ export default function Navbar() {
                   <div className="border-b border-slate-200/70 pb-2">
                     <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading uppercase text-slate-900">
                       <Link
-                        href="/products/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/products/")}
                         className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
                       >
                         <span>Products</span>
@@ -372,8 +377,7 @@ export default function Navbar() {
                             return (
                               <Link
                                 key={item.slug}
-                                href={`/products/${item.slug}/`}
-                                onClick={() => setMobileMenuOpen(false)}
+                                {...menuLink(`/products/${item.slug}/`)}
                                 className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-[#df9d17]/50 transition-colors"
                               >
                                 <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
@@ -393,8 +397,7 @@ export default function Navbar() {
                   <div className="border-b border-slate-200/70 pb-2">
                     <div className="w-full flex items-center justify-between py-2.5 text-2xl font-black font-heading uppercase text-slate-900">
                       <Link
-                        href="/solutions/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/solutions/")}
                         className="flex items-center gap-2 hover:text-[#df9d17] transition-colors"
                       >
                         <span>Solutions</span>
@@ -431,8 +434,7 @@ export default function Navbar() {
                             return (
                               <Link
                                 key={item.slug}
-                                href={`/solutions/${item.slug}/`}
-                                onClick={() => setMobileMenuOpen(false)}
+                                {...menuLink(`/solutions/${item.slug}/`)}
                                 className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-[#df9d17]/50 transition-colors"
                               >
                                 <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
@@ -449,24 +451,21 @@ export default function Navbar() {
                   </div>
 
                   <Link
-                    href="/projects/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/projects/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>Projects</span>
                   </Link>
 
                   <Link
-                    href="/news/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/news/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>News</span>
                   </Link>
 
                   <Link
-                    href="/contact-us/"
-                    onClick={() => setMobileMenuOpen(false)}
+                    {...menuLink("/contact-us/")}
                     className="flex items-center justify-between py-3 border-b border-slate-200/70 text-2xl font-black font-heading uppercase text-slate-900"
                   >
                     <span>Contact</span>
@@ -480,8 +479,7 @@ export default function Navbar() {
                   <div className="col-span-4 flex flex-col justify-center space-y-2 border-r border-slate-200/80 pr-10">
                     {/*  Home */}
                     <Link
-                      href="/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/75 hover:text-[#df9d17] transition-all font-heading uppercase"
                     >
                       <span className="group-hover:translate-x-2 transition-transform duration-200">Home</span>
@@ -490,8 +488,7 @@ export default function Navbar() {
 
                     {/*  About Us */}
                     <Link
-                      href="/about-us/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/about-us/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/75 hover:text-[#df9d17] transition-all font-heading uppercase"
                     >
                       <span className="group-hover:translate-x-2 transition-transform duration-200">About Us</span>
@@ -504,8 +501,7 @@ export default function Navbar() {
                       className="cursor-pointer"
                     >
                       <Link
-                        href="/products/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/products/")}
                         className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${activeTab === "products"
                             ? "text-[#df9d17] translate-x-2"
                             : "text-[#0B1220]/75 hover:text-[#df9d17]"
@@ -527,8 +523,7 @@ export default function Navbar() {
                       className="cursor-pointer"
                     >
                       <Link
-                        href="/solutions/"
-                        onClick={() => setMobileMenuOpen(false)}
+                        {...menuLink("/solutions/")}
                         className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${activeTab === "solutions"
                             ? "text-[#df9d17] translate-x-2"
                             : "text-[#0B1220]/75 hover:text-[#df9d17]"
@@ -546,8 +541,7 @@ export default function Navbar() {
 
                     {/* Projects */}
                     <Link
-                      href="/projects/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/projects/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/75 hover:text-[#df9d17] transition-all font-heading uppercase"
                     >
                       <span className="group-hover:translate-x-2 transition-transform duration-200">Projects</span>
@@ -556,8 +550,7 @@ export default function Navbar() {
 
                     {/*  News */}
                     <Link
-                      href="/news/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/news/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/75 hover:text-[#df9d17] transition-all font-heading uppercase"
                     >
                       <span className="group-hover:translate-x-2 transition-transform duration-200">News</span>
@@ -566,8 +559,7 @@ export default function Navbar() {
 
                     {/*  Contact */}
                     <Link
-                      href="/contact-us/"
-                      onClick={() => setMobileMenuOpen(false)}
+                      {...menuLink("/contact-us/")}
                       className="group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight text-[#0B1220]/75 hover:text-[#df9d17] transition-all font-heading uppercase"
                     >
                       <span className="group-hover:translate-x-2 transition-transform duration-200">Contact</span>
@@ -592,8 +584,7 @@ export default function Navbar() {
                               <span>ALL TENT PRODUCTS CATALOG ({productsList.length})</span>
                             </div>
                             <Link
-                              href="/products/"
-                              onClick={() => setMobileMenuOpen(false)}
+                              {...menuLink("/products/")}
                               className="text-xs font-mono font-bold text-slate-500 hover:text-[#df9d17] transition-colors"
                             >
                               VIEW ALL PRODUCTS →
@@ -607,8 +598,7 @@ export default function Navbar() {
                               return (
                                 <motion.div key={item.slug} variants={itemVariants}>
                                   <Link
-                                    href={`/products/${item.slug}/`}
-                                    onClick={() => setMobileMenuOpen(false)}
+                                    {...menuLink(`/products/${item.slug}/`)}
                                     className="group relative block aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200/90 bg-[#F4F6F9] shadow-xs hover:shadow-lg hover:border-[#df9d17] transition-all duration-300"
                                   >
                                     <Image
@@ -652,8 +642,7 @@ export default function Navbar() {
                               <span>ALL TURNKEY DIVISIONS ({solutionsList.length})</span>
                             </div>
                             <Link
-                              href="/solutions/"
-                              onClick={() => setMobileMenuOpen(false)}
+                              {...menuLink("/solutions/")}
                               className="text-xs font-mono font-bold text-slate-500 hover:text-[#df9d17] transition-colors"
                             >
                               VIEW ALL SOLUTIONS →
@@ -667,8 +656,7 @@ export default function Navbar() {
                               return (
                                 <motion.div key={item.slug} variants={itemVariants}>
                                   <Link
-                                    href={`/solutions/${item.slug}/`}
-                                    onClick={() => setMobileMenuOpen(false)}
+                                    {...menuLink(`/solutions/${item.slug}/`)}
                                     className="group relative block aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900 shadow-xs hover:shadow-xl hover:border-[#df9d17] transition-all duration-300"
                                   >
                                     <Image
