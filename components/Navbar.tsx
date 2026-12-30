@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { withTrailingSlash } from "@/app/lib/href";
+import { useNavMount } from "@/app/lib/use-nav-mount";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import {
@@ -17,7 +18,6 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { client } from "@/app/lib/sanity";
 import { productsDatabase } from "@/app/data/products.En";
 import { solutionsDatabase } from "@/app/data/solutions.En";
 
@@ -102,75 +102,59 @@ function sortByOrder<T extends { slug?: string }>(items: T[], order: string[]): 
 
 
 export default function Navbar() {
+  useNavMount();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"products" | "solutions">("products");
   const [mobileAccordion, setMobileAccordion] = useState<"products" | "solutions" | null>(null);
-  const [isScrolled, setIsScrolled] = useState(false);
 
   const [solutionsList, setSolutionsList] = useState<any[]>(() =>
     sortByOrder(solutionsDatabase, SOLUTIONS_ORDER)
   );
   const [productsList, setProductsList] = useState<any[]>(productsDatabase);
 
-  useEffect(() => {
-    async function fetchLiveNavData() {
-      try {
-        // جلب الحلول الإنجليزية فقط من سانتي
-        const sanitySolutions: any[] = await client.fetch(
-          `*[_type == "solutionEn" && defined(slug.current)]{
-            "name": titleEn,
-            "slug": slug.current,
-            "image": coalesce(catalogImage.asset->url, coverImage.asset->url)
-          }`
-        );
+  // Live menu data is only needed once the menu opens, so it (and the Sanity client)
+  // loads on demand instead of during hydration. The local lists render until it arrives.
+  const navDataRequested = useRef(false);
+  const fetchLiveNavData = useCallback(async () => {
+    if (navDataRequested.current) return;
+    navDataRequested.current = true;
 
-        if (sanitySolutions && sanitySolutions.length > 0) {
-          const sanitySlugs = new Set(sanitySolutions.map((s) => s.slug));
-          const remainingLocal = solutionsDatabase.filter((l: any) => !sanitySlugs.has(l.slug));
-          setSolutionsList(sortByOrder([...sanitySolutions, ...remainingLocal], SOLUTIONS_ORDER));
-        }
+    try {
+      const { client } = await import("@/app/lib/sanity");
 
-        // جلب المنتجات الإنجليزية فقط من سانتي
-        const sanityProducts: any[] = await client.fetch(
-          `*[_type in ["productEn", "productsEn"] && defined(slug.current)]{
-            "name": titleEn,
-            "slug": slug.current,
-            "image": coalesce(catalogImage.asset->url, coverImage.asset->url, image.asset->url)
-          }`
-        );
+      // جلب الحلول الإنجليزية فقط من سانتي
+      const sanitySolutions: any[] = await client.fetch(
+        `*[_type == "solutionEn" && defined(slug.current)]{
+          "name": titleEn,
+          "slug": slug.current,
+          "image": coalesce(catalogImage.asset->url, coverImage.asset->url)
+        }`
+      );
 
-        if (sanityProducts && sanityProducts.length > 0) {
-          const sanityProductSlugs = new Set(sanityProducts.map((p) => p.slug));
-          const remainingLocalProducts = productsDatabase.filter((lp: any) => !sanityProductSlugs.has(lp.slug));
-          setProductsList([...sanityProducts, ...remainingLocalProducts]);
-        }
-      } catch (err) {
-        // Fallback to local DB silently
+      if (sanitySolutions && sanitySolutions.length > 0) {
+        const sanitySlugs = new Set(sanitySolutions.map((s) => s.slug));
+        const remainingLocal = solutionsDatabase.filter((l: any) => !sanitySlugs.has(l.slug));
+        setSolutionsList(sortByOrder([...sanitySolutions, ...remainingLocal], SOLUTIONS_ORDER));
       }
-    }
 
-    fetchLiveNavData();
-  }, []);
+      // جلب المنتجات الإنجليزية فقط من سانتي
+      const sanityProducts: any[] = await client.fetch(
+        `*[_type in ["productEn", "productsEn"] && defined(slug.current)]{
+          "name": titleEn,
+          "slug": slug.current,
+          "image": coalesce(catalogImage.asset->url, coverImage.asset->url, image.asset->url)
+        }`
+      );
 
-  useEffect(() => {
-    if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
-      window.history.scrollRestoration = "auto";
-    }
-
-    let prevScrolled = window.scrollY > 80;
-    setIsScrolled(prevScrolled);
-
-    const handleScroll = () => {
-      const nextScrolled = window.scrollY > 80;
-      if (nextScrolled !== prevScrolled) {
-        prevScrolled = nextScrolled;
-        setIsScrolled(nextScrolled);
+      if (sanityProducts && sanityProducts.length > 0) {
+        const sanityProductSlugs = new Set(sanityProducts.map((p) => p.slug));
+        const remainingLocalProducts = productsDatabase.filter((lp: any) => !sanityProductSlugs.has(lp.slug));
+        setProductsList([...sanityProducts, ...remainingLocalProducts]);
       }
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    } catch (err) {
+      navDataRequested.current = false; // allow a retry on the next open
+      // Fallback to local DB silently
+    }
   }, []);
 
   useEffect(() => {
@@ -203,23 +187,21 @@ export default function Navbar() {
   return (
     <>
       {/* الترويسة الرئيسية للموقع */}
+      {/* scrolled: / nav-ready: are set on <html> by app/lib/nav-scroll-script.ts before first paint */}
       <header
         dir="ltr"
-        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${isScrolled
-            ? "bg-[#FDFCF7]/95 backdrop-blur-md shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] py-3.5"
-            : "bg-transparent py-6 sm:py-8"
-          }`}
+        className="fixed top-0 left-0 w-full z-50 flex items-center justify-center nav-ready:transition-all nav-ready:duration-300 transform-gpu px-4 sm:px-6 lg:px-8 bg-transparent py-6 sm:py-8 scrolled:bg-[#FDFCF7]/95 scrolled:backdrop-blur-md scrolled:shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] scrolled:py-3.5"
       >
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
           <Link href="/" className="flex items-center group transition-transform duration-300 hover:scale-[1.02]">
             <div
-              className={`relative transition-all duration-300 ${isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
-                }`}
+              className="relative nav-ready:transition-all nav-ready:duration-300 h-10 w-40 sm:h-12 sm:w-48 scrolled:h-8 scrolled:w-32 sm:scrolled:h-9 sm:scrolled:w-38"
             >
               <Image
                 src="/logo.png"
                 alt="Bait Al Nokhada"
                 fill
+                sizes="(max-width: 639px) 160px, 192px"
                 priority
                 className="object-contain object-left"
               />
@@ -238,7 +220,12 @@ export default function Navbar() {
             <span className="w-[1px] h-4 bg-slate-200 shrink-0" />
 
             <button
-              onClick={() => setMobileMenuOpen(true)}
+              onClick={() => {
+                fetchLiveNavData();
+                setMobileMenuOpen(true);
+              }}
+              onPointerEnter={fetchLiveNavData}
+              onFocus={fetchLiveNavData}
               className="flex items-center gap-2.5 pl-3 pr-4 py-1.5 rounded-full text-slate-900 hover:text-[#df9d17] transition-colors cursor-pointer group"
               aria-label="Open Menu"
             >
@@ -306,6 +293,7 @@ export default function Navbar() {
                       src="/logo.png"
                       alt="Bait Al Nokhada"
                       fill
+                      sizes="(max-width: 639px) 128px, 160px"
                       className="object-contain object-left"
                     />
                   </Link>
@@ -389,7 +377,7 @@ export default function Navbar() {
                                 className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-[#df9d17]/50 transition-colors"
                               >
                                 <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
-                                  <Image src={itemImg} alt={item.name} fill className="object-cover" />
+                                  <Image src={itemImg} alt={item.name} fill sizes="44px" className="object-cover" />
                                 </div>
                                 <span className="text-xs font-bold text-slate-800 truncate flex-1">{item.name}</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
@@ -448,7 +436,7 @@ export default function Navbar() {
                                 className="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-[#df9d17]/50 transition-colors"
                               >
                                 <div className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
-                                  <Image src={itemImg} alt={item.name} fill className="object-cover" />
+                                  <Image src={itemImg} alt={item.name} fill sizes="44px" className="object-cover" />
                                 </div>
                                 <span className="text-xs font-bold text-slate-800 truncate flex-1">{item.name}</span>
                                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />

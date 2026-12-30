@@ -143,6 +143,7 @@ const FooterAr = memo(function FooterAr() {
                   src="/logo.png"
                   alt="بيت النوخذة"
                   fill
+                  sizes="(max-width: 639px) 176px, 192px"
                   className="object-contain object-left"
                 />
               </div>

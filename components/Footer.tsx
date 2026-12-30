@@ -141,6 +141,7 @@ const Footer = memo(function Footer() {
                   src="/logo.png"
                   alt="Bait Al Nokhada"
                   fill
+                  sizes="(max-width: 639px) 176px, 192px"
                   className="object-contain object-left"
                 />
               </div>

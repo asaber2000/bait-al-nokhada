@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Header state, set on <html> by app/lib/nav-scroll-script.ts */
+@custom-variant scrolled (html[data-scrolled] &);
+@custom-variant nav-ready (html[data-nav-ready] &);
+
 @theme inline {
   --font-sans: var(--font-body-en), var(--font-body-ar), "Montserrat", "Cairo", sans-serif;
   --font-mono: var(--font-body-en), var(--font-body-ar), "Montserrat", "Cairo", sans-serif;

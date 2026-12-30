@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import "./globals.css";
 import { fontHeadingEn, fontBodyEn, fontHeadingAr, fontBodyAr } from "./fonts";
+import { navScrollScript } from "./lib/nav-scroll-script";
 
 const SpeedInsights = dynamic(() =>
   import("@vercel/speed-insights/next").then((mod) => mod.SpeedInsights)
@@ -21,6 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: navScrollScript }} />
         <link
           rel="preconnect"
           href="https://d3g07f5oxrfvni.cloudfront.net"
