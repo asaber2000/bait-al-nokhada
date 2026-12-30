@@ -74,13 +74,42 @@ const shutterVariants: Variants = {
   }),
 };
 
+const SOLUTIONS_ORDER = [
+  "event-tent",
+  "exhibition-tent",
+  "sales-center-tent",
+  "sports-tent",
+  "warehouse-tent",
+  "labour-break-time-tent",
+  "wedding-tent",
+  "aircraft-hangar-tent",
+  "ramadan-tent",
+  "mosque-tent",
+  "funeral-tent",
+];
+
+function sortByOrder<T extends { slug?: string }>(items: T[], order: string[]): T[] {
+  const rank = new Map(order.map((slug, index) => [slug, index]));
+  return [...items].sort((a, b) => {
+    const aRank = a.slug ? rank.get(a.slug) : undefined;
+    const bRank = b.slug ? rank.get(b.slug) : undefined;
+    if (aRank !== undefined && bRank !== undefined) return aRank - bRank;
+    if (aRank !== undefined) return -1;
+    if (bRank !== undefined) return 1;
+    return 0;
+  });
+}
+
+
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<"products" | "solutions">("products");
   const [mobileAccordion, setMobileAccordion] = useState<"products" | "solutions" | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const [solutionsList, setSolutionsList] = useState<any[]>(solutionsDatabase);
+  const [solutionsList, setSolutionsList] = useState<any[]>(() =>
+    sortByOrder(solutionsDatabase, SOLUTIONS_ORDER)
+  );
   const [productsList, setProductsList] = useState<any[]>(productsDatabase);
 
   useEffect(() => {
@@ -98,7 +127,7 @@ export default function Navbar() {
         if (sanitySolutions && sanitySolutions.length > 0) {
           const sanitySlugs = new Set(sanitySolutions.map((s) => s.slug));
           const remainingLocal = solutionsDatabase.filter((l: any) => !sanitySlugs.has(l.slug));
-          setSolutionsList([...sanitySolutions, ...remainingLocal]);
+          setSolutionsList(sortByOrder([...sanitySolutions, ...remainingLocal], SOLUTIONS_ORDER));
         }
 
         // جلب المنتجات الإنجليزية فقط من سانتي
@@ -176,18 +205,16 @@ export default function Navbar() {
       {/* الترويسة الرئيسية للموقع */}
       <header
         dir="ltr"
-        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${
-          isScrolled
+        className={`fixed top-0 left-0 w-full z-50 flex items-center justify-center transition-all duration-300 transform-gpu px-4 sm:px-6 lg:px-8 ${isScrolled
             ? "bg-[#FDFCF7]/95 backdrop-blur-md shadow-[0_10px_30px_-10px_rgba(0,0,0,0.06)] py-3.5"
             : "bg-transparent py-6 sm:py-8"
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto w-full flex items-center justify-between">
           <Link href="/" className="flex items-center group transition-transform duration-300 hover:scale-[1.02]">
             <div
-              className={`relative transition-all duration-300 ${
-                isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
-              }`}
+              className={`relative transition-all duration-300 ${isScrolled ? "h-8 w-32 sm:h-9 sm:w-38" : "h-10 w-40 sm:h-12 sm:w-48"
+                }`}
             >
               <Image
                 src="/logo.png"
@@ -337,9 +364,8 @@ export default function Navbar() {
                         className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                       >
                         <ChevronDown
-                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${
-                            mobileAccordion === "products" ? "rotate-180 text-[#df9d17]" : ""
-                          }`}
+                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${mobileAccordion === "products" ? "rotate-180 text-[#df9d17]" : ""
+                            }`}
                         />
                       </button>
                     </div>
@@ -397,9 +423,8 @@ export default function Navbar() {
                         className="p-1.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
                       >
                         <ChevronDown
-                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${
-                            mobileAccordion === "solutions" ? "rotate-180 text-[#df9d17]" : ""
-                          }`}
+                          className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${mobileAccordion === "solutions" ? "rotate-180 text-[#df9d17]" : ""
+                            }`}
                         />
                       </button>
                     </div>
@@ -493,11 +518,10 @@ export default function Navbar() {
                       <Link
                         href="/products/"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${
-                          activeTab === "products"
+                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${activeTab === "products"
                             ? "text-[#df9d17] translate-x-2"
                             : "text-[#0B1220]/75 hover:text-[#df9d17]"
-                        }`}
+                          }`}
                       >
                         <span className="flex items-center gap-3">
                           Products
@@ -517,11 +541,10 @@ export default function Navbar() {
                       <Link
                         href="/solutions/"
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${
-                          activeTab === "solutions"
+                        className={`group flex items-center justify-between py-2 text-3xl xl:text-4xl font-black tracking-tight transition-all font-heading uppercase ${activeTab === "solutions"
                             ? "text-[#df9d17] translate-x-2"
                             : "text-[#0B1220]/75 hover:text-[#df9d17]"
-                        }`}
+                          }`}
                       >
                         <span className="flex items-center gap-3">
                           Solutions
@@ -760,7 +783,7 @@ export default function Navbar() {
                   </div>
                 </div>
               </div>
-              
+
             </motion.div>
           </div>
         )}
